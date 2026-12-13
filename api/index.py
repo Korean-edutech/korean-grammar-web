@@ -4,6 +4,7 @@ import google.generativeai as genai
 import os
 import glob
 import json
+import uuid
 from datetime import datetime
 import firebase_admin
 from firebase_admin import credentials, firestore
@@ -56,12 +57,43 @@ class AdminRequest(BaseModel):
     password: str
 
 
+class QuizGenerateRequest(BaseModel):
+    room: str
+    lang: str = "한국어"
+
+
+class QuizSubmitRequest(BaseModel):
+    user_email: str
+    room: str
+    score: int
+    total: int
+    details: list
+
+
+class PostCreateRequest(BaseModel):
+    user_email: str
+    lang: str
+    content: str
+
+
+class CommentCreateRequest(BaseModel):
+    user_email: str
+    comment: str
+
+
+class PostDeleteRequest(BaseModel):
+    user_email: str
+    admin_password: str = ""
+
+
+# --- 문법 방 목록 ---
 @app.get("/api/rooms")
 @app.get("/rooms")
 def list_rooms():
     return {"rooms": get_room_list()}
 
 
+# --- 로그인 / 회원가입 ---
 @app.post("/api/login")
 @app.post("/login")
 def login(req: AuthRequest):
@@ -89,6 +121,18 @@ def signup(req: AuthRequest):
     return {"ok": True, "email": req.email}
 
 
+# --- 방별 기존 대화 불러오기 & 전체 학습 기록 ---
+@app.get("/api/chat-room/{user_email}/{room}")
+@app.get("/chat-room/{user_email}/{room}")
+def get_room_chat(user_email: str, room: str):
+    if not db:
+        return {"messages": []}
+    doc = db.collection("chats").document(f"{user_email}_{room}").get()
+    if doc.exists:
+        return {"messages": doc.to_dict().get("messages", [])}
+    return {"messages": []}
+
+
 @app.get("/api/history/{user_email}")
 @app.get("/history/{user_email}")
 def get_history(user_email: str):
@@ -104,6 +148,173 @@ def get_history(user_email: str):
     return {"chats": my_chats}
 
 
+# --- 교안 기반 AI 미니 퀴즈 & 복습 노트 ---
+@app.post("/api/quiz/generate")
+@app.post("/quiz/generate")
+def generate_quiz(req: QuizGenerateRequest):
+    if not api_key:
+        raise HTTPException(status_code=500, detail="GEMINI_API_KEY가 설정되지 않았습니다.")
+
+    file_path = os.path.join(GRAMMAR_DIR, f"{req.room}.txt")
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail="문법 교안 파일을 찾을 수 없습니다.")
+
+    with open(file_path, "r", encoding="utf-8") as f:
+        target_rules = f.read()
+
+    lang_rule = (
+        "문제와 해설은 모두 자연스러운 한국어로만 작성하세요."
+        if req.lang == "한국어"
+        else f"문제 지문(q)과 해설(explanation)은 반드시 {req.lang}로 작성하세요. 단, 보기(options)와 한국어 예문은 한국어로 작성하세요."
+    )
+
+    prompt = f"""
+당신은 한국어 문법 평가 출제 전문가입니다.
+아래 [문법 교안]에 포함된 내용과 규칙만을 근거로 초급 한국어 학습자용 객관식 4지선다 퀴즈를 정확히 3문제 출제하세요.
+교안에 없는 문법이나 예외 규칙은 절대 출제하지 마세요.
+{lang_rule}
+
+반드시 아래 JSON 형식으로만 응답하세요:
+{{
+  "quizzes": [
+    {{
+      "q": "문제 내용",
+      "options": ["보기1", "보기2", "보기3", "보기4"],
+      "answer": "options 중 정답과 글자 하나 틀리지 않고 똑같은 문자열",
+      "explanation": "정답 이유를 1문장으로 간단히 설명"
+    }}
+  ]
+}}
+
+[문법 교안: {req.room}]
+{target_rules}
+"""
+
+    try:
+        model = genai.GenerativeModel(
+            "models/gemini-2.5-flash",
+            generation_config={"response_mime_type": "application/json"}
+        )
+        response = model.generate_content(prompt)
+        raw_text = response.text.strip()
+        if raw_text.startswith("```"):
+            raw_text = raw_text.split("```")[1].replace("json", "", 1).strip()
+        data = json.loads(raw_text)
+        return {"quizzes": data.get("quizzes", [])}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"퀴즈 생성 오류: {str(e)}")
+
+
+@app.post("/api/quiz/submit")
+@app.post("/quiz/submit")
+def submit_quiz(req: QuizSubmitRequest):
+    if not db:
+        return {"ok": True}
+    now_str = datetime.now().strftime("%Y/%m/%d %H:%M:%S")
+    db.collection("quiz_history").add({
+        "user": req.user_email,
+        "room": req.room,
+        "score": req.score,
+        "total": req.total,
+        "time": now_str,
+        "details": req.details
+    })
+    chat_doc_id = f"{req.user_email}_{req.room}"
+    chat_ref = db.collection("chats").document(chat_doc_id).get()
+    messages = chat_ref.to_dict().get("messages", []) if chat_ref.exists else []
+    messages.append({
+        "role": "assistant",
+        "content": f"📝 **[미니 퀴즈 완료]** 방금 이 클리닉에서 {req.total}문제 중 {req.score}문제를 맞혔습니다! 복습이 필요하다면 언제든 질문해 주세요."
+    })
+    db.collection("chats").document(chat_doc_id).set({"messages": messages})
+    return {"ok": True}
+
+
+@app.get("/api/quiz-history/{user_email}")
+@app.get("/quiz-history/{user_email}")
+def get_quiz_history(user_email: str):
+    if not db:
+        return {"records": []}
+    docs = db.collection("quiz_history").where("user", "==", user_email).stream()
+    records = sorted([d.to_dict() for d in docs], key=lambda x: x.get("time", ""), reverse=True)
+    return {"records": records}
+
+
+# --- 커뮤니티 게시판 ---
+@app.get("/api/posts")
+@app.get("/posts")
+def list_posts():
+    if not db:
+        return {"posts": []}
+    docs = db.collection("posts").order_by("time", direction=firestore.Query.DESCENDING).limit(100).stream()
+    return {"posts": [d.to_dict() for d in docs]}
+
+
+@app.post("/api/posts")
+@app.post("/posts")
+def create_post(req: PostCreateRequest):
+    if not db:
+        raise HTTPException(status_code=500, detail="Firebase가 연결되지 않았습니다.")
+    post_id = str(uuid.uuid4())
+    post_data = {
+        "id": post_id,
+        "time": datetime.now().strftime("%y/%m/%d %H:%M"),
+        "lang": req.lang,
+        "content": req.content.strip(),
+        "likes": 0,
+        "comments": [],
+        "user": req.user_email
+    }
+    db.collection("posts").document(post_id).set(post_data)
+    return {"ok": True, "post": post_data}
+
+
+@app.post("/api/posts/{post_id}/like")
+@app.post("/posts/{post_id}/like")
+def like_post(post_id: str):
+    if not db:
+        return {"ok": False}
+    ref = db.collection("posts").document(post_id)
+    doc = ref.get()
+    if doc.exists:
+        likes = doc.to_dict().get("likes", 0) + 1
+        ref.update({"likes": likes})
+        return {"ok": True, "likes": likes}
+    raise HTTPException(status_code=404, detail="게시글을 찾을 수 없습니다.")
+
+
+@app.post("/api/posts/{post_id}/comment")
+@app.post("/posts/{post_id}/comment")
+def comment_post(post_id: str, req: CommentCreateRequest):
+    if not db:
+        return {"ok": False}
+    ref = db.collection("posts").document(post_id)
+    doc = ref.get()
+    if doc.exists:
+        comments = doc.to_dict().get("comments", [])
+        comments.append(f"{req.user_email}: {req.comment.strip()}")
+        ref.update({"comments": comments})
+        return {"ok": True, "comments": comments}
+    raise HTTPException(status_code=404, detail="게시글을 찾을 수 없습니다.")
+
+
+@app.post("/api/posts/{post_id}/delete")
+@app.post("/posts/{post_id}/delete")
+def delete_post(post_id: str, req: PostDeleteRequest):
+    if not db:
+        return {"ok": False}
+    ref = db.collection("posts").document(post_id)
+    doc = ref.get()
+    if not doc.exists:
+        raise HTTPException(status_code=404, detail="게시글을 찾을 수 없습니다.")
+    is_admin = req.admin_password == ADMIN_PASSWORD
+    if is_admin or doc.to_dict().get("user") == req.user_email:
+        ref.delete()
+        return {"ok": True}
+    raise HTTPException(status_code=403, detail="삭제 권한이 없습니다.")
+
+
+# --- 관리자 로그 ---
 @app.post("/api/admin/logs")
 @app.post("/admin/logs")
 def get_admin_logs(req: AdminRequest):
@@ -115,6 +326,7 @@ def get_admin_logs(req: AdminRequest):
     return {"logs": [doc.to_dict() for doc in logs_ref]}
 
 
+# --- AI 문법 클리닉 채팅 ---
 @app.post("/api/chat")
 @app.post("/chat")
 def chat(req: ChatRequest):
@@ -131,9 +343,9 @@ def chat(req: ChatRequest):
     available_rooms = ", ".join(get_room_list())
 
     if req.lang == "한국어":
-        lang_rule = "모든 답변은 한자나 영어를 섞지 말고 오직 자연스러운 한글(한국어)로만 작성하세요."
+        lang_rule = "모든 답변은 한자(漢字)나 영어를 절대 섞지 말고 오직 자연스러운 한글(한국어)로만 작성하세요. 문법 용어도 무조건 한글로만 적으세요."
     else:
-        lang_rule = f"CRITICAL: You MUST answer entirely in {req.lang}."
+        lang_rule = f"CRITICAL: You MUST answer entirely in {req.lang}. (한국어 문법 용어는 한글로 표기하고 {req.lang} 번역 병기)"
 
     system_instruction = f"""
 당신은 외국인에게 한국어를 가르치는 친절하고 정밀한 전문 강사입니다.
@@ -163,12 +375,14 @@ def chat(req: ChatRequest):
 
     try:
         model = genai.GenerativeModel("models/gemini-2.5-flash", system_instruction=system_instruction)
-        gemini_history = [{"role": "model" if m["role"] in ("model", "assistant") else "user", "parts": [m["text"]]} for m in req.history]
+        gemini_history = [
+            {"role": "model" if m["role"] in ("model", "assistant") else "user", "parts": [m["text"]]}
+            for m in req.history if m.get("text")
+        ]
         chat_session = model.start_chat(history=gemini_history)
         response = chat_session.send_message(req.message)
         reply_text = response.text
 
-        # Firestore에 질문 로그 및 대화 기록 저장
         if db and req.user_email:
             db.collection("logs").add({
                 "time": datetime.now().strftime("%Y/%m/%d %H:%M:%S"),
@@ -178,7 +392,10 @@ def chat(req: ChatRequest):
                 "prompt": req.message
             })
             chat_doc_id = f"{req.user_email}_{req.room}"
-            updated_msgs = [{"role": "assistant" if m["role"] == "model" else m["role"], "content": m["text"]} for m in req.history]
+            updated_msgs = [
+                {"role": "assistant" if m["role"] == "model" else m["role"], "content": m["text"]}
+                for m in req.history
+            ]
             updated_msgs.append({"role": "user", "content": req.message})
             updated_msgs.append({"role": "assistant", "content": reply_text})
             db.collection("chats").document(chat_doc_id).set({"messages": updated_msgs})
