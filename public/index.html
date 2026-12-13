@@ -9,72 +9,268 @@
 </head>
 <body class="bg-gray-50 text-gray-800 h-screen flex overflow-hidden">
 
+  <!-- 로그인 오버레이 -->
+  <div id="login-modal" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md mx-4">
+      <h2 class="text-2xl font-bold text-indigo-600 mb-2">🔐 로그인 / 회원가입</h2>
+      <p class="text-sm text-gray-500 mb-6">챗봇과 대화하고 학습 기록을 저장하려면 로그인하세요.</p>
+
+      <input id="auth-email" type="email" placeholder="이메일 주소" class="w-full border rounded-xl px-4 py-2.5 mb-3 text-sm" />
+      <input id="auth-pwd" type="password" placeholder="비밀번호" class="w-full border rounded-xl px-4 py-2.5 mb-4 text-sm" />
+
+      <div class="flex gap-2 mb-4">
+        <button onclick="handleAuth('login')" class="flex-1 bg-indigo-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700">로그인</button>
+        <button onclick="handleAuth('signup')" class="flex-1 bg-gray-100 text-gray-700 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-200">회원가입</button>
+      </div>
+
+      <div class="border-t pt-4">
+        <button onclick="handleGuest()" class="w-full bg-emerald-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700">👤 비회원으로 바로 시작하기</button>
+      </div>
+      <p id="auth-msg" class="text-xs text-red-500 mt-3 text-center"></p>
+    </div>
+  </div>
+
   <!-- 왼쪽 사이드바 -->
   <aside class="w-64 bg-white border-r border-gray-200 flex flex-col p-4">
-    <h1 class="text-xl font-bold text-indigo-600 mb-6">📚 한국어 문법 클리닉</h1>
+    <h1 class="text-xl font-bold text-indigo-600 mb-4">📚 한국어 문법 클리닉</h1>
+
+    <!-- 사용자 정보 -->
+    <div class="bg-gray-50 rounded-xl p-3 mb-4 flex items-center justify-between text-xs">
+      <span id="user-display" class="font-semibold truncate text-gray-700">로그인 필요</span>
+      <button onclick="logout()" class="text-red-500 hover:underline ml-2 shrink-0">로그아웃</button>
+    </div>
+
+    <!-- 메인 메뉴 -->
+    <div class="space-y-1 mb-4 pb-4 border-b">
+      <button onclick="switchView('clinic')" id="nav-clinic" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700">📚 문법 클리닉 홈</button>
+      <button onclick="switchView('history')" id="nav-history" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100">🏆 내 학습 기록</button>
+      <button onclick="switchView('admin')" id="nav-admin" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100 hidden">📊 관리자 대시보드</button>
+    </div>
+
+    <!-- 문법 방 목록 -->
     <p class="text-xs font-semibold text-gray-400 uppercase mb-2">학습할 문법 목록</p>
     <div id="room-list" class="flex-1 space-y-1 overflow-y-auto"></div>
+
+    <!-- 은밀한 관리자 로그인 -->
+    <div class="pt-3 border-t mt-2">
+      <input id="admin-pwd-input" type="password" placeholder="🔒" class="w-full text-xs border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-400" />
+    </div>
   </aside>
 
-  <!-- 오른쪽 메인 채팅 영역 -->
-  <main class="flex-1 flex flex-col h-full">
-    <!-- 상단 헤더 & 3단계 버튼 -->
-    <header class="bg-white border-b border-gray-200 p-4">
-      <h2 id="room-title" class="text-lg font-bold mb-3">문법 방을 불러오는 중...</h2>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="sendStep(1)" class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg hover:bg-emerald-100">🌱 1단계: 기본 개념과 형태 규칙</button>
-        <button onclick="sendStep(2)" class="text-xs bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-100">🌿 2단계: 핵심 사용법과 특징</button>
-        <button onclick="sendStep(3)" class="text-xs bg-purple-50 text-purple-700 border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-100">🌳 3단계: 심화 표현 및 주의할 점</button>
+  <!-- 오른쪽 메인 영역 -->
+  <main class="flex-1 flex flex-col h-full overflow-hidden">
+
+    <!-- 1. 문법 클리닉 화면 -->
+    <section id="view-clinic" class="flex-1 flex flex-col h-full">
+      <header class="bg-white border-b border-gray-200 p-4">
+        <h2 id="room-title" class="text-lg font-bold mb-3">문법 방을 불러오는 중...</h2>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="sendStep(1)" class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg hover:bg-emerald-100">🌱 1단계: 기본 개념과 형태 규칙</button>
+          <button onclick="sendStep(2)" class="text-xs bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-100">🌿 2단계: 핵심 사용법과 특징</button>
+          <button onclick="sendStep(3)" class="text-xs bg-purple-50 text-purple-700 border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-100">🌳 3단계: 심화 표현 및 주의할 점</button>
+        </div>
+      </header>
+      <div id="chat-box" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+      <form id="chat-form" class="bg-white border-t border-gray-200 p-4 flex gap-2">
+        <input id="chat-input" type="text" placeholder="질문을 입력하세요..." class="flex-1 border border-gray-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
+        <button type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-indigo-700">전송</button>
+      </form>
+    </section>
+
+    <!-- 2. 내 학습 기록 화면 -->
+    <section id="view-history" class="flex-1 overflow-y-auto p-8 hidden">
+      <h2 class="text-2xl font-bold mb-2">🏆 내 학습 기록</h2>
+      <p class="text-sm text-gray-500 mb-6">지금까지 여러 문법 방에서 나눈 대화들을 한눈에 모아볼 수 있습니다.</p>
+      <div id="history-container" class="space-y-4"></div>
+    </section>
+
+    <!-- 3. 관리자 대시보드 화면 -->
+    <section id="view-admin" class="flex-1 overflow-y-auto p-8 hidden">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold">📊 관리자 대시보드</h2>
+          <p class="text-sm text-gray-500">실시간 이용 통계 및 질문 로그 (Firestore)</p>
+        </div>
+        <div class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-xl font-bold text-sm">
+          최근 질문 수: <span id="admin-total-count">0</span>회
+        </div>
       </div>
-    </header>
-
-    <!-- 채팅 메시지 목록 -->
-    <div id="chat-box" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-
-    <!-- 입력창 -->
-    <form id="chat-form" class="bg-white border-t border-gray-200 p-4 flex gap-2">
-      <input id="chat-input" type="text" placeholder="질문을 입력하세요..." class="flex-1 border border-gray-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
-      <button type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-indigo-700">전송</button>
-    </form>
+      <div class="bg-white rounded-xl border overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-gray-50 border-b text-gray-500">
+            <tr>
+              <th class="p-3">⏰ 시간</th>
+              <th class="p-3">👤 사용자</th>
+              <th class="p-3">🚪 주제</th>
+              <th class="p-3">💬 질문 내용</th>
+            </tr>
+          </thead>
+          <tbody id="admin-logs-body" class="divide-y"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script>
     let rooms = [];
     let currentRoom = "";
-    let chatHistories = {}; // 방별 대화 기록 저장
+    let chatHistories = {};
+    let userEmail = localStorage.getItem("user_email") || null;
+    let adminPassword = "";
 
-    // 1. 초기 방 목록 불러오기
     async function init() {
+      checkLoginUI();
       const res = await fetch("/api/rooms");
       const data = await res.json();
       rooms = data.rooms;
       if (rooms.length > 0) selectRoom(rooms[0]);
     }
 
-    // 2. 방 선택 및 화면 전환
+    function checkLoginUI() {
+      const modal = document.getElementById("login-modal");
+      const display = document.getElementById("user-display");
+      if (userEmail) {
+        modal.classList.add("hidden");
+        display.textContent = `👤 ${userEmail}`;
+      } else {
+        modal.classList.remove("hidden");
+        display.textContent = "로그인 필요";
+      }
+    }
+
+    async function handleAuth(type) {
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-pwd").value.trim();
+      const msgEl = document.getElementById("auth-msg");
+      if (!email || !password) return (msgEl.textContent = "이메일과 비밀번호를 모두 입력하세요.");
+
+      const res = await fetch(`/api/${type}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) return (msgEl.textContent = data.detail || "오류가 발생했습니다.");
+
+      if (type === "signup") {
+        msgEl.className = "text-xs text-emerald-600 mt-3 text-center";
+        msgEl.textContent = "회원가입 완료! 이제 로그인 버튼을 눌러주세요.";
+      } else {
+        userEmail = data.email;
+        localStorage.setItem("user_email", userEmail);
+        checkLoginUI();
+      }
+    }
+
+    function handleGuest() {
+      const rand = Math.random().toString(36).substring(2, 6);
+      userEmail = `Guest_${rand}`;
+      localStorage.setItem("user_email", userEmail);
+      checkLoginUI();
+    }
+
+    function logout() {
+      localStorage.removeItem("user_email");
+      userEmail = null;
+      chatHistories = {};
+      checkLoginUI();
+    }
+
+    function switchView(view) {
+      ["clinic", "history", "admin"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
+        const btn = document.getElementById(`nav-${v}`);
+        if (v === view) {
+          btn.classList.add("bg-indigo-50", "text-indigo-700");
+          btn.classList.remove("text-gray-600");
+        } else {
+          btn.classList.remove("bg-indigo-50", "text-indigo-700");
+          btn.classList.add("text-gray-600");
+        }
+      });
+      if (view === "history") loadHistory();
+      if (view === "admin") loadAdminLogs();
+    }
+
+    async function loadHistory() {
+      const container = document.getElementById("history-container");
+      container.innerHTML = "<p class='text-sm text-gray-400'>기록을 불러오는 중...</p>";
+      const res = await fetch(`/api/history/${encodeURIComponent(userEmail)}`);
+      const data = await res.json();
+      if (!data.chats.length) {
+        container.innerHTML = "<p class='text-sm text-gray-500'>아직 저장된 대화 기록이 없습니다.</p>";
+        return;
+      }
+      container.innerHTML = data.chats.map(c => `
+        <details class="bg-white border rounded-xl p-4">
+          <summary class="font-bold cursor-pointer text-indigo-700">🚪 '${c.room}' 클리닉 기록 (${c.messages.length}개 메시지)</summary>
+          <div class="mt-4 space-y-3 border-t pt-3 text-sm">
+            ${c.messages.map(m => `
+              <div>
+                <span class="font-bold">${m.role === 'user' ? '👤 나' : '🤖 선생님'}:</span>
+                <div class="mt-1 text-gray-700">${marked.parse(m.content || "")}</div>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+      `).join("");
+    }
+
+    document.getElementById("admin-pwd-input").addEventListener("keydown", async (e) => {
+      if (e.key !== "Enter") return;
+      const pwd = e.target.value.trim();
+      const res = await fetch("/api/admin/logs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pwd })
+      });
+      if (res.ok) {
+        adminPassword = pwd;
+        e.target.value = "";
+        document.getElementById("nav-admin").classList.remove("hidden");
+        switchView("admin");
+      } else {
+        alert("관리자 비밀번호가 일치하지 않습니다.");
+      }
+    });
+
+    async function loadAdminLogs() {
+      const res = await fetch("/api/admin/logs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPassword })
+      });
+      const data = await res.json();
+      document.getElementById("admin-total-count").textContent = data.logs.length;
+      document.getElementById("admin-logs-body").innerHTML = data.logs.map(l => `
+        <tr class="hover:bg-gray-50">
+          <td class="p-3 whitespace-nowrap text-gray-500">${l.time || ""}</td>
+          <td class="p-3 font-medium">${l.user || ""}</td>
+          <td class="p-3">${l.room || ""}</td>
+          <td class="p-3">${l.prompt || ""}</td>
+        </tr>
+      `).join("");
+    }
+
     function selectRoom(room) {
       currentRoom = room;
+      switchView("clinic");
       document.getElementById("room-title").textContent = `🚪 ${room} 클리닉`;
       renderRoomList();
-
       if (!chatHistories[room]) {
-        chatHistories[room] = [
-          { role: "model", text: `안녕하세요! **${room} 클리닉**에 오신 것을 환영합니다. 오늘 어떤 점이 궁금하신가요?` }
-        ];
+        chatHistories[room] = [{ role: "model", text: `안녕하세요! **${room} 클리닉**에 오신 것을 환영합니다. 오늘 어떤 점이 궁금하신가요?` }];
       }
       renderMessages();
     }
 
     function renderRoomList() {
-      const container = document.getElementById("room-list");
-      container.innerHTML = rooms.map(r => `
+      document.getElementById("room-list").innerHTML = rooms.map(r => `
         <button onclick="selectRoom('${r}')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${r === currentRoom ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600 hover:bg-gray-100'}">
           ${r} 클리닉
         </button>
       `).join("");
     }
 
-    // 3. 메시지 및 [MOVE:방이름] 버튼 렌더링
     function renderMessages() {
       const box = document.getElementById("chat-box");
       box.innerHTML = "";
@@ -91,7 +287,6 @@
         bubble.innerHTML = isUser ? cleanText : marked.parse(cleanText);
         wrapper.appendChild(bubble);
 
-        // [MOVE:방이름] 감지 시 바로가기 버튼 생성
         if (!isUser && moveMatch) {
           const targetRoom = moveMatch[1].trim();
           if (rooms.includes(targetRoom)) {
@@ -107,13 +302,12 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // 4. 질문 전송
     async function sendMessage(text) {
+      if (!userEmail) return checkLoginUI();
       const historyBefore = [...chatHistories[currentRoom]];
       chatHistories[currentRoom].push({ role: "user", text });
       renderMessages();
 
-      // 로딩 말풍선 표시
       const box = document.getElementById("chat-box");
       const loadingEl = document.createElement("div");
       loadingEl.className = "text-xs text-gray-400 italic";
@@ -125,7 +319,7 @@
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ room: currentRoom, message: text, history: historyBefore, lang: "한국어" })
+          body: JSON.stringify({ user_email: userEmail, room: currentRoom, message: text, history: historyBefore, lang: "한국어" })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "오류가 발생했습니다.");
