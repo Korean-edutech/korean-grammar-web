@@ -342,11 +342,12 @@ def chat(req: ChatRequest):
 
     available_rooms = ", ".join(get_room_list())
 
-    if req.lang == "한국어":
-        lang_rule = "모든 답변은 한자(漢字)나 영어를 절대 섞지 말고 오직 자연스러운 한글(한국어)로만 작성하세요. 문법 용어도 무조건 한글로만 적으세요."
-    else:
-        lang_rule = f"CRITICAL: You MUST answer entirely in {req.lang}. (한국어 문법 용어는 한글로 표기하고 {req.lang} 번역 병기)"
-
+    lang_rule = (
+        "문제(q), 보기(options), 해설(explanation)은 모두 자연스러운 한국어로만 작성하세요."
+        if req.lang == "한국어"
+        else f"문제(q)와 보기(options)는 반드시 자연스러운 한국어(한글)로만 작성하세요. 단, 해설(explanation)은 반드시 {req.lang}로 작성하세요."
+    )
+    
     system_instruction = f"""
 당신은 외국인에게 한국어를 가르치는 친절하고 정밀한 전문 강사입니다.
 현재 채팅방 주제: '{req.room}'
