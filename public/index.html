@@ -11,44 +11,61 @@
 
   <!-- 로그인 오버레이 -->
   <div id="login-modal" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
-    <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md mx-4">
-      <h2 class="text-2xl font-bold text-indigo-600 mb-2">🔐 로그인 / 회원가입</h2>
-      <p class="text-sm text-gray-500 mb-6">챗봇과 대화하고 학습 기록을 저장하려면 로그인하세요.</p>
+    <div class="bg-white rounded-2xl shadow-xl p-7 w-full max-w-md mx-4">
+      <div class="flex items-center justify-between mb-2">
+        <h2 id="t-login-title" class="text-xl font-bold text-indigo-600">🔐 로그인 / 회원가입</h2>
+        <select id="modal-lang-select" onchange="changeLang(this.value)" class="text-xs border rounded-lg px-2 py-1 bg-gray-50"></select>
+      </div>
+      <p id="t-login-prompt" class="text-xs text-gray-500 mb-5"></p>
 
-      <input id="auth-email" type="email" placeholder="이메일 주소" class="w-full border rounded-xl px-4 py-2.5 mb-3 text-sm" />
-      <input id="auth-pwd" type="password" placeholder="비밀번호" class="w-full border rounded-xl px-4 py-2.5 mb-4 text-sm" />
+      <input id="auth-email" type="email" class="w-full border rounded-xl px-4 py-2.5 mb-2.5 text-sm" />
+      <input id="auth-pwd" type="password" class="w-full border rounded-xl px-4 py-2.5 mb-3 text-sm" />
+
+      <label class="flex items-start gap-2 text-xs text-gray-600 mb-4 cursor-pointer">
+        <input id="signup-agree" type="checkbox" class="mt-0.5 rounded text-indigo-600" />
+        <span id="t-signup-agree"></span>
+      </label>
 
       <div class="flex gap-2 mb-4">
-        <button onclick="handleAuth('login')" class="flex-1 bg-indigo-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700">로그인</button>
-        <button onclick="handleAuth('signup')" class="flex-1 bg-gray-100 text-gray-700 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-200">회원가입</button>
+        <button id="t-btn-login" onclick="handleAuth('login')" class="flex-1 bg-indigo-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700"></button>
+        <button id="t-btn-signup" onclick="handleAuth('signup')" class="flex-1 bg-gray-100 text-gray-700 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-200"></button>
       </div>
 
       <div class="border-t pt-4">
-        <button onclick="handleGuest()" class="w-full bg-emerald-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700">👤 비회원으로 바로 시작하기</button>
+        <label class="flex items-start gap-2 text-xs text-gray-600 mb-3 cursor-pointer">
+          <input id="guest-agree" type="checkbox" class="mt-0.5 rounded text-emerald-600" />
+          <span id="t-guest-agree"></span>
+        </label>
+        <button id="t-btn-guest" onclick="handleGuest()" class="w-full bg-emerald-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700"></button>
       </div>
       <p id="auth-msg" class="text-xs text-red-500 mt-3 text-center"></p>
     </div>
   </div>
 
+  <!-- 모바일 사이드바 배경 -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/30 z-30 hidden md:hidden"></div>
+
   <!-- 왼쪽 사이드바 -->
-  <aside class="w-64 bg-white border-r border-gray-200 flex flex-col p-4">
-    <h1 class="text-xl font-bold text-indigo-600 mb-4">📚 한국어 문법 클리닉</h1>
+  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 flex flex-col p-4 transform -translate-x-full md:translate-x-0 transition-transform">
+    <h1 class="text-lg font-bold text-indigo-600 mb-4">📚 Korean Grammar Clinic</h1>
 
     <!-- 사용자 정보 -->
     <div class="bg-gray-50 rounded-xl p-3 mb-4 flex items-center justify-between text-xs">
-      <span id="user-display" class="font-semibold truncate text-gray-700">로그인 필요</span>
-      <button onclick="logout()" class="text-red-500 hover:underline ml-2 shrink-0">로그아웃</button>
+      <span id="user-display" class="font-semibold truncate text-gray-700"></span>
+      <button id="t-btn-logout" onclick="logout()" class="text-red-500 hover:underline ml-2 shrink-0"></button>
     </div>
 
     <!-- 메인 메뉴 -->
     <div class="space-y-1 mb-4 pb-4 border-b">
-      <button onclick="switchView('clinic')" id="nav-clinic" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700">📚 문법 클리닉 홈</button>
-      <button onclick="switchView('history')" id="nav-history" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100">🏆 내 학습 기록</button>
+      <button onclick="switchView('clinic')" id="nav-clinic" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700"></button>
+      <button onclick="switchView('quiznote')" id="nav-quiznote" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100"></button>
+      <button onclick="switchView('history')" id="nav-history" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100"></button>
+      <button onclick="switchView('board')" id="nav-board" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100"></button>
       <button onclick="switchView('admin')" id="nav-admin" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100 hidden">📊 관리자 대시보드</button>
     </div>
 
     <!-- 문법 방 목록 -->
-    <p class="text-xs font-semibold text-gray-400 uppercase mb-2">학습할 문법 목록</p>
+    <p id="t-select-room" class="text-xs font-semibold text-gray-400 uppercase mb-2"></p>
     <div id="room-list" class="flex-1 space-y-1 overflow-y-auto"></div>
 
     <!-- 은밀한 관리자 로그인 -->
@@ -60,33 +77,74 @@
   <!-- 오른쪽 메인 영역 -->
   <main class="flex-1 flex flex-col h-full overflow-hidden">
 
+    <!-- 상단 공통 바 -->
+    <div class="bg-white border-b border-gray-200 px-4 py-2.5 flex items-center justify-between">
+      <button onclick="toggleSidebar(true)" class="md:hidden text-gray-600 font-bold text-lg px-2">☰</button>
+      <div class="hidden md:block text-xs text-gray-400" id="t-main-title"></div>
+      <div class="flex items-center gap-2">
+        <span class="text-sm">🌐</span>
+        <select id="lang-select" onchange="changeLang(this.value)" class="text-xs border border-gray-300 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-indigo-500"></select>
+      </div>
+    </div>
+
     <!-- 1. 문법 클리닉 화면 -->
-    <section id="view-clinic" class="flex-1 flex flex-col h-full">
-      <header class="bg-white border-b border-gray-200 p-4">
-        <h2 id="room-title" class="text-lg font-bold mb-3">문법 방을 불러오는 중...</h2>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="sendStep(1)" class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg hover:bg-emerald-100">🌱 1단계: 기본 개념과 형태 규칙</button>
-          <button onclick="sendStep(2)" class="text-xs bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-100">🌿 2단계: 핵심 사용법과 특징</button>
-          <button onclick="sendStep(3)" class="text-xs bg-purple-50 text-purple-700 border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-100">🌳 3단계: 심화 표현 및 주의할 점</button>
+    <section id="view-clinic" class="flex-1 flex flex-col overflow-hidden">
+      <header class="bg-white border-b border-gray-200 p-4 space-y-3 overflow-y-auto max-h-80">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 id="room-title" class="text-lg font-bold">...</h2>
+          <button id="quiz-toggle-btn" onclick="toggleQuizBox()" class="hidden text-xs bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-lg font-semibold hover:bg-amber-100"></button>
         </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="t-btn-l1" onclick="sendStep(1)" class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg hover:bg-emerald-100"></button>
+          <button id="t-btn-l2" onclick="sendStep(2)" class="text-xs bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-100"></button>
+          <button id="t-btn-l3" onclick="sendStep(3)" class="text-xs bg-purple-50 text-purple-700 border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-100"></button>
+        </div>
+
+        <!-- 교안 기반 AI 미니 퀴즈 패널 -->
+        <div id="quiz-panel" class="hidden bg-amber-50/60 border border-amber-200 rounded-xl p-4 text-sm"></div>
       </header>
+
       <div id="chat-box" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-      <form id="chat-form" class="bg-white border-t border-gray-200 p-4 flex gap-2">
-        <input id="chat-input" type="text" placeholder="질문을 입력하세요..." class="flex-1 border border-gray-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
-        <button type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-indigo-700">전송</button>
-      </form>
+
+      <div class="bg-white border-t border-gray-200 px-4 pt-2 pb-4">
+        <p id="t-chat-warn" class="text-[11px] text-gray-400 mb-2"></p>
+        <form id="chat-form" class="flex gap-2">
+          <input id="chat-input" type="text" class="flex-1 border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
+          <button id="t-btn-send" type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-700"></button>
+        </form>
+      </div>
     </section>
 
-    <!-- 2. 내 학습 기록 화면 -->
-    <section id="view-history" class="flex-1 overflow-y-auto p-8 hidden">
-      <h2 class="text-2xl font-bold mb-2">🏆 내 학습 기록</h2>
-      <p class="text-sm text-gray-500 mb-6">지금까지 여러 문법 방에서 나눈 대화들을 한눈에 모아볼 수 있습니다.</p>
+    <!-- 2. 퀴즈 복습 노트 화면 -->
+    <section id="view-quiznote" class="flex-1 overflow-y-auto p-6 md:p-8 hidden">
+      <h2 id="t-quiznote-title" class="text-2xl font-bold mb-1"></h2>
+      <p id="t-note-desc" class="text-sm text-gray-500 mb-6"></p>
+      <div id="quiznote-container" class="space-y-4"></div>
+    </section>
+
+    <!-- 3. 내 학습 기록 화면 -->
+    <section id="view-history" class="flex-1 overflow-y-auto p-6 md:p-8 hidden">
+      <h2 id="t-history-title" class="text-2xl font-bold mb-1"></h2>
+      <p id="t-history-desc" class="text-sm text-gray-500 mb-4"></p>
+      <input id="history-search" type="text" oninput="renderHistory()" class="w-full max-w-xl border border-gray-300 rounded-xl px-4 py-2.5 text-sm mb-6 bg-white" />
       <div id="history-container" class="space-y-4"></div>
     </section>
 
-    <!-- 3. 관리자 대시보드 화면 -->
-    <section id="view-admin" class="flex-1 overflow-y-auto p-8 hidden">
-      <div class="flex items-center justify-between mb-6">
+    <!-- 4. 커뮤니티 게시판 화면 -->
+    <section id="view-board" class="flex-1 overflow-y-auto p-6 md:p-8 hidden">
+      <h2 id="t-board-title" class="text-2xl font-bold mb-4"></h2>
+      <div class="bg-white border rounded-2xl p-4 mb-6 shadow-sm">
+        <textarea id="board-input" rows="3" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2"></textarea>
+        <div class="flex justify-end">
+          <button id="t-board-btn" onclick="submitPost()" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-700"></button>
+        </div>
+      </div>
+      <div id="posts-container" class="space-y-4"></div>
+    </section>
+
+    <!-- 5. 관리자 대시보드 화면 -->
+    <section id="view-admin" class="flex-1 overflow-y-auto p-6 md:p-8 hidden">
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
           <h2 class="text-2xl font-bold">📊 관리자 대시보드</h2>
           <p class="text-sm text-gray-500">실시간 이용 통계 및 질문 로그 (Firestore)</p>
@@ -101,6 +159,7 @@
             <tr>
               <th class="p-3">⏰ 시간</th>
               <th class="p-3">👤 사용자</th>
+              <th class="p-3">🌐 언어</th>
               <th class="p-3">🚪 주제</th>
               <th class="p-3">💬 질문 내용</th>
             </tr>
@@ -112,17 +171,306 @@
   </main>
 
   <script>
+    const UI_TEXTS = {
+      "한국어": {
+        main_title: "한국어 문법 클리닉에 오신 것을 환영합니다! 👋",
+        menu_clinic: "📚 문법 클리닉 홈", menu_quiz_note: "📝 퀴즈 복습 노트", menu_history: "🏆 내 학습 기록", menu_board: "💬 커뮤니티 게시판",
+        clinic: "클리닉", select_room: "학습할 문법 목록", input_prompt: "질문을 입력하세요...", btn_send: "전송", btn_logout: "로그아웃", login_required: "로그인 필요",
+        welcome: "안녕하세요! **{room}**에 오신 것을 환영합니다. 오늘 어떤 점이 궁금하신가요?",
+        loading: "🤖 선생님이 답변을 작성 중입니다...", loading_list: "불러오는 중...",
+        login_title: "🔐 로그인 / 회원가입", login_prompt: "💬 챗봇과 대화하거나 서비스를 이용하려면 로그인(또는 비회원 시작)이 필요합니다.",
+        email: "이메일 주소", pwd: "비밀번호", btn_login: "로그인", btn_signup: "회원가입", btn_guest: "👤 비회원으로 시작하기",
+        signup_agree: "개인정보 수집 및 이용 동의 (필수)", guest_agree: "서비스 품질 향상을 위한 대화 기록 무기명 수집에 동의합니다. (필수)",
+        agree_warn_signup: "회원가입을 위해 개인정보 수집 및 이용에 동의해 주세요.", agree_warn_guest: "비회원 이용을 위해 데이터 수집에 동의해 주세요.",
+        fill_fields: "이메일과 비밀번호를 모두 입력하세요.", signup_ok: "회원가입 완료! 이제 로그인 버튼을 눌러주세요.", confirm_delete: "정말 삭제하시겠습니까?",
+        chat_warn: "⚠️ 대화 내용은 서비스 품질 향상을 위해 익명으로 수집될 수 있습니다. 개인정보(이름, 연락처 등)를 절대 입력하지 마세요.",
+        history_desc: "지금까지 여러 문법 방에서 나눈 대화들을 한눈에 모아볼 수 있습니다.",
+        history_search: "🔍 검색어 입력 (문법 방 이름이나 질문 내용을 검색해 보세요)",
+        history_no_record: "아직 대화 기록이 없습니다. 문법 클리닉에서 첫 질문을 남겨보세요!",
+        no_search_result: "'{q}'에 대한 검색 결과가 없습니다.",
+        note_desc: "지금까지 푼 미니 퀴즈의 상세 기록과 오답을 복습해 보세요!", no_quiz: "아직 푼 퀴즈가 없습니다. 문법 클리닉에서 먼저 풀어보세요!",
+        my_ans: "내 답", correct_ans: "정답",
+        board_title: "📢 커뮤니티 게시판", board_prompt: "궁금한 점이나 의견을 남겨주세요!", board_btn: "게시글 작성",
+        like: "👍 공감", comment_prompt: "댓글을 남겨주세요...", comment_btn: "댓글 달기", delete_btn: "🗑️ 삭제",
+        btn_l1: "🌱 1단계: 기본 개념과 형태 규칙", btn_l2: "🌿 2단계: 핵심 사용법과 특징", btn_l3: "🌳 3단계: 심화 표현 및 주의할 점",
+        p_l1: "'{room}' 문법 문서에서 [1단계]에 해당하는 기본 개념과 형태 규칙을 설명해 줘.",
+        p_l2: "'{room}' 문법 문서에서 [2단계]에 해당하는 핵심 사용법이나 특징을 설명해 줘.",
+        p_l3: "'{room}' 문법 문서에서 [3단계]에 해당하는 심화 표현이나 주의해야 할 점을 설명해 줘.",
+        quiz_btn: "📝 미니 퀴즈 풀기", quiz_title: "미니 퀴즈",
+        quiz_loading: "🤖 '{room}' 교안을 바탕으로 맞춤 퀴즈를 만들고 있어요...",
+        quiz_check: "정답 확인", quiz_select_warn: "보기를 선택해 주세요!",
+        quiz_correct: "⭕ 정답입니다! 훌륭해요!", quiz_wrong: "❌ 아쉬워요! 정답은 '{ans}' 입니다.",
+        quiz_next: "다음 문제 ➡️", quiz_finish: "최종 결과 확인 ➡️",
+        quiz_done: "🎉 퀴즈 완료!", quiz_saved: "결과가 퀴즈 복습 노트에 자동 저장되었습니다.", quiz_retry: "🔄 새 문제 만들기"
+      },
+      "English": {
+        main_title: "Welcome to Korean Grammar Clinic! 👋",
+        menu_clinic: "📚 Clinic Home", menu_quiz_note: "📝 Quiz Review Note", menu_history: "🏆 My History", menu_board: "💬 Community Board",
+        clinic: "Clinic", select_room: "Grammar Topics", input_prompt: "Enter your question...", btn_send: "Send", btn_logout: "Logout", login_required: "Sign in required",
+        welcome: "Hello! Welcome to the **{room}**. What questions do you have today?",
+        loading: "🤖 Teacher is thinking...", loading_list: "Loading...",
+        login_title: "🔐 Sign In / Sign Up", login_prompt: "💬 Please sign in (or start as a guest) to chat with the bot or use the service.",
+        email: "Email", pwd: "Password", btn_login: "Sign In", btn_signup: "Sign Up", btn_guest: "👤 Continue as Guest",
+        signup_agree: "I agree to the collection and use of personal information (Required)", guest_agree: "I agree to the anonymous collection of chat logs for service improvement (Required)",
+        agree_warn_signup: "Please agree to the privacy policy to sign up.", agree_warn_guest: "Please agree to the data collection to continue as guest.",
+        fill_fields: "Please enter both email and password.", signup_ok: "Sign up complete! Please click Sign In.", confirm_delete: "Are you sure you want to delete this?",
+        chat_warn: "⚠️ Chat logs may be collected anonymously to improve service quality. Do NOT enter personal information.",
+        history_desc: "You can view all your conversations from various grammar rooms at a glance.",
+        history_search: "🔍 Search (Enter a grammar topic or keyword)",
+        history_no_record: "No chat history found. Leave your first question in the Grammar Clinic!",
+        no_search_result: "No search results found for '{q}'.",
+        note_desc: "Review your quiz history and mistakes here!", no_quiz: "No quiz records yet. Go take a quiz in the Grammar Clinic!",
+        my_ans: "My answer", correct_ans: "Answer",
+        board_title: "📢 Community Board", board_prompt: "Share your questions or feedback!", board_btn: "Post",
+        like: "👍 Like", comment_prompt: "Write a comment...", comment_btn: "Reply", delete_btn: "🗑️ Delete",
+        btn_l1: "🌱 Step 1: Basic Concepts & Form Rules", btn_l2: "🌿 Step 2: Core Usage & Features", btn_l3: "🌳 Step 3: Advanced Expressions & Tips",
+        p_l1: "Please explain the [Step 1] basic concepts and form rules from the '{room}' grammar document.",
+        p_l2: "Please explain the [Step 2] core usage or features from the '{room}' grammar document.",
+        p_l3: "Please explain the [Step 3] advanced expressions or points to note from the '{room}' grammar document.",
+        quiz_btn: "📝 Take Mini Quiz", quiz_title: "Mini Quiz",
+        quiz_loading: "🤖 Creating a custom quiz based on '{room}'...",
+        quiz_check: "Check Answer", quiz_select_warn: "Please select an option!",
+        quiz_correct: "⭕ Correct! Great job!", quiz_wrong: "❌ Not quite! The answer is '{ans}'.",
+        quiz_next: "Next Question ➡️", quiz_finish: "See Final Result ➡️",
+        quiz_done: "🎉 Quiz Complete!", quiz_saved: "Your results have been saved to the Quiz Review Note.", quiz_retry: "🔄 Generate New Quiz"
+      },
+      "日本語": {
+        main_title: "韓国語文法クリニックへようこそ！ 👋",
+        menu_clinic: "📚 クリニックホーム", menu_quiz_note: "📝 クイズ復習ノート", menu_history: "🏆 学習履歴", menu_board: "💬 コミュニティ",
+        clinic: "クリニック", select_room: "文法トピック", input_prompt: "質問を入力...", btn_send: "送信", btn_logout: "ログアウト", login_required: "ログイン必要",
+        welcome: "こんにちは！ **{room}** へようこそ。どんな質問がありますか？",
+        loading: "🤖 考え中...", loading_list: "読み込み中...",
+        login_title: "🔐 ログイン / 新規登録", login_prompt: "💬 チャットボットを利用するには、ログイン（またはゲスト開始）が必要です。",
+        email: "メールアドレス", pwd: "パスワード", btn_login: "ログイン", btn_signup: "新規登録", btn_guest: "👤 ゲストとして続ける",
+        signup_agree: "個人情報の収集および利用に同意します（必須）", guest_agree: "サービス向上のための対話記録の無名収集に同意します（必須）",
+        agree_warn_signup: "会員登録には個人情報収集への同意が必要です。", agree_warn_guest: "ゲスト利用にはデータ収集への同意が必要です。",
+        fill_fields: "メールアドレスとパスワードを入力してください。", signup_ok: "登録完了！ログインボタンを押してください。", confirm_delete: "本当に削除しますか？",
+        chat_warn: "⚠️ 対話内容はサービス向上のため無名で収集される場合があります。個人情報は入力しないでください。",
+        history_desc: "これまで様々な文法ルームで交わした会話をひと目で確認できます。",
+        history_search: "🔍 検索 (文法トピックやキーワードを入力してください)",
+        history_no_record: "まだ会話履歴がありません。",
+        no_search_result: "'{q}' の検索結果がありません。",
+        note_desc: "これまでのクイズ記録と誤答を復習しましょう！", no_quiz: "まだクイズの履歴がありません。",
+        my_ans: "自分の答え", correct_ans: "正解",
+        board_title: "📢 コミュニティ掲示板", board_prompt: "質問や意見を共有しましょう！", board_btn: "投稿",
+        like: "👍 いいね", comment_prompt: "コメントを入力...", comment_btn: "返信", delete_btn: "🗑️ 削除",
+        btn_l1: "🌱 第1段階：基本概念と形態規則", btn_l2: "🌿 第2段階：核心的な使い方と特徴", btn_l3: "🌳 第3段階：深化表現と注意点",
+        p_l1: "'{room}' の文法ドキュメントから、[1段階] に該当する基本概念と形態規則を説明してください。",
+        p_l2: "'{room}' の文法ドキュメントから、[2段階] に該当する核心的な使い方や特徴を説明してください。",
+        p_l3: "'{room}' の文法ドキュメントから、[3段階] に該当する深化表現や注意点を説明してください。",
+        quiz_btn: "📝 ミニクイズを解く", quiz_title: "ミニクイズ",
+        quiz_loading: "🤖 '{room}' の教材をもとにクイズを作成中...",
+        quiz_check: "答え合わせ", quiz_select_warn: "選択肢を選んでください！",
+        quiz_correct: "⭕ 正解です！素晴らしい！", quiz_wrong: "❌ 残念！正解は '{ans}' です。",
+        quiz_next: "次の問題 ➡️", quiz_finish: "結果を見る ➡️",
+        quiz_done: "🎉 クイズ完了！", quiz_saved: "結果はクイズ復習ノートに自動保存されました。", quiz_retry: "🔄 新しい問題を作る"
+      },
+      "中文": {
+        main_title: "欢迎来到韩国语语法诊所！ 👋",
+        menu_clinic: "📚 语法诊所主页", menu_quiz_note: "📝 测验复习本", menu_history: "🏆 我的学习记录", menu_board: "💬 社区论坛",
+        clinic: "诊所", select_room: "语法主题", input_prompt: "请输入问题...", btn_send: "发送", btn_logout: "退出", login_required: "需要登录",
+        welcome: "你好！欢迎来到 **{room}**。有什么想问的吗？",
+        loading: "🤖 思考中...", loading_list: "加载中...",
+        login_title: "🔐 登录 / 注册", login_prompt: "💬 请登录（或以游客身份开始）以进行对话或使用服务。",
+        email: "邮箱", pwd: "密码", btn_login: "登录", btn_signup: "注册", btn_guest: "👤 以游客身份继续",
+        signup_agree: "我同意收集和使用个人信息（必填）", guest_agree: "我同意匿名收集聊天记录以用于改进服务（必填）",
+        agree_warn_signup: "请同意隐私政策以进行注册。", agree_warn_guest: "请同意数据收集以游客身份继续。",
+        fill_fields: "请输入邮箱和密码。", signup_ok: "注册成功！请点击登录按钮。", confirm_delete: "确定要删除吗？",
+        chat_warn: "⚠️ 聊天记录可能会被匿名收集以用于改进服务质量。请勿输入个人信息。",
+        history_desc: "您可以一目了然地查看在各个语法聊天室中的所有对话。",
+        history_search: "🔍 输入关键字 (搜索语法聊天室名称或对话内容)",
+        history_no_record: "暂无对话记录。",
+        no_search_result: "没有找到关于 '{q}' 的搜索结果。",
+        note_desc: "复习您的测验历史和错题！", no_quiz: "暂无测验记录。",
+        my_ans: "我的答案", correct_ans: "正确答案",
+        board_title: "📢 社区论坛", board_prompt: "分享您的问题或意见！", board_btn: "发布",
+        like: "👍 赞", comment_prompt: "写评论...", comment_btn: "回复", delete_btn: "🗑️ 删除",
+        btn_l1: "🌱 第1阶段：基本概念与形态规则", btn_l2: "🌿 第2阶段：核心用法与特征", btn_l3: "🌳 第3阶段：进阶表达与注意事项",
+        p_l1: "请解释 '{room}' 语法文件中 [1阶段] 的基本概念和形态规则。",
+        p_l2: "请解释 '{room}' 语法文件中 [2阶段] 的核心用法或特征。",
+        p_l3: "请解释 '{room}' 语法文件中 [3阶段] 的进阶表达和注意事项。",
+        quiz_btn: "📝 做迷你测验", quiz_title: "迷你测验",
+        quiz_loading: "🤖 正在根据 '{room}' 教材生成测验...",
+        quiz_check: "检查答案", quiz_select_warn: "请选择一个选项！",
+        quiz_correct: "⭕ 回答正确！太棒了！", quiz_wrong: "❌ 答错了！正确答案是 '{ans}'。",
+        quiz_next: "下一题 ➡️", quiz_finish: "查看最终结果 ➡️",
+        quiz_done: "🎉 测验完成！", quiz_saved: "结果已自动保存到测验复习本。", quiz_retry: "🔄 生成新题"
+      },
+      "Tiếng Việt": {
+        main_title: "Chào mừng đến với Phòng khám Ngữ pháp Tiếng Hàn! 👋",
+        menu_clinic: "📚 Trang chủ Phòng khám", menu_quiz_note: "📝 Ghi chú ôn tập", menu_history: "🏆 Lịch sử học tập", menu_board: "💬 Cộng đồng",
+        clinic: "Phòng khám", select_room: "Chủ đề ngữ pháp", input_prompt: "Nhập câu hỏi...", btn_send: "Gửi", btn_logout: "Đăng xuất", login_required: "Cần đăng nhập",
+        welcome: "Xin chào! Chào mừng đến với **{room}**. Bạn có câu hỏi nào?",
+        loading: "🤖 Đang nghĩ...", loading_list: "Đang tải...",
+        login_title: "🔐 Đăng nhập / Đăng ký", login_prompt: "💬 Vui lòng đăng nhập (hoặc tiếp tục với tư cách khách) để sử dụng dịch vụ.",
+        email: "Email", pwd: "Mật khẩu", btn_login: "Đăng nhập", btn_signup: "Đăng ký", btn_guest: "👤 Tiếp tục với tư cách khách",
+        signup_agree: "Tôi đồng ý thu thập và sử dụng thông tin cá nhân (Bắt buộc)", guest_agree: "Tôi đồng ý thu thập ẩn danh lịch sử trò chuyện để cải thiện dịch vụ (Bắt buộc)",
+        agree_warn_signup: "Vui lòng đồng ý với chính sách bảo mật để đăng ký.", agree_warn_guest: "Vui lòng đồng ý thu thập dữ liệu để tiếp tục với tư cách khách.",
+        fill_fields: "Vui lòng nhập đầy đủ email và mật khẩu.", signup_ok: "Đăng ký thành công! Hãy nhấn Đăng nhập.", confirm_delete: "Bạn có chắc chắn muốn xóa?",
+        chat_warn: "⚠️ Lịch sử trò chuyện có thể được thu thập ẩn danh. TUYỆT ĐỐI KHÔNG nhập thông tin cá nhân.",
+        history_desc: "Xem lại tất cả các cuộc trò chuyện từ các phòng ngữ pháp.",
+        history_search: "🔍 Nhập từ khóa tìm kiếm",
+        history_no_record: "Chưa có lịch sử trò chuyện.",
+        no_search_result: "Không tìm thấy kết quả cho '{q}'.",
+        note_desc: "Xem lại lịch sử bài kiểm tra và các lỗi sai của bạn tại đây!", no_quiz: "Chưa có bài kiểm tra nào.",
+        my_ans: "Câu trả lời của tôi", correct_ans: "Đáp án",
+        board_title: "📢 Bảng cộng đồng", board_prompt: "Chia sẻ câu hỏi hoặc ý kiến!", board_btn: "Đăng",
+        like: "👍 Thích", comment_prompt: "Viết bình luận...", comment_btn: "Trả lời", delete_btn: "🗑️ Xóa",
+        btn_l1: "🌱 Bước 1: Khái niệm cơ bản & Quy tắc hình thái", btn_l2: "🌿 Bước 2: Cách sử dụng chính & Đặc điểm", btn_l3: "🌳 Bước 3: Biểu hiện nâng cao & Lưu ý",
+        p_l1: "Vui lòng giải thích khái niệm cơ bản và quy tắc hình thái của [Bước 1] trong tài liệu ngữ pháp '{room}'.",
+        p_l2: "Vui lòng giải thích cách sử dụng chính hoặc đặc điểm của [Bước 2] trong tài liệu ngữ pháp '{room}'.",
+        p_l3: "Vui lòng giải thích các biểu hiện nâng cao hoặc lưu ý của [Bước 3] trong tài liệu ngữ pháp '{room}'.",
+        quiz_btn: "📝 Làm bài kiểm tra", quiz_title: "Bài kiểm tra nhỏ",
+        quiz_loading: "🤖 Đang tạo bài kiểm tra từ tài liệu '{room}'...",
+        quiz_check: "Kiểm tra đáp án", quiz_select_warn: "Vui lòng chọn một đáp án!",
+        quiz_correct: "⭕ Chính xác! Tuyệt vời!", quiz_wrong: "❌ Chưa đúng! Đáp án là '{ans}'.",
+        quiz_next: "Câu tiếp theo ➡️", quiz_finish: "Xem kết quả ➡️",
+        quiz_done: "🎉 Hoàn thành!", quiz_saved: "Kết quả đã được lưu vào Ghi chú ôn tập.", quiz_retry: "🔄 Tạo câu hỏi mới"
+      },
+      "Français": {
+        main_title: "Bienvenue à la Clinique de Grammaire Coréenne ! 👋",
+        menu_clinic: "📚 Accueil Clinique", menu_quiz_note: "📝 Notes de révision", menu_history: "🏆 Mon Historique", menu_board: "💬 Forum Communautaire",
+        clinic: "Clinique", select_room: "Sujets de Grammaire", input_prompt: "Entrez votre question...", btn_send: "Envoyer", btn_logout: "Déconnexion", login_required: "Connexion requise",
+        welcome: "Bonjour ! Bienvenue dans la **{room}**. Quelles questions avez-vous ?",
+        loading: "🤖 Réflexion...", loading_list: "Chargement...",
+        login_title: "🔐 Connexion / Inscription", login_prompt: "💬 Veuillez vous connecter (ou continuer en tant qu'invité) pour utiliser le service.",
+        email: "E-mail", pwd: "Mot de passe", btn_login: "Se connecter", btn_signup: "S'inscrire", btn_guest: "👤 Continuer en tant qu'invité",
+        signup_agree: "J'accepte la collecte et l'utilisation d'informations personnelles (Requis)", guest_agree: "J'accepte la collecte anonyme des journaux de discussion (Requis)",
+        agree_warn_signup: "Veuillez accepter la politique de confidentialité.", agree_warn_guest: "Veuillez accepter la collecte de données.",
+        fill_fields: "Veuillez remplir l'e-mail et le mot de passe.", signup_ok: "Inscription réussie ! Veuillez vous connecter.", confirm_delete: "Voulez-vous vraiment supprimer ?",
+        chat_warn: "⚠️ Les discussions peuvent être collectées anonymement. N'entrez PAS d'informations personnelles.",
+        history_desc: "Consultez toutes vos conversations en un coup d'œil.",
+        history_search: "🔍 Rechercher (Entrez un thème ou un mot-clé)",
+        history_no_record: "Aucun historique de chat.",
+        no_search_result: "Aucun résultat pour '{q}'.",
+        note_desc: "Revoyez votre historique de quiz et vos erreurs ici !", no_quiz: "Aucun quiz pour le moment.",
+        my_ans: "Ma réponse", correct_ans: "Réponse",
+        board_title: "📢 Forum Communautaire", board_prompt: "Partagez vos questions ou commentaires !", board_btn: "Publier",
+        like: "👍 J'aime", comment_prompt: "Écrire un commentaire...", comment_btn: "Répondre", delete_btn: "🗑️ Supprimer",
+        btn_l1: "🌱 Étape 1 : Concepts de base et Règles", btn_l2: "🌿 Étape 2 : Utilisation principale", btn_l3: "🌳 Étape 3 : Expressions Avancées",
+        p_l1: "Veuillez expliquer les concepts de base de l'[Étape 1] du document '{room}'.",
+        p_l2: "Veuillez expliquer l'utilisation principale de l'[Étape 2] du document '{room}'.",
+        p_l3: "Veuillez expliquer les expressions avancées de l'[Étape 3] du document '{room}'.",
+        quiz_btn: "📝 Faire le mini-quiz", quiz_title: "Mini-quiz",
+        quiz_loading: "🤖 Création d'un quiz basé sur '{room}'...",
+        quiz_check: "Vérifier", quiz_select_warn: "Veuillez choisir une réponse !",
+        quiz_correct: "⭕ Correct ! Bravo !", quiz_wrong: "❌ Dommage ! La réponse est '{ans}'.",
+        quiz_next: "Question suivante ➡️", quiz_finish: "Voir le résultat ➡️",
+        quiz_done: "🎉 Quiz terminé !", quiz_saved: "Vos résultats ont été enregistrés dans les Notes de révision.", quiz_retry: "🔄 Nouveau quiz"
+      },
+      "हिन्दी": {
+        main_title: "कोरियाई व्याकरण क्लिनिक में आपका स्वागत है! 👋",
+        menu_clinic: "📚 क्लिनिक होम", menu_quiz_note: "📝 क्विज़ नोट्स", menu_history: "🏆 मेरा इतिहास", menu_board: "💬 कम्युनिटी बोर्ड",
+        clinic: "क्लिनिक", select_room: "व्याकरण विषय", input_prompt: "अपना प्रश्न दर्ज करें...", btn_send: "भेजें", btn_logout: "लॉग आउट", login_required: "लॉगिन आवश्यक",
+        welcome: "नमस्ते! **{room}** में आपका स्वागत है। आज आपके क्या प्रश्न हैं?",
+        loading: "🤖 सोच रहा हूँ...", loading_list: "लोड हो रहा है...",
+        login_title: "🔐 साइन इन / साइन अप", login_prompt: "💬 सेवा का उपयोग करने के लिए कृपया साइन इन करें (या अतिथि के रूप में जारी रखें)।",
+        email: "ईमेल", pwd: "पासवर्ड", btn_login: "साइन इन", btn_signup: "साइन अप", btn_guest: "👤 अतिथि के रूप में जारी रखें",
+        signup_agree: "व्यक्तिगत जानकारी संग्रह के लिए सहमत हूँ (आवश्यक)", guest_agree: "डेटा संग्रह के लिए सहमत हूँ (आवश्यक)",
+        agree_warn_signup: "कृपया गोपनीयता नीति से सहमत हों।", agree_warn_guest: "कृपया डेटा संग्रह से सहमत हों।",
+        fill_fields: "कृपया ईमेल और पासवर्ड दोनों दर्ज करें।", signup_ok: "साइन अप पूरा हुआ! अब साइन इन करें।", confirm_delete: "क्या आप वाकई इसे हटाना चाहते हैं?",
+        chat_warn: "⚠️ व्यक्तिगत जानकारी दर्ज न करें।",
+        history_desc: "आप अपनी सभी बातचीत देख सकते हैं।",
+        history_search: "🔍 खोजें",
+        history_no_record: "कोई चैट इतिहास नहीं मिला।",
+        no_search_result: "'{q}' के लिए कोई परिणाम नहीं मिला।",
+        note_desc: "अपने क्विज़ इतिहास की समीक्षा करें!", no_quiz: "अभी तक कोई क्विज़ रिकॉर्ड नहीं है।",
+        my_ans: "मेरा उत्तर", correct_ans: "सही उत्तर",
+        board_title: "📢 सामुदायिक बोर्ड", board_prompt: "अपने प्रश्न या प्रतिक्रिया साझा करें!", board_btn: "पोस्ट करें",
+        like: "👍 लाइक", comment_prompt: "एक टिप्पणी लिखें...", comment_btn: "उत्तर दें", delete_btn: "🗑️ हटाएं",
+        btn_l1: "🌱 चरण 1: मूल अवधारणाएं", btn_l2: "🌿 चरण 2: मुख्य उपयोग", btn_l3: "🌳 चरण 3: उन्नत अभिव्यक्तियां",
+        p_l1: "'{room}' व्याकरण दस्तावेज़ से [चरण 1] की मूल अवधारणाओं की व्याख्या करें।",
+        p_l2: "'{room}' व्याकरण दस्तावेज़ से [चरण 2] के मुख्य उपयोग की व्याख्या करें।",
+        p_l3: "'{room}' व्याकरण दस्तावेज़ से [चरण 3] की उन्नत अभिव्यक्तियों की व्याख्या करें।",
+        quiz_btn: "📝 मिनी क्विज़ लें", quiz_title: "मिनी क्विज़",
+        quiz_loading: "🤖 '{room}' के आधार पर क्विज़ बनाया जा रहा है...",
+        quiz_check: "उत्तर जांचें", quiz_select_warn: "कृपया एक विकल्प चुनें!",
+        quiz_correct: "⭕ सही उत्तर! बहुत बढ़िया!", quiz_wrong: "❌ गलत! सही उत्तर '{ans}' है।",
+        quiz_next: "अगला प्रश्न ➡️", quiz_finish: "परिणाम देखें ➡️",
+        quiz_done: "🎉 क्विज़ पूरा हुआ!", quiz_saved: "परिणाम क्विज़ नोट्स में सहेजे गए हैं।", quiz_retry: "🔄 नया क्विज़ बनाएं"
+      }
+    };
+
+    let currentLang = localStorage.getItem("selected_lang") || "한국어";
     let rooms = [];
     let currentRoom = "";
     let chatHistories = {};
+    let allHistoryCache = [];
     let userEmail = localStorage.getItem("user_email") || null;
     let adminPassword = "";
+    let currentQuizzes = [];
+    let quizState = { idx: 0, score: 0, checked: false, selected: null, details: [] };
+
+    const t = () => UI_TEXTS[currentLang] || UI_TEXTS["한국어"];
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    function toggleSidebar(open) {
+      document.getElementById("sidebar").classList.toggle("-translate-x-full", !open);
+      document.getElementById("sidebar-backdrop").classList.toggle("hidden", !open);
+    }
+
+    function initLangSelectors() {
+      const options = Object.keys(UI_TEXTS).map(l => `<option value="${l}" ${l === currentLang ? "selected" : ""}>${l}</option>`).join("");
+      document.getElementById("lang-select").innerHTML = options;
+      document.getElementById("modal-lang-select").innerHTML = options;
+      applyTranslations();
+    }
+
+    function changeLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("selected_lang", lang);
+      document.getElementById("lang-select").value = lang;
+      document.getElementById("modal-lang-select").value = lang;
+      applyTranslations();
+      checkLoginUI();
+      renderRoomList();
+      if (currentRoom) document.getElementById("room-title").textContent = `🚪 ${currentRoom} ${t().clinic}`;
+      if (!document.getElementById("quiz-panel").classList.contains("hidden") && currentQuizzes.length) {
+        renderQuiz();
+      }
+    }
+
+    function applyTranslations() {
+      const L = t();
+      document.getElementById("t-main-title").textContent = L.main_title;
+      document.getElementById("t-btn-logout").textContent = L.btn_logout;
+      document.getElementById("t-btn-send").textContent = L.btn_send;
+      document.getElementById("quiz-toggle-btn").textContent = L.quiz_btn;
+      document.getElementById("nav-clinic").textContent = L.menu_clinic;
+      document.getElementById("nav-quiznote").textContent = L.menu_quiz_note;
+      document.getElementById("nav-history").textContent = L.menu_history;
+      document.getElementById("nav-board").textContent = L.menu_board;
+      document.getElementById("t-select-room").textContent = L.select_room;
+      document.getElementById("chat-input").placeholder = L.input_prompt;
+      document.getElementById("t-chat-warn").textContent = L.chat_warn;
+      document.getElementById("t-login-title").textContent = L.login_title;
+      document.getElementById("t-login-prompt").textContent = L.login_prompt;
+      document.getElementById("auth-email").placeholder = L.email;
+      document.getElementById("auth-pwd").placeholder = L.pwd;
+      document.getElementById("t-btn-login").textContent = L.btn_login;
+      document.getElementById("t-btn-signup").textContent = L.btn_signup;
+      document.getElementById("t-btn-guest").textContent = L.btn_guest;
+      document.getElementById("t-signup-agree").textContent = L.signup_agree;
+      document.getElementById("t-guest-agree").textContent = L.guest_agree;
+      document.getElementById("t-history-title").textContent = L.menu_history;
+      document.getElementById("t-history-desc").textContent = L.history_desc;
+      document.getElementById("history-search").placeholder = L.history_search;
+      document.getElementById("t-quiznote-title").textContent = L.menu_quiz_note;
+      document.getElementById("t-note-desc").textContent = L.note_desc;
+      document.getElementById("t-board-title").textContent = L.board_title;
+      document.getElementById("board-input").placeholder = L.board_prompt;
+      document.getElementById("t-board-btn").textContent = L.board_btn;
+      document.getElementById("t-btn-l1").textContent = L.btn_l1;
+      document.getElementById("t-btn-l2").textContent = L.btn_l2;
+      document.getElementById("t-btn-l3").textContent = L.btn_l3;
+    }
 
     async function init() {
+      initLangSelectors();
       checkLoginUI();
       const res = await fetch("/api/rooms");
       const data = await res.json();
-      rooms = data.rooms;
+      rooms = data.rooms || [];
       if (rooms.length > 0) selectRoom(rooms[0]);
     }
 
@@ -134,7 +482,7 @@
         display.textContent = `👤 ${userEmail}`;
       } else {
         modal.classList.remove("hidden");
-        display.textContent = "로그인 필요";
+        display.textContent = t().login_required;
       }
     }
 
@@ -142,7 +490,12 @@
       const email = document.getElementById("auth-email").value.trim();
       const password = document.getElementById("auth-pwd").value.trim();
       const msgEl = document.getElementById("auth-msg");
-      if (!email || !password) return (msgEl.textContent = "이메일과 비밀번호를 모두 입력하세요.");
+      msgEl.className = "text-xs text-red-500 mt-3 text-center";
+
+      if (type === "signup" && !document.getElementById("signup-agree").checked) {
+        return (msgEl.textContent = t().agree_warn_signup);
+      }
+      if (!email || !password) return (msgEl.textContent = t().fill_fields);
 
       const res = await fetch(`/api/${type}`, {
         method: "POST",
@@ -150,23 +503,31 @@
         body: JSON.stringify({ email, password })
       });
       const data = await res.json();
-      if (!res.ok) return (msgEl.textContent = data.detail || "오류가 발생했습니다.");
+      if (!res.ok) return (msgEl.textContent = data.detail || "Error");
 
       if (type === "signup") {
         msgEl.className = "text-xs text-emerald-600 mt-3 text-center";
-        msgEl.textContent = "회원가입 완료! 이제 로그인 버튼을 눌러주세요.";
+        msgEl.textContent = t().signup_ok;
       } else {
         userEmail = data.email;
         localStorage.setItem("user_email", userEmail);
+        chatHistories = {};
         checkLoginUI();
+        if (currentRoom) selectRoom(currentRoom);
       }
     }
 
     function handleGuest() {
-      const rand = Math.random().toString(36).substring(2, 6);
-      userEmail = `Guest_${rand}`;
+      const msgEl = document.getElementById("auth-msg");
+      if (!document.getElementById("guest-agree").checked) {
+        msgEl.className = "text-xs text-red-500 mt-3 text-center";
+        return (msgEl.textContent = t().agree_warn_guest);
+      }
+      userEmail = `Guest_${Math.random().toString(36).substring(2, 6)}`;
       localStorage.setItem("user_email", userEmail);
+      chatHistories = {};
       checkLoginUI();
+      if (currentRoom) selectRoom(currentRoom);
     }
 
     function logout() {
@@ -177,7 +538,8 @@
     }
 
     function switchView(view) {
-      ["clinic", "history", "admin"].forEach(v => {
+      toggleSidebar(false);
+      ["clinic", "quiznote", "history", "board", "admin"].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
         const btn = document.getElementById(`nav-${v}`);
         if (v === view) {
@@ -189,26 +551,181 @@
         }
       });
       if (view === "history") loadHistory();
+      if (view === "quiznote") loadQuizNote();
+      if (view === "board") loadPosts();
       if (view === "admin") loadAdminLogs();
     }
 
-    async function loadHistory() {
-      const container = document.getElementById("history-container");
-      container.innerHTML = "<p class='text-sm text-gray-400'>기록을 불러오는 중...</p>";
-      const res = await fetch(`/api/history/${encodeURIComponent(userEmail)}`);
+    async function selectRoom(room) {
+      currentRoom = room;
+      switchView("clinic");
+      document.getElementById("room-title").textContent = `🚪 ${room} ${t().clinic}`;
+      renderRoomList();
+      document.getElementById("quiz-panel").classList.add("hidden");
+
+      if (!chatHistories[room]) {
+        let loaded = [];
+        if (userEmail) {
+          try {
+            const r = await fetch(`/api/chat-room/${encodeURIComponent(userEmail)}/${encodeURIComponent(room)}`);
+            const d = await r.json();
+            loaded = (d.messages || []).map(m => ({ role: m.role === "assistant" ? "model" : m.role, text: m.content }));
+          } catch {}
+        }
+        if (loaded.length === 0) {
+          loaded = [{ role: "model", text: t().welcome.replace("{room}", `${room} ${t().clinic}`) }];
+        }
+        chatHistories[room] = loaded;
+      }
+      renderMessages();
+
+      currentQuizzes = [];
+      quizState = { idx: 0, score: 0, checked: false, selected: null, details: [] };
+      document.getElementById("quiz-toggle-btn").classList.remove("hidden");
+    }
+
+    function renderRoomList() {
+      const container = document.getElementById("room-list");
+      container.innerHTML = "";
+      rooms.forEach(r => {
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${r === currentRoom ? "bg-indigo-50 text-indigo-700" : "text-gray-600 hover:bg-gray-100"}`;
+        btn.textContent = `${r} ${t().clinic}`;
+        btn.onclick = () => selectRoom(r);
+        container.appendChild(btn);
+      });
+    }
+
+    // --- 교안 기반 AI 미니 퀴즈 ---
+    async function toggleQuizBox() {
+      const panel = document.getElementById("quiz-panel");
+      const willOpen = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden");
+
+      if (willOpen) {
+        if (currentQuizzes.length === 0) {
+          await generateQuiz();
+        } else {
+          renderQuiz();
+        }
+      }
+    }
+
+    async function generateQuiz() {
+      const panel = document.getElementById("quiz-panel");
+      panel.innerHTML = `<p class="text-xs text-amber-700 font-medium py-3 text-center">${esc(t().quiz_loading.replace("{room}", currentRoom))}</p>`;
+      try {
+        const res = await fetch("/api/quiz/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ room: currentRoom, lang: currentLang })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Error");
+        currentQuizzes = data.quizzes || [];
+        quizState = { idx: 0, score: 0, checked: false, selected: null, details: [] };
+        renderQuiz();
+      } catch (err) {
+        panel.innerHTML = `<p class="text-xs text-red-500 py-2">⚠️ ${esc(err.message)}</p>`;
+      }
+    }
+
+    function renderQuiz() {
+      const panel = document.getElementById("quiz-panel");
+      const L = t();
+      if (!currentQuizzes.length) return;
+
+      if (quizState.idx < currentQuizzes.length) {
+        const q = currentQuizzes[quizState.idx];
+        panel.innerHTML = `
+          <div class="flex justify-between text-xs text-amber-700 font-semibold mb-2">
+            <span>📝 ${esc(currentRoom)} ${esc(L.quiz_title)}</span>
+            <span>Q${quizState.idx + 1} / ${currentQuizzes.length}</span>
+          </div>
+          <p class="font-bold mb-3">${esc(q.q)}</p>
+          <div class="space-y-1.5 mb-3">
+            ${q.options.map((opt) => `
+              <label class="flex items-center gap-2 bg-white border rounded-lg px-3 py-2 cursor-pointer hover:bg-amber-50 ${quizState.selected === opt ? 'border-indigo-500 ring-1 ring-indigo-500' : ''}">
+                <input type="radio" name="quiz-opt" value="${esc(opt)}" ${quizState.selected === opt ? "checked" : ""} ${quizState.checked ? "disabled" : ""} onchange="quizState.selected = this.value" />
+                <span>${esc(opt)}</span>
+              </label>
+            `).join("")}
+          </div>
+          ${!quizState.checked
+            ? `<button onclick="checkQuizAnswer()" class="w-full bg-indigo-600 text-white py-2 rounded-lg text-xs font-semibold hover:bg-indigo-700">${esc(L.quiz_check)}</button>`
+            : `<div class="mb-2 p-2.5 rounded-lg text-xs ${quizState.selected === q.answer ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'}">
+                 <p class="font-bold">${quizState.selected === q.answer ? esc(L.quiz_correct) : esc(L.quiz_wrong.replace("{ans}", q.answer))}</p>
+                 ${q.explanation ? `<p class="mt-1 text-gray-600">💡 ${esc(q.explanation)}</p>` : ""}
+               </div>
+               <button onclick="nextQuizQuestion()" class="w-full bg-emerald-600 text-white py-2 rounded-lg text-xs font-semibold hover:bg-emerald-700">
+                 ${quizState.idx < currentQuizzes.length - 1 ? esc(L.quiz_next) : esc(L.quiz_finish)}
+               </button>`
+          }
+        `;
+      } else {
+        panel.innerHTML = `
+          <div class="text-center py-2">
+            <p class="text-base font-bold text-indigo-700 mb-1">${esc(L.quiz_done)} (${quizState.score} / ${currentQuizzes.length})</p>
+            <p class="text-xs text-gray-500 mb-3">${esc(L.quiz_saved)}</p>
+            <button onclick="restartQuiz()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-indigo-700">${esc(L.quiz_retry)}</button>
+          </div>
+        `;
+      }
+    }
+
+    function checkQuizAnswer() {
+      if (!quizState.selected) return alert(t().quiz_select_warn);
+      quizState.checked = true;
+      renderQuiz();
+    }
+
+    async function nextQuizQuestion() {
+      const q = currentQuizzes[quizState.idx];
+      const isCorrect = quizState.selected === q.answer;
+      if (isCorrect) quizState.score += 1;
+      quizState.details.push({ question: q.q, user_ans: quizState.selected, correct_ans: q.answer, is_correct: isCorrect });
+      quizState.idx += 1;
+      quizState.checked = false;
+      quizState.selected = null;
+
+      if (quizState.idx >= currentQuizzes.length && userEmail) {
+        await fetch("/api/quiz/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_email: userEmail, room: currentRoom,
+            score: quizState.score, total: currentQuizzes.length, details: quizState.details
+          })
+        });
+      }
+      renderQuiz();
+    }
+
+    function restartQuiz() {
+      generateQuiz();
+    }
+
+    // --- 퀴즈 복습 노트 ---
+    async function loadQuizNote() {
+      const container = document.getElementById("quiznote-container");
+      const L = t();
+      container.innerHTML = `<p class="text-sm text-gray-400">${esc(L.loading_list)}</p>`;
+      const res = await fetch(`/api/quiz-history/${encodeURIComponent(userEmail)}`);
       const data = await res.json();
-      if (!data.chats.length) {
-        container.innerHTML = "<p class='text-sm text-gray-500'>아직 저장된 대화 기록이 없습니다.</p>";
+      if (!data.records.length) {
+        container.innerHTML = `<p class="text-sm text-gray-500">${esc(L.no_quiz)}</p>`;
         return;
       }
-      container.innerHTML = data.chats.map(c => `
+      container.innerHTML = data.records.map(rec => `
         <details class="bg-white border rounded-xl p-4">
-          <summary class="font-bold cursor-pointer text-indigo-700">🚪 '${c.room}' 클리닉 기록 (${c.messages.length}개 메시지)</summary>
-          <div class="mt-4 space-y-3 border-t pt-3 text-sm">
-            ${c.messages.map(m => `
-              <div>
-                <span class="font-bold">${m.role === 'user' ? '👤 나' : '🤖 선생님'}:</span>
-                <div class="mt-1 text-gray-700">${marked.parse(m.content || "")}</div>
+          <summary class="font-bold cursor-pointer text-indigo-700 text-sm">
+            ${rec.score === rec.total ? "🎉" : "💪"} ${esc(rec.room)} (${rec.score}/${rec.total}) - ⏰ ${esc(rec.time)}
+          </summary>
+          <div class="mt-3 space-y-2 border-t pt-3 text-xs">
+            ${(rec.details || []).map((d, i) => `
+              <div class="p-2.5 rounded-lg ${d.is_correct ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800'}">
+                <p class="font-bold mb-1">Q${i+1}. ${esc(d.question)}</p>
+                <p>${d.is_correct ? '✅' : '❌'} ${esc(L.my_ans)}: ${esc(d.user_ans)} ${d.is_correct ? '' : ` | 🎯 ${esc(L.correct_ans)}: ${esc(d.correct_ans)}`}</p>
               </div>
             `).join("")}
           </div>
@@ -216,6 +733,127 @@
       `).join("");
     }
 
+    // --- 내 학습 기록 ---
+    async function loadHistory() {
+      const container = document.getElementById("history-container");
+      container.innerHTML = `<p class="text-sm text-gray-400">${esc(t().loading_list)}</p>`;
+      const res = await fetch(`/api/history/${encodeURIComponent(userEmail)}`);
+      const data = await res.json();
+      allHistoryCache = data.chats || [];
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("history-container");
+      const L = t();
+      const q = document.getElementById("history-search").value.trim().toLowerCase();
+      if (!allHistoryCache.length) {
+        container.innerHTML = `<p class="text-sm text-gray-500">${esc(L.history_no_record)}</p>`;
+        return;
+      }
+      const filtered = allHistoryCache.filter(c =>
+        !q || c.room.toLowerCase().includes(q) || c.messages.some(m => (m.content || "").toLowerCase().includes(q))
+      );
+      if (!filtered.length) {
+        container.innerHTML = `<p class="text-sm text-gray-500">${esc(L.no_search_result.replace("{q}", q))}</p>`;
+        return;
+      }
+      const highlight = (html) => {
+        if (!q) return html;
+        const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, "gi");
+        return html.replace(re, "<mark class='bg-yellow-200 px-0.5 rounded'>$1</mark>");
+      };
+      container.innerHTML = filtered.map(c => `
+        <details class="bg-white border rounded-xl p-4" ${q ? "open" : ""}>
+          <summary class="font-bold cursor-pointer text-indigo-700 text-sm">🚪 '${esc(c.room)}' ${esc(L.clinic)} (${c.messages.length})</summary>
+          <div class="mt-4 space-y-3 border-t pt-3 text-sm">
+            ${c.messages.map(m => `
+              <div>
+                <span class="font-bold">${m.role === "user" ? "👤" : "🤖"}</span>
+                <div class="mt-1 text-gray-700">${highlight(marked.parse(m.content || ""))}</div>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+      `).join("");
+    }
+
+    // --- 커뮤니티 게시판 ---
+    async function loadPosts() {
+      const container = document.getElementById("posts-container");
+      const L = t();
+      container.innerHTML = `<p class="text-sm text-gray-400">${esc(L.loading_list)}</p>`;
+      const res = await fetch("/api/posts");
+      const data = await res.json();
+      container.innerHTML = (data.posts || []).map(p => `
+        <div class="bg-white border rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between text-xs text-gray-400 mb-2">
+            <span>✍️ ${esc(p.time)} (${esc(p.lang)}) · <b class="text-gray-600">${esc(p.user)}</b></span>
+            ${(adminPassword || p.user === userEmail)
+              ? `<button onclick="deletePost('${p.id}')" class="text-red-500 hover:underline">${esc(L.delete_btn)}</button>`
+              : ""}
+          </div>
+          <p class="text-sm text-gray-800 whitespace-pre-wrap mb-3">${esc(p.content)}</p>
+          <div class="flex items-center gap-3 mb-3">
+            <button onclick="likePost('${p.id}')" class="text-xs bg-gray-100 hover:bg-indigo-50 hover:text-indigo-700 px-3 py-1.5 rounded-lg font-medium">
+              ${esc(L.like)} (${p.likes || 0})
+            </button>
+          </div>
+          <details class="text-xs">
+            <summary class="cursor-pointer text-gray-500 font-semibold">💬 ${esc(L.comment_btn)} (${(p.comments || []).length})</summary>
+            <div class="mt-2 space-y-1.5">
+              ${(p.comments || []).map(c => `<div class="bg-gray-50 px-3 py-2 rounded-lg text-gray-700">${esc(c)}</div>`).join("")}
+              <div class="flex gap-2 mt-2">
+                <input id="cmt-${p.id}" type="text" placeholder="${esc(L.comment_prompt)}" class="flex-1 border rounded-lg px-3 py-1.5 text-xs" />
+                <button onclick="submitComment('${p.id}')" class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-semibold">${esc(L.comment_btn)}</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      `).join("");
+    }
+
+    async function submitPost() {
+      const input = document.getElementById("board-input");
+      const content = input.value.trim();
+      if (!content) return;
+      await fetch("/api/posts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_email: userEmail, lang: currentLang, content })
+      });
+      input.value = "";
+      loadPosts();
+    }
+
+    async function likePost(id) {
+      await fetch(`/api/posts/${id}/like`, { method: "POST" });
+      loadPosts();
+    }
+
+    async function submitComment(id) {
+      const input = document.getElementById(`cmt-${id}`);
+      const comment = input.value.trim();
+      if (!comment) return;
+      await fetch(`/api/posts/${id}/comment`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_email: userEmail, comment })
+      });
+      loadPosts();
+    }
+
+    async function deletePost(id) {
+      if (!confirm(t().confirm_delete)) return;
+      await fetch(`/api/posts/${id}/delete`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_email: userEmail, admin_password: adminPassword })
+      });
+      loadPosts();
+    }
+
+    // --- 관리자 ---
     document.getElementById("admin-pwd-input").addEventListener("keydown", async (e) => {
       if (e.key !== "Enter") return;
       const pwd = e.target.value.trim();
@@ -244,47 +882,30 @@
       document.getElementById("admin-total-count").textContent = data.logs.length;
       document.getElementById("admin-logs-body").innerHTML = data.logs.map(l => `
         <tr class="hover:bg-gray-50">
-          <td class="p-3 whitespace-nowrap text-gray-500">${l.time || ""}</td>
-          <td class="p-3 font-medium">${l.user || ""}</td>
-          <td class="p-3">${l.room || ""}</td>
-          <td class="p-3">${l.prompt || ""}</td>
+          <td class="p-3 whitespace-nowrap text-gray-500">${esc(l.time)}</td>
+          <td class="p-3 font-medium">${esc(l.user)}</td>
+          <td class="p-3">${esc(l.lang)}</td>
+          <td class="p-3">${esc(l.room)}</td>
+          <td class="p-3">${esc(l.prompt)}</td>
         </tr>
       `).join("");
     }
 
-    function selectRoom(room) {
-      currentRoom = room;
-      switchView("clinic");
-      document.getElementById("room-title").textContent = `🚪 ${room} 클리닉`;
-      renderRoomList();
-      if (!chatHistories[room]) {
-        chatHistories[room] = [{ role: "model", text: `안녕하세요! **${room} 클리닉**에 오신 것을 환영합니다. 오늘 어떤 점이 궁금하신가요?` }];
-      }
-      renderMessages();
-    }
-
-    function renderRoomList() {
-      document.getElementById("room-list").innerHTML = rooms.map(r => `
-        <button onclick="selectRoom('${r}')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${r === currentRoom ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600 hover:bg-gray-100'}">
-          ${r} 클리닉
-        </button>
-      `).join("");
-    }
-
+    // --- 채팅 렌더링 & 전송 ---
     function renderMessages() {
       const box = document.getElementById("chat-box");
       box.innerHTML = "";
-      chatHistories[currentRoom].forEach(msg => {
+      (chatHistories[currentRoom] || []).forEach(msg => {
         const isUser = msg.role === "user";
-        const moveMatch = msg.text.match(/\[MOVE:(.+?)\]/);
-        const cleanText = msg.text.replace(/\[MOVE:(.+?)\]/g, "").trim();
+        const moveMatch = (msg.text || "").match(/\[MOVE:(.+?)\]/);
+        const cleanText = (msg.text || "").replace(/\[MOVE:(.+?)\]/g, "").trim();
 
         const wrapper = document.createElement("div");
         wrapper.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
 
         const bubble = document.createElement("div");
         bubble.className = `max-w-2xl px-4 py-3 rounded-2xl text-sm leading-relaxed ${isUser ? "bg-indigo-600 text-white" : "bg-white border border-gray-200 text-gray-800 shadow-sm"}`;
-        bubble.innerHTML = isUser ? cleanText : marked.parse(cleanText);
+        bubble.innerHTML = isUser ? esc(cleanText) : marked.parse(cleanText);
         wrapper.appendChild(bubble);
 
         if (!isUser && moveMatch) {
@@ -292,7 +913,7 @@
           if (rooms.includes(targetRoom)) {
             const btn = document.createElement("button");
             btn.className = "mt-2 bg-indigo-600 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-indigo-700 shadow-sm";
-            btn.textContent = `🚪 '${targetRoom}' 클리닉으로 바로 이동하기 →`;
+            btn.textContent = `🚪 '${targetRoom}' ${t().clinic} →`;
             btn.onclick = () => selectRoom(targetRoom);
             wrapper.appendChild(btn);
           }
@@ -304,14 +925,14 @@
 
     async function sendMessage(text) {
       if (!userEmail) return checkLoginUI();
-      const historyBefore = [...chatHistories[currentRoom]];
+      const historyBefore = [...(chatHistories[currentRoom] || [])];
       chatHistories[currentRoom].push({ role: "user", text });
       renderMessages();
 
       const box = document.getElementById("chat-box");
       const loadingEl = document.createElement("div");
       loadingEl.className = "text-xs text-gray-400 italic";
-      loadingEl.textContent = "🤖 선생님이 답변을 작성 중입니다...";
+      loadingEl.textContent = t().loading;
       box.appendChild(loadingEl);
       box.scrollTop = box.scrollHeight;
 
@@ -319,24 +940,24 @@
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ user_email: userEmail, room: currentRoom, message: text, history: historyBefore, lang: "한국어" })
+          body: JSON.stringify({
+            user_email: userEmail, room: currentRoom,
+            message: text, history: historyBefore, lang: currentLang
+          })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "오류가 발생했습니다.");
+        if (!res.ok) throw new Error(data.detail || "Error");
         chatHistories[currentRoom].push({ role: "model", text: data.reply });
       } catch (err) {
-        chatHistories[currentRoom].push({ role: "model", text: `⚠️ 에러: ${err.message}` });
+        chatHistories[currentRoom].push({ role: "model", text: `⚠️ Error: ${err.message}` });
       }
       renderMessages();
     }
 
     function sendStep(step) {
-      const prompts = {
-        1: `'${currentRoom}' 문법 문서에서 [1단계]에 해당하는 기본 개념과 형태 규칙을 설명해 줘.`,
-        2: `'${currentRoom}' 문법 문서에서 [2단계]에 해당하는 핵심 사용법이나 특징을 설명해 줘.`,
-        3: `'${currentRoom}' 문법 문서에서 [3단계]에 해당하는 심화 표현이나 주의해야 할 점을 설명해 줘.`
-      };
-      sendMessage(prompts[step]);
+      const L = t();
+      const key = step === 1 ? L.p_l1 : step === 2 ? L.p_l2 : L.p_l3;
+      sendMessage(key.replace("{room}", currentRoom));
     }
 
     document.getElementById("chat-form").addEventListener("submit", (e) => {
