@@ -46,11 +46,13 @@ class ChatRequest(BaseModel):
 
 
 @app.get("/api/rooms")
+@app.get("/rooms")
 def list_rooms():
     return {"rooms": get_room_list()}
 
 
 @app.post("/api/chat")
+@app.post("/chat")
 def chat(req: ChatRequest):
     if not api_key:
         raise HTTPException(status_code=500, detail="GEMINI_API_KEY가 설정되지 않았습니다.")
