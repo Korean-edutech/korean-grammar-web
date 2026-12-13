@@ -3,177 +3,257 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Korean Grammar Clinic</title>
+  <title>Korean Grammar Clinic · 한국어 문법 클리닉</title>
+  <meta name="description" content="외국인 학습자를 위한 맞춤형 한국어 문법 AI 튜터 & 다국어 미니 퀴즈" />
+  <meta property="og:title" content="Korean Grammar Clinic · 한국어 문법 클리닉" />
+  <meta property="og:description" content="7개국어 지원! 한국어 문법을 쉽고 친절하게 배우는 나만의 AI 문법 노트" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23E06D53'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='56'>📔</text></svg>" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #FAF7F2;
+      color: #2F2A26;
+    }
+    .notebook-bg {
+      background-color: #FAF7F2;
+      background-image: radial-gradient(#DFD7CA 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .chat-md p { margin-bottom: 0.45rem; }
+    .chat-md p:last-child { margin-bottom: 0; }
+    .chat-md ul { list-style-type: disc; padding-left: 1.25rem; margin: 0.4rem 0; }
+    .chat-md ol { list-style-type: decimal; padding-left: 1.25rem; margin: 0.4rem 0; }
+    .chat-md li { margin-bottom: 0.25rem; }
+    .chat-md strong {
+      font-weight: 700;
+      color: #2F2A26;
+      background: linear-gradient(transparent 62%, #FDE8C8 62%);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    .chat-md code {
+      background-color: #F4EFE6;
+      color: #C4553D;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.35rem;
+      font-size: 0.85em;
+    }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800 h-[100dvh] flex overflow-hidden">
+<body class="h-[100dvh] flex overflow-hidden">
 
   <!-- 로그인 오버레이 -->
-  <div id="login-modal" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
-    <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md mx-4 max-h-[90dvh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-2">
-        <h2 id="t-login-title" class="text-xl font-bold text-indigo-600">🔐 로그인 / 회원가입</h2>
-        <select id="modal-lang-select" onchange="changeLang(this.value)" class="text-xs border rounded-lg px-2 py-1 bg-gray-50"></select>
+  <div id="login-modal" class="fixed inset-0 bg-[#2F2A26]/40 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+    <div class="bg-[#FFFDF9] border border-[#E9E2D7] rounded-3xl shadow-2xl p-6 md:p-7 w-full max-w-md mx-4 max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-1">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-[#FCECE7] flex items-center justify-center text-base">📔</span>
+          <h2 id="t-login-title" class="text-lg font-bold text-[#2F2A26]">🔐 로그인 / 회원가입</h2>
+        </div>
+        <select id="modal-lang-select" onchange="changeLang(this.value)" class="text-xs border border-[#E6DDD0] rounded-xl px-2.5 py-1.5 bg-white text-[#5C534A]"></select>
       </div>
-      <p id="t-login-prompt" class="text-xs text-gray-500 mb-5"></p>
+      <p id="t-login-prompt" class="text-xs text-[#7A7067] mb-5 leading-relaxed"></p>
 
-      <input id="auth-email" type="email" class="w-full border rounded-xl px-4 py-2.5 mb-2.5 text-base md:text-sm" />
-      <input id="auth-pwd" type="password" class="w-full border rounded-xl px-4 py-2.5 mb-3 text-base md:text-sm" />
+      <input id="auth-email" type="email" class="w-full bg-white border border-[#E4DCD0] rounded-2xl px-4 py-2.5 mb-2.5 text-base md:text-sm focus:outline-none focus:border-[#E06D53] focus:ring-2 focus:ring-[#E06D53]/20" />
+      <input id="auth-pwd" type="password" class="w-full bg-white border border-[#E4DCD0] rounded-2xl px-4 py-2.5 mb-3 text-base md:text-sm focus:outline-none focus:border-[#E06D53] focus:ring-2 focus:ring-[#E06D53]/20" />
 
-      <label class="flex items-start gap-2 text-xs text-gray-600 mb-4 cursor-pointer">
-        <input id="signup-agree" type="checkbox" class="mt-0.5 rounded text-indigo-600" />
+      <label class="flex items-start gap-2 text-xs text-[#6B6259] mb-4 cursor-pointer">
+        <input id="signup-agree" type="checkbox" class="mt-0.5 rounded accent-[#E06D53]" />
         <span id="t-signup-agree"></span>
       </label>
 
       <div class="flex gap-2 mb-4">
-        <button id="t-btn-login" onclick="handleAuth('login')" class="flex-1 bg-indigo-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700"></button>
-        <button id="t-btn-signup" onclick="handleAuth('signup')" class="flex-1 bg-gray-100 text-gray-700 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-200"></button>
+        <button id="t-btn-login" onclick="handleAuth('login')" class="flex-1 bg-[#E06D53] text-white py-2.5 rounded-2xl text-sm font-semibold hover:bg-[#CC5C43] shadow-sm transition"></button>
+        <button id="t-btn-signup" onclick="handleAuth('signup')" class="flex-1 bg-[#F3EDE3] text-[#4E463F] py-2.5 rounded-2xl text-sm font-semibold hover:bg-[#EAE1D3] transition"></button>
       </div>
 
-      <div class="border-t pt-4">
-        <label class="flex items-start gap-2 text-xs text-gray-600 mb-3 cursor-pointer">
-          <input id="guest-agree" type="checkbox" class="mt-0.5 rounded text-emerald-600" />
+      <div class="border-t border-[#EDE6DB] pt-4">
+        <label class="flex items-start gap-2 text-xs text-[#6B6259] mb-3 cursor-pointer">
+          <input id="guest-agree" type="checkbox" class="mt-0.5 rounded accent-[#5B8A72]" />
           <span id="t-guest-agree"></span>
         </label>
-        <button id="t-btn-guest" onclick="handleGuest()" class="w-full bg-emerald-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700"></button>
+        <button id="t-btn-guest" onclick="handleGuest()" class="w-full bg-[#5B8A72] text-white py-2.5 rounded-2xl text-sm font-semibold hover:bg-[#4B7760] shadow-sm transition"></button>
       </div>
-      <p id="auth-msg" class="text-xs text-red-500 mt-3 text-center"></p>
+      <p id="auth-msg" class="text-xs text-[#D1493B] mt-3 text-center"></p>
     </div>
   </div>
 
   <!-- 모바일 사이드바 배경 -->
-  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/30 z-30 hidden md:hidden"></div>
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-[#2F2A26]/30 backdrop-blur-[1px] z-30 hidden md:hidden"></div>
 
   <!-- 왼쪽 사이드바 -->
-  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 flex flex-col p-4 transform -translate-x-full md:translate-x-0 transition-transform">
-    <h1 class="text-lg font-bold text-indigo-600 mb-4">📚 Korean Grammar Clinic</h1>
+  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-68 max-w-[82vw] md:w-64 bg-[#FFFDF9] border-r border-[#EAE2D6] flex flex-col p-4 transform -translate-x-full md:translate-x-0 transition-transform shadow-xl md:shadow-none">
+    <!-- 브랜드 로고 영역 -->
+    <div class="flex items-start gap-2.5 mb-4 px-1">
+      <div class="w-9 h-9 rounded-2xl bg-[#FCECE7] border border-[#F5D3C8] flex items-center justify-center text-lg shrink-0 shadow-xs">📔</div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <h1 class="text-[15px] font-extrabold text-[#2F2A26] leading-tight tracking-tight">Korean Grammar Clinic</h1>
+        </div>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span class="text-[11px] text-[#8A7F75] font-medium">한국어 문법 클리닉</span>
+          <span class="text-[9px] font-bold uppercase tracking-wider bg-[#FDE8C8] text-[#B06A1A] px-1.5 py-0.5 rounded-full">BETA</span>
+        </div>
+      </div>
+    </div>
 
     <!-- 사용자 정보 -->
-    <div class="bg-gray-50 rounded-xl p-3 mb-4 flex items-center justify-between text-xs">
-      <span id="user-display" class="font-semibold truncate text-gray-700"></span>
-      <button id="t-btn-logout" onclick="logout()" class="text-red-500 hover:underline ml-2 shrink-0"></button>
+    <div class="bg-[#F6F1E9] border border-[#ECE4D8] rounded-2xl px-3 py-2.5 mb-3 flex items-center justify-between text-xs">
+      <span id="user-display" class="font-semibold truncate text-[#4A423B]"></span>
+      <button id="t-btn-logout" onclick="logout()" class="text-[#C95A42] hover:underline ml-2 shrink-0 font-medium"></button>
     </div>
 
     <!-- 메인 메뉴 -->
-    <div class="space-y-1 mb-4 pb-4 border-b">
-      <button onclick="switchView('clinic')" id="nav-clinic" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700"></button>
-      <button onclick="switchView('quiznote')" id="nav-quiznote" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100"></button>
-      <button onclick="switchView('history')" id="nav-history" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100"></button>
-      <button onclick="switchView('board')" id="nav-board" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100"></button>
-      <button onclick="switchView('admin')" id="nav-admin" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:bg-gray-100 hidden">📊 관리자 대시보드</button>
+    <div class="space-y-1 mb-3 pb-3 border-b border-[#EFE8DC]">
+      <button onclick="switchView('clinic')" id="nav-clinic" class="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold bg-[#FCECE7] text-[#C4553D] transition"></button>
+      <button onclick="switchView('quiznote')" id="nav-quiznote" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-[#5E554D] hover:bg-[#F5EFE6] transition"></button>
+      <button onclick="switchView('history')" id="nav-history" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-[#5E554D] hover:bg-[#F5EFE6] transition"></button>
+      <button onclick="switchView('board')" id="nav-board" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-[#5E554D] hover:bg-[#F5EFE6] transition"></button>
+      <button onclick="switchView('admin')" id="nav-admin" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-[#5E554D] hover:bg-[#F5EFE6] transition hidden">📊 관리자 대시보드</button>
+    </div>
+
+    <!-- 학습 진도율 (사전 설계 슬롯) -->
+    <div class="mb-3 px-1">
+      <div class="flex items-center justify-between text-[11px] font-semibold text-[#7A7067] mb-1.5">
+        <span id="t-progress-label">학습 진도</span>
+        <span id="progress-count" class="text-[#5B8A72]">0 / 0</span>
+      </div>
+      <div class="w-full h-2 bg-[#EFE8DC] rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-[#5B8A72] rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
     </div>
 
     <!-- 문법 방 목록 -->
-    <p id="t-select-room" class="text-xs font-semibold text-gray-400 uppercase mb-2"></p>
-    <div id="room-list" class="flex-1 space-y-1 overflow-y-auto"></div>
+    <p id="t-select-room" class="text-[11px] font-bold text-[#9A8F84] uppercase tracking-wide px-1 mb-1.5"></p>
+    <div id="room-list" class="flex-1 space-y-1 overflow-y-auto pr-0.5"></div>
+
+    <!-- 베타 안내 / 추후 Pro 업그레이드 슬롯 -->
+    <div class="mt-3 p-3 rounded-2xl bg-gradient-to-br from-[#FFF6E5] to-[#FCECE7] border border-[#F2DFC6]">
+      <p id="t-beta-title" class="text-xs font-bold text-[#A35432] mb-0.5"></p>
+      <p id="t-beta-desc" class="text-[11px] text-[#7A6356] leading-snug"></p>
+    </div>
 
     <!-- 은밀한 관리자 로그인 -->
-    <div class="pt-3 border-t mt-2">
-      <input id="admin-pwd-input" type="password" placeholder="🔒" class="w-full text-base md:text-xs border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-400" />
+    <div class="pt-2.5 mt-2 border-t border-[#EFE8DC]">
+      <input id="admin-pwd-input" type="password" placeholder="🔒" class="w-full text-base md:text-xs bg-[#FAF7F2] border border-[#E6DDD0] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#E06D53]" />
     </div>
   </aside>
 
   <!-- 오른쪽 메인 영역 -->
   <main class="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
 
-    <!-- 상단 공통 바 (메뉴 + 화면 비율 조절 + 언어 선택) -->
-    <div class="bg-white border-b border-gray-200 px-3 md:px-4 py-2 flex items-center justify-between gap-2 shrink-0">
-      <button onclick="toggleSidebar(true)" class="md:hidden text-gray-600 font-bold text-lg px-1.5">☰</button>
-      <div class="hidden md:block text-xs text-gray-400 truncate" id="t-main-title"></div>
+    <!-- 상단 공통 바 -->
+    <div class="bg-[#FFFDF9]/95 backdrop-blur-sm border-b border-[#EAE2D6] px-3 md:px-5 py-2.5 flex items-center justify-between gap-2 shrink-0">
+      <button onclick="toggleSidebar(true)" class="md:hidden text-[#4A423B] font-bold text-lg px-2 py-0.5 rounded-lg hover:bg-[#F3EDE3]">☰</button>
+      <div class="hidden md:block text-xs font-medium text-[#8A7F75] truncate" id="t-main-title"></div>
       <div class="flex items-center gap-2 ml-auto">
-        <!-- 화면 비율 조절 (자동 줄바꿈 지원) -->
-        <div class="flex items-center border border-gray-200 rounded-lg overflow-hidden bg-gray-50">
-          <button onclick="changeScale(-15)" title="축소" class="px-2 py-1 text-xs font-bold text-gray-600 hover:bg-gray-200">A-</button>
-          <span id="scale-label" class="px-1.5 text-[11px] text-gray-500 select-none">100%</span>
-          <button onclick="changeScale(15)" title="확대" class="px-2 py-1 text-xs font-bold text-gray-600 hover:bg-gray-200">A+</button>
+        <!-- 화면 비율 조절 -->
+        <div class="flex items-center border border-[#E6DDD0] rounded-xl overflow-hidden bg-[#FAF7F2]">
+          <button onclick="changeScale(-15)" title="축소" class="px-2 py-1 text-xs font-bold text-[#6B6259] hover:bg-[#EDE5D9]">A-</button>
+          <span id="scale-label" class="px-1.5 text-[11px] text-[#7A7067] select-none font-medium">100%</span>
+          <button onclick="changeScale(15)" title="확대" class="px-2 py-1 text-xs font-bold text-[#6B6259] hover:bg-[#EDE5D9]">A+</button>
         </div>
         <div class="flex items-center gap-1">
           <span class="text-sm">🌐</span>
-          <select id="lang-select" onchange="changeLang(this.value)" class="text-xs border border-gray-300 rounded-lg px-2 py-1.5 bg-white focus:outline-none focus:border-indigo-500"></select>
+          <select id="lang-select" onchange="changeLang(this.value)" class="text-xs border border-[#E6DDD0] rounded-xl px-2.5 py-1.5 bg-white text-[#4A423B] font-medium focus:outline-none focus:border-[#E06D53]"></select>
         </div>
       </div>
     </div>
 
     <!-- 1. 문법 클리닉 화면 -->
     <section id="view-clinic" class="flex-1 flex flex-col min-h-0 overflow-hidden">
-      <header class="bg-white border-b border-gray-200 p-3 md:p-4 space-y-2.5 overflow-y-auto max-h-[42dvh] shrink-0">
+      <header class="bg-[#FFFDF9] border-b border-[#EAE2D6] px-3.5 md:px-5 py-3 space-y-2.5 overflow-y-auto max-h-[44dvh] shrink-0">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <h2 id="room-title" class="text-base md:text-lg font-bold break-words">...</h2>
-          <button id="quiz-toggle-btn" onclick="toggleQuizBox()" class="hidden text-xs bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-lg font-semibold hover:bg-amber-100 shrink-0"></button>
+          <h2 id="room-title" class="text-base md:text-lg font-extrabold text-[#2F2A26] break-words">...</h2>
+          <button id="quiz-toggle-btn" onclick="toggleQuizBox()" class="hidden text-xs bg-[#FFF3D6] text-[#9A6315] border border-[#F3D999] px-3 py-1.5 rounded-xl font-bold hover:bg-[#FDE8B8] shadow-xs transition shrink-0"></button>
         </div>
+        <!-- 1~3단계 파스텔 포스트잇 버튼 -->
         <div class="flex flex-wrap gap-1.5">
-          <button id="t-btn-l1" onclick="sendStep(1)" class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg hover:bg-emerald-100 text-left"></button>
-          <button id="t-btn-l2" onclick="sendStep(2)" class="text-xs bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1.5 rounded-lg hover:bg-blue-100 text-left"></button>
-          <button id="t-btn-l3" onclick="sendStep(3)" class="text-xs bg-purple-50 text-purple-700 border border-purple-200 px-2.5 py-1.5 rounded-lg hover:bg-purple-100 text-left"></button>
+          <button id="t-btn-l1" onclick="sendStep(1)" class="text-xs bg-[#EAF4EE] text-[#3B6B53] border border-[#CDE4D6] px-3 py-1.5 rounded-xl font-medium hover:bg-[#DCECE2] transition text-left"></button>
+          <button id="t-btn-l2" onclick="sendStep(2)" class="text-xs bg-[#EAF1F8] text-[#3A5F85] border border-[#CEDEEF] px-3 py-1.5 rounded-xl font-medium hover:bg-[#DCE7F4] transition text-left"></button>
+          <button id="t-btn-l3" onclick="sendStep(3)" class="text-xs bg-[#F4ECF8] text-[#6B4882] border border-[#E1D0EB] px-3 py-1.5 rounded-xl font-medium hover:bg-[#EBDDF3] transition text-left"></button>
         </div>
 
         <!-- 교안 기반 AI 미니 퀴즈 패널 -->
-        <div id="quiz-panel" class="hidden bg-amber-50/60 border border-amber-200 rounded-xl p-3.5 text-sm break-words"></div>
+        <div id="quiz-panel" class="hidden bg-[#FFF9EB] border border-[#F1DFB6] rounded-2xl p-4 text-sm break-words shadow-xs"></div>
       </header>
 
-      <div id="chat-box" class="flex-1 overflow-y-auto p-3.5 md:p-6 space-y-3.5 min-h-0"></div>
+      <!-- 모눈종이 노트 채팅 영역 -->
+      <div id="chat-box" class="flex-1 overflow-y-auto p-3.5 md:p-6 space-y-4 min-h-0 notebook-bg"></div>
 
-      <div class="bg-white border-t border-gray-200 px-3 md:px-4 pt-2 pb-3 shrink-0">
-        <p id="t-chat-warn" class="text-[11px] text-gray-400 mb-1.5 leading-snug"></p>
+      <!-- 하단 입력창 -->
+      <div class="bg-[#FFFDF9] border-t border-[#EAE2D6] px-3 md:px-5 pt-2 pb-3 shrink-0">
+        <p id="t-chat-warn" class="text-[11px] text-[#9A8F84] mb-1.5 leading-snug"></p>
         <form id="chat-form" class="flex gap-2">
-          <input id="chat-input" type="text" class="flex-1 min-w-0 border border-gray-300 rounded-xl px-3.5 py-2 text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
-          <button id="t-btn-send" type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-indigo-700 shrink-0"></button>
+          <input id="chat-input" type="text" class="flex-1 min-w-0 bg-white border border-[#E2D9CC] rounded-2xl px-4 py-2.5 text-base md:text-sm focus:outline-none focus:border-[#E06D53] focus:ring-2 focus:ring-[#E06D53]/20" required />
+          <button id="t-btn-send" type="submit" class="bg-[#E06D53] text-white px-5 py-2.5 rounded-2xl text-sm font-semibold hover:bg-[#CC5C43] shadow-xs transition shrink-0"></button>
         </form>
       </div>
     </section>
 
     <!-- 2. 퀴즈 복습 노트 화면 -->
-    <section id="view-quiznote" class="flex-1 overflow-y-auto p-4 md:p-8 hidden">
-      <h2 id="t-quiznote-title" class="text-xl md:text-2xl font-bold mb-1"></h2>
-      <p id="t-note-desc" class="text-sm text-gray-500 mb-5"></p>
-      <div id="quiznote-container" class="space-y-4"></div>
+    <section id="view-quiznote" class="flex-1 overflow-y-auto p-4 md:p-8 notebook-bg hidden">
+      <div class="max-w-3xl mx-auto">
+        <h2 id="t-quiznote-title" class="text-xl md:text-2xl font-extrabold text-[#2F2A26] mb-1"></h2>
+        <p id="t-note-desc" class="text-sm text-[#7A7067] mb-5"></p>
+        <div id="quiznote-container" class="space-y-3.5"></div>
+      </div>
     </section>
 
     <!-- 3. 내 학습 기록 화면 -->
-    <section id="view-history" class="flex-1 overflow-y-auto p-4 md:p-8 hidden">
-      <h2 id="t-history-title" class="text-xl md:text-2xl font-bold mb-1"></h2>
-      <p id="t-history-desc" class="text-sm text-gray-500 mb-4"></p>
-      <input id="history-search" type="text" oninput="renderHistory()" class="w-full max-w-xl border border-gray-300 rounded-xl px-4 py-2.5 text-base md:text-sm mb-5 bg-white" />
-      <div id="history-container" class="space-y-4"></div>
+    <section id="view-history" class="flex-1 overflow-y-auto p-4 md:p-8 notebook-bg hidden">
+      <div class="max-w-3xl mx-auto">
+        <h2 id="t-history-title" class="text-xl md:text-2xl font-extrabold text-[#2F2A26] mb-1"></h2>
+        <p id="t-history-desc" class="text-sm text-[#7A7067] mb-4"></p>
+        <input id="history-search" type="text" oninput="renderHistory()" class="w-full border border-[#E2D9CC] rounded-2xl px-4 py-2.5 text-base md:text-sm mb-5 bg-white shadow-xs focus:outline-none focus:border-[#E06D53]" />
+        <div id="history-container" class="space-y-3.5"></div>
+      </div>
     </section>
 
     <!-- 4. 커뮤니티 게시판 화면 -->
-    <section id="view-board" class="flex-1 overflow-y-auto p-4 md:p-8 hidden">
-      <h2 id="t-board-title" class="text-xl md:text-2xl font-bold mb-4"></h2>
-      <div class="bg-white border rounded-2xl p-4 mb-5 shadow-sm">
-        <textarea id="board-input" rows="3" class="w-full border border-gray-200 rounded-xl p-3 text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2"></textarea>
-        <div class="flex justify-end">
-          <button id="t-board-btn" onclick="submitPost()" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-700"></button>
+    <section id="view-board" class="flex-1 overflow-y-auto p-4 md:p-8 notebook-bg hidden">
+      <div class="max-w-3xl mx-auto">
+        <h2 id="t-board-title" class="text-xl md:text-2xl font-extrabold text-[#2F2A26] mb-4"></h2>
+        <div class="bg-[#FFFDF9] border border-[#EAE2D6] rounded-3xl p-4 mb-5 shadow-xs">
+          <textarea id="board-input" rows="3" class="w-full bg-white border border-[#E6DDD0] rounded-2xl p-3 text-base md:text-sm focus:outline-none focus:border-[#E06D53] mb-2.5"></textarea>
+          <div class="flex justify-end">
+            <button id="t-board-btn" onclick="submitPost()" class="bg-[#E06D53] text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-[#CC5C43] shadow-xs transition"></button>
+          </div>
         </div>
+        <div id="posts-container" class="space-y-3.5"></div>
       </div>
-      <div id="posts-container" class="space-y-4"></div>
     </section>
 
     <!-- 5. 관리자 대시보드 화면 -->
-    <section id="view-admin" class="flex-1 overflow-y-auto p-4 md:p-8 hidden">
-      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <div>
-          <h2 class="text-xl md:text-2xl font-bold">📊 관리자 대시보드</h2>
-          <p class="text-sm text-gray-500">실시간 이용 통계 및 질문 로그 (Firestore)</p>
+    <section id="view-admin" class="flex-1 overflow-y-auto p-4 md:p-8 notebook-bg hidden">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+          <div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-[#2F2A26]">📊 관리자 대시보드</h2>
+            <p class="text-sm text-[#7A7067]">실시간 이용 통계 및 질문 로그 (Firestore)</p>
+          </div>
+          <div class="bg-[#FCECE7] text-[#C4553D] border border-[#F5D3C8] px-4 py-2 rounded-2xl font-bold text-sm">
+            최근 질문 수: <span id="admin-total-count">0</span>회
+          </div>
         </div>
-        <div class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-xl font-bold text-sm">
-          최근 질문 수: <span id="admin-total-count">0</span>회
+        <div class="bg-[#FFFDF9] rounded-2xl border border-[#EAE2D6] overflow-x-auto shadow-xs">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#F6F1E9] border-b border-[#EAE2D6] text-[#7A7067]">
+              <tr>
+                <th class="p-3">⏰ 시간</th>
+                <th class="p-3">👤 사용자</th>
+                <th class="p-3">🌐 언어</th>
+                <th class="p-3">🚪 주제</th>
+                <th class="p-3">💬 질문 내용</th>
+              </tr>
+            </thead>
+            <tbody id="admin-logs-body" class="divide-y divide-[#EFE8DC]"></tbody>
+          </table>
         </div>
-      </div>
-      <div class="bg-white rounded-xl border overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-gray-50 border-b text-gray-500">
-            <tr>
-              <th class="p-3">⏰ 시간</th>
-              <th class="p-3">👤 사용자</th>
-              <th class="p-3">🌐 언어</th>
-              <th class="p-3">🚪 주제</th>
-              <th class="p-3">💬 질문 내용</th>
-            </tr>
-          </thead>
-          <tbody id="admin-logs-body" class="divide-y"></tbody>
-        </table>
       </div>
     </section>
   </main>
@@ -183,10 +263,11 @@
       "한국어": {
         main_title: "한국어 문법 클리닉에 오신 것을 환영합니다! 👋",
         menu_clinic: "📚 문법 클리닉 홈", menu_quiz_note: "📝 퀴즈 복습 노트", menu_history: "🏆 내 학습 기록", menu_board: "💬 커뮤니티 게시판",
-        clinic: "클리닉", select_room: "학습할 문법 목록", input_prompt: "질문을 입력하세요...", btn_send: "전송", btn_logout: "로그아웃", login_required: "로그인 필요",
+        clinic: "클리닉", select_room: "학습할 문법 목록", input_prompt: "궁금한 문법을 물어보세요...", btn_send: "전송", btn_logout: "로그아웃", login_required: "로그인 필요",
+        progress_label: "나의 학습 진도", beta_title: "🌱 Beta Open", beta_desc: "지금은 모든 문법 방과 AI 맞춤 퀴즈를 무료로 체험할 수 있어요.",
         welcome: "안녕하세요! **{room}**에 오신 것을 환영합니다. 오늘 어떤 점이 궁금하신가요?",
-        loading: "🤖 선생님이 답변을 작성 중입니다...", loading_list: "불러오는 중...",
-        login_title: "🔐 로그인 / 회원가입", login_prompt: "💬 챗봇과 대화하거나 서비스를 이용하려면 로그인(또는 비회원 시작)이 필요합니다.",
+        loading: "🤖 선생님이 노트에 답변을 적고 있어요...", loading_list: "불러오는 중...",
+        login_title: "로그인 / 회원가입", login_prompt: "💬 챗봇과 대화하고 학습 기록을 노트에 저장하려면 로그인(또는 비회원 시작)이 필요합니다.",
         email: "이메일 주소", pwd: "비밀번호", btn_login: "로그인", btn_signup: "회원가입", btn_guest: "👤 비회원으로 시작하기",
         signup_agree: "개인정보 수집 및 이용 동의 (필수)", guest_agree: "서비스 품질 향상을 위한 대화 기록 무기명 수집에 동의합니다. (필수)",
         agree_warn_signup: "회원가입을 위해 개인정보 수집 및 이용에 동의해 주세요.", agree_warn_guest: "비회원 이용을 위해 데이터 수집에 동의해 주세요.",
@@ -198,7 +279,7 @@
         no_search_result: "'{q}'에 대한 검색 결과가 없습니다.",
         note_desc: "지금까지 푼 미니 퀴즈의 상세 기록과 오답을 복습해 보세요!", no_quiz: "아직 푼 퀴즈가 없습니다. 문법 클리닉에서 먼저 풀어보세요!",
         my_ans: "내 답", correct_ans: "정답",
-        board_title: "📢 커뮤니티 게시판", board_prompt: "궁금한 점이나 의견을 남겨주세요!", board_btn: "게시글 작성",
+        board_title: "📢 커뮤니티 게시판", board_prompt: "궁금한 점이나 피드백을 자유롭게 남겨주세요!", board_btn: "게시글 작성",
         like: "👍 공감", comment_prompt: "댓글을 남겨주세요...", comment_btn: "댓글 달기", delete_btn: "🗑️ 삭제",
         btn_l1: "🌱 1단계: 기본 개념과 형태 규칙", btn_l2: "🌿 2단계: 핵심 사용법과 특징", btn_l3: "🌳 3단계: 심화 표현 및 주의할 점",
         p_l1: "'{room}' 문법 문서에서 [1단계]에 해당하는 기본 개념과 형태 규칙을 설명해 줘.",
@@ -214,10 +295,11 @@
       "English": {
         main_title: "Welcome to Korean Grammar Clinic! 👋",
         menu_clinic: "📚 Clinic Home", menu_quiz_note: "📝 Quiz Review Note", menu_history: "🏆 My History", menu_board: "💬 Community Board",
-        clinic: "Clinic", select_room: "Grammar Topics", input_prompt: "Enter your question...", btn_send: "Send", btn_logout: "Logout", login_required: "Sign in required",
+        clinic: "Clinic", select_room: "Grammar Topics", input_prompt: "Ask any grammar question...", btn_send: "Send", btn_logout: "Logout", login_required: "Sign in required",
+        progress_label: "Study Progress", beta_title: "🌱 Beta Open", beta_desc: "All grammar rooms & AI quizzes are currently free to try.",
         welcome: "Hello! Welcome to the **{room}**. What questions do you have today?",
-        loading: "🤖 Teacher is thinking...", loading_list: "Loading...",
-        login_title: "🔐 Sign In / Sign Up", login_prompt: "💬 Please sign in (or start as a guest) to chat with the bot or use the service.",
+        loading: "🤖 Teacher is writing an answer...", loading_list: "Loading...",
+        login_title: "Sign In / Sign Up", login_prompt: "💬 Please sign in (or start as a guest) to chat with the bot and save your notes.",
         email: "Email", pwd: "Password", btn_login: "Sign In", btn_signup: "Sign Up", btn_guest: "👤 Continue as Guest",
         signup_agree: "I agree to the collection and use of personal information (Required)", guest_agree: "I agree to the anonymous collection of chat logs for service improvement (Required)",
         agree_warn_signup: "Please agree to the privacy policy to sign up.", agree_warn_guest: "Please agree to the data collection to continue as guest.",
@@ -246,9 +328,10 @@
         main_title: "韓国語文法クリニックへようこそ！ 👋",
         menu_clinic: "📚 クリニックホーム", menu_quiz_note: "📝 クイズ復習ノート", menu_history: "🏆 学習履歴", menu_board: "💬 コミュニティ",
         clinic: "クリニック", select_room: "文法トピック", input_prompt: "質問を入力...", btn_send: "送信", btn_logout: "ログアウト", login_required: "ログイン必要",
+        progress_label: "学習進捗", beta_title: "🌱 Beta Open", beta_desc: "現在すべての文法ルームとAIクイズを無料で体験できます。",
         welcome: "こんにちは！ **{room}** へようこそ。どんな質問がありますか？",
-        loading: "🤖 考え中...", loading_list: "読み込み中...",
-        login_title: "🔐 ログイン / 新規登録", login_prompt: "💬 チャットボットを利用するには、ログイン（またはゲスト開始）が必要です。",
+        loading: "🤖 先生が回答を書いています...", loading_list: "読み込み中...",
+        login_title: "ログイン / 新規登録", login_prompt: "💬 チャットボットを利用するには、ログイン（またはゲスト開始）が必要です。",
         email: "メールアドレス", pwd: "パスワード", btn_login: "ログイン", btn_signup: "新規登録", btn_guest: "👤 ゲストとして続ける",
         signup_agree: "個人情報の収集および利用に同意します（必須）", guest_agree: "サービス向上のための対話記録の無名収集に同意します（必須）",
         agree_warn_signup: "会員登録には個人情報収集への同意が必要です。", agree_warn_guest: "ゲスト利用にはデータ収集への同意が必要です。",
@@ -277,9 +360,10 @@
         main_title: "欢迎来到韩国语语法诊所！ 👋",
         menu_clinic: "📚 语法诊所主页", menu_quiz_note: "📝 测验复习本", menu_history: "🏆 我的学习记录", menu_board: "💬 社区论坛",
         clinic: "诊所", select_room: "语法主题", input_prompt: "请输入问题...", btn_send: "发送", btn_logout: "退出", login_required: "需要登录",
+        progress_label: "学习进度", beta_title: "🌱 Beta Open", beta_desc: "目前所有语法房间和AI测验均可免费体验。",
         welcome: "你好！欢迎来到 **{room}**。有什么想问的吗？",
-        loading: "🤖 思考中...", loading_list: "加载中...",
-        login_title: "🔐 登录 / 注册", login_prompt: "💬 请登录（或以游客身份开始）以进行对话或使用服务。",
+        loading: "🤖 老师正在回复...", loading_list: "加载中...",
+        login_title: "登录 / 注册", login_prompt: "💬 请登录（或以游客身份开始）以进行对话或使用服务。",
         email: "邮箱", pwd: "密码", btn_login: "登录", btn_signup: "注册", btn_guest: "👤 以游客身份继续",
         signup_agree: "我同意收集和使用个人信息（必填）", guest_agree: "我同意匿名收集聊天记录以用于改进服务（必填）",
         agree_warn_signup: "请同意隐私政策以进行注册。", agree_warn_guest: "请同意数据收集以游客身份继续。",
@@ -308,9 +392,10 @@
         main_title: "Chào mừng đến với Phòng khám Ngữ pháp Tiếng Hàn! 👋",
         menu_clinic: "📚 Trang chủ Phòng khám", menu_quiz_note: "📝 Ghi chú ôn tập", menu_history: "🏆 Lịch sử học tập", menu_board: "💬 Cộng đồng",
         clinic: "Phòng khám", select_room: "Chủ đề ngữ pháp", input_prompt: "Nhập câu hỏi...", btn_send: "Gửi", btn_logout: "Đăng xuất", login_required: "Cần đăng nhập",
+        progress_label: "Tiến độ học tập", beta_title: "🌱 Beta Open", beta_desc: "Hiện tại tất cả phòng ngữ pháp & bài kiểm tra AI đều miễn phí.",
         welcome: "Xin chào! Chào mừng đến với **{room}**. Bạn có câu hỏi nào?",
-        loading: "🤖 Đang nghĩ...", loading_list: "Đang tải...",
-        login_title: "🔐 Đăng nhập / Đăng ký", login_prompt: "💬 Vui lòng đăng nhập (hoặc tiếp tục với tư cách khách) để sử dụng dịch vụ.",
+        loading: "🤖 Giáo viên đang trả lời...", loading_list: "Đang tải...",
+        login_title: "Đăng nhập / Đăng ký", login_prompt: "💬 Vui lòng đăng nhập (hoặc tiếp tục với tư cách khách) để sử dụng dịch vụ.",
         email: "Email", pwd: "Mật khẩu", btn_login: "Đăng nhập", btn_signup: "Đăng ký", btn_guest: "👤 Tiếp tục với tư cách khách",
         signup_agree: "Tôi đồng ý thu thập và sử dụng thông tin cá nhân (Bắt buộc)", guest_agree: "Tôi đồng ý thu thập ẩn danh lịch sử trò chuyện để cải thiện dịch vụ (Bắt buộc)",
         agree_warn_signup: "Vui lòng đồng ý với chính sách bảo mật để đăng ký.", agree_warn_guest: "Vui lòng đồng ý thu thập dữ liệu để tiếp tục với tư cách khách.",
@@ -339,9 +424,10 @@
         main_title: "Bienvenue à la Clinique de Grammaire Coréenne ! 👋",
         menu_clinic: "📚 Accueil Clinique", menu_quiz_note: "📝 Notes de révision", menu_history: "🏆 Mon Historique", menu_board: "💬 Forum Communautaire",
         clinic: "Clinique", select_room: "Sujets de Grammaire", input_prompt: "Entrez votre question...", btn_send: "Envoyer", btn_logout: "Déconnexion", login_required: "Connexion requise",
+        progress_label: "Progression", beta_title: "🌱 Beta Open", beta_desc: "Toutes les salles et les quiz IA sont actuellement gratuits.",
         welcome: "Bonjour ! Bienvenue dans la **{room}**. Quelles questions avez-vous ?",
-        loading: "🤖 Réflexion...", loading_list: "Chargement...",
-        login_title: "🔐 Connexion / Inscription", login_prompt: "💬 Veuillez vous connecter (ou continuer en tant qu'invité) pour utiliser le service.",
+        loading: "🤖 Le professeur rédige sa réponse...", loading_list: "Chargement...",
+        login_title: "Connexion / Inscription", login_prompt: "💬 Veuillez vous connecter (ou continuer en tant qu'invité) pour utiliser le service.",
         email: "E-mail", pwd: "Mot de passe", btn_login: "Se connecter", btn_signup: "S'inscrire", btn_guest: "👤 Continuer en tant qu'invité",
         signup_agree: "J'accepte la collecte et l'utilisation d'informations personnelles (Requis)", guest_agree: "J'accepte la collecte anonyme des journaux de discussion (Requis)",
         agree_warn_signup: "Veuillez accepter la politique de confidentialité.", agree_warn_guest: "Veuillez accepter la collecte de données.",
@@ -370,9 +456,10 @@
         main_title: "कोरियाई व्याकरण क्लिनिक में आपका स्वागत है! 👋",
         menu_clinic: "📚 क्लिनिक होम", menu_quiz_note: "📝 क्विज़ नोट्स", menu_history: "🏆 मेरा इतिहास", menu_board: "💬 कम्युनिटी बोर्ड",
         clinic: "क्लिनिक", select_room: "व्याकरण विषय", input_prompt: "अपना प्रश्न दर्ज करें...", btn_send: "भेजें", btn_logout: "लॉग आउट", login_required: "लॉगिन आवश्यक",
+        progress_label: "अध्ययन प्रगति", beta_title: "🌱 Beta Open", beta_desc: "अभी सभी व्याकरण रूम और AI क्विज़ मुफ़्त हैं।",
         welcome: "नमस्ते! **{room}** में आपका स्वागत है। आज आपके क्या प्रश्न हैं?",
-        loading: "🤖 सोच रहा हूँ...", loading_list: "लोड हो रहा है...",
-        login_title: "🔐 साइन इन / साइन अप", login_prompt: "💬 सेवा का उपयोग करने के लिए कृपया साइन इन करें (या अतिथि के रूप में जारी रखें)।",
+        loading: "🤖 शिक्षक उत्तर लिख रहे हैं...", loading_list: "लोड हो रहा है...",
+        login_title: "साइन इन / साइन अप", login_prompt: "💬 सेवा का उपयोग करने के लिए कृपया साइन इन करें (या अतिथि के रूप में जारी रखें)।",
         email: "ईमेल", pwd: "पासवर्ड", btn_login: "साइन इन", btn_signup: "साइन अप", btn_guest: "👤 अतिथि के रूप में जारी रखें",
         signup_agree: "व्यक्तिगत जानकारी संग्रह के लिए सहमत हूँ (आवश्यक)", guest_agree: "डेटा संग्रह के लिए सहमत हूँ (आवश्यक)",
         agree_warn_signup: "कृपया गोपनीयता नीति से सहमत हों।", agree_warn_guest: "कृपया डेटा संग्रह से सहमत हों।",
@@ -401,6 +488,7 @@
 
     let currentLang = localStorage.getItem("selected_lang") || "한국어";
     let uiScale = parseInt(localStorage.getItem("ui_scale") || "100", 10);
+    let studiedRooms = JSON.parse(localStorage.getItem("studied_rooms") || "[]");
     let rooms = [];
     let currentRoom = "";
     let chatHistories = {};
@@ -412,6 +500,22 @@
 
     const t = () => UI_TEXTS[currentLang] || UI_TEXTS["한국어"];
     const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    function markRoomStudied(room) {
+      if (!room || studiedRooms.includes(room)) return;
+      studiedRooms.push(room);
+      localStorage.setItem("studied_rooms", JSON.stringify(studiedRooms));
+      updateProgressUI();
+      renderRoomList();
+    }
+
+    function updateProgressUI() {
+      const total = rooms.length;
+      const done = rooms.filter(r => studiedRooms.includes(r)).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progress-count").textContent = `${done} / ${total}`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
 
     function applyScale() {
       uiScale = Math.min(145, Math.max(85, uiScale));
@@ -453,7 +557,7 @@
       checkLoginUI();
       renderRoomList();
       if (currentRoom) {
-        document.getElementById("room-title").textContent = `🚪 ${currentRoom} ${t().clinic}`;
+        document.getElementById("room-title").textContent = `📔 ${currentRoom} ${t().clinic}`;
         renderMessages();
       }
       if (!document.getElementById("quiz-panel").classList.contains("hidden") && currentQuizzes.length) {
@@ -467,6 +571,9 @@
       document.getElementById("t-btn-logout").textContent = L.btn_logout;
       document.getElementById("t-btn-send").textContent = L.btn_send;
       document.getElementById("quiz-toggle-btn").textContent = L.quiz_btn;
+      document.getElementById("t-progress-label").textContent = L.progress_label;
+      document.getElementById("t-beta-title").textContent = L.beta_title;
+      document.getElementById("t-beta-desc").textContent = L.beta_desc;
       document.getElementById("nav-clinic").textContent = L.menu_clinic;
       document.getElementById("nav-quiznote").textContent = L.menu_quiz_note;
       document.getElementById("nav-history").textContent = L.menu_history;
@@ -503,6 +610,7 @@
       const res = await fetch("/api/rooms");
       const data = await res.json();
       rooms = data.rooms || [];
+      updateProgressUI();
       if (rooms.length > 0) selectRoom(rooms[0]);
     }
 
@@ -522,7 +630,7 @@
       const email = document.getElementById("auth-email").value.trim();
       const password = document.getElementById("auth-pwd").value.trim();
       const msgEl = document.getElementById("auth-msg");
-      msgEl.className = "text-xs text-red-500 mt-3 text-center";
+      msgEl.className = "text-xs text-[#D1493B] mt-3 text-center";
 
       if (type === "signup" && !document.getElementById("signup-agree").checked) {
         return (msgEl.textContent = t().agree_warn_signup);
@@ -538,7 +646,7 @@
       if (!res.ok) return (msgEl.textContent = data.detail || "Error");
 
       if (type === "signup") {
-        msgEl.className = "text-xs text-emerald-600 mt-3 text-center";
+        msgEl.className = "text-xs text-[#4B7760] mt-3 text-center font-medium";
         msgEl.textContent = t().signup_ok;
       } else {
         userEmail = data.email;
@@ -552,7 +660,7 @@
     function handleGuest() {
       const msgEl = document.getElementById("auth-msg");
       if (!document.getElementById("guest-agree").checked) {
-        msgEl.className = "text-xs text-red-500 mt-3 text-center";
+        msgEl.className = "text-xs text-[#D1493B] mt-3 text-center";
         return (msgEl.textContent = t().agree_warn_guest);
       }
       userEmail = `Guest_${Math.random().toString(36).substring(2, 6)}`;
@@ -575,11 +683,11 @@
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
         const btn = document.getElementById(`nav-${v}`);
         if (v === view) {
-          btn.classList.add("bg-indigo-50", "text-indigo-700");
-          btn.classList.remove("text-gray-600");
+          btn.classList.add("bg-[#FCECE7]", "text-[#C4553D]", "font-semibold");
+          btn.classList.remove("text-[#5E554D]", "font-medium");
         } else {
-          btn.classList.remove("bg-indigo-50", "text-indigo-700");
-          btn.classList.add("text-gray-600");
+          btn.classList.remove("bg-[#FCECE7]", "text-[#C4553D]", "font-semibold");
+          btn.classList.add("text-[#5E554D]", "font-medium");
         }
       });
       if (view === "history") loadHistory();
@@ -591,7 +699,7 @@
     async function selectRoom(room) {
       currentRoom = room;
       switchView("clinic");
-      document.getElementById("room-title").textContent = `🚪 ${room} ${t().clinic}`;
+      document.getElementById("room-title").textContent = `📔 ${room} ${t().clinic}`;
       renderRoomList();
       document.getElementById("quiz-panel").classList.add("hidden");
 
@@ -602,6 +710,7 @@
             const r = await fetch(`/api/chat-room/${encodeURIComponent(userEmail)}/${encodeURIComponent(room)}`);
             const d = await r.json();
             loaded = (d.messages || []).map(m => ({ role: m.role === "assistant" ? "model" : m.role, text: m.content }));
+            if (loaded.length > 1) markRoomStudied(room);
           } catch {}
         }
         if (loaded.length === 0) {
@@ -620,9 +729,18 @@
       const container = document.getElementById("room-list");
       container.innerHTML = "";
       rooms.forEach(r => {
+        const isCurrent = r === currentRoom;
+        const isDone = studiedRooms.includes(r);
         const btn = document.createElement("button");
-        btn.className = `w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${r === currentRoom ? "bg-indigo-50 text-indigo-700" : "text-gray-600 hover:bg-gray-100"}`;
-        btn.textContent = `${r} ${t().clinic}`;
+        btn.className = `w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm transition ${
+          isCurrent
+            ? "bg-[#FCECE7] text-[#C4553D] font-bold shadow-2xs"
+            : "text-[#5E554D] hover:bg-[#F5EFE6] font-medium"
+        }`;
+        btn.innerHTML = `
+          <span class="truncate">${esc(r)} ${esc(t().clinic)}</span>
+          <span class="text-[11px] shrink-0 ${isDone ? 'text-[#5B8A72] font-bold' : 'text-[#CFC6B8]'}">${isDone ? '✓' : '•'}</span>
+        `;
         btn.onclick = () => selectRoom(r);
         container.appendChild(btn);
       });
@@ -645,7 +763,7 @@
 
     async function generateQuiz() {
       const panel = document.getElementById("quiz-panel");
-      panel.innerHTML = `<p class="text-xs text-amber-700 font-medium py-3 text-center">${esc(t().quiz_loading.replace("{room}", currentRoom))}</p>`;
+      panel.innerHTML = `<p class="text-xs text-[#9A6315] font-medium py-3 text-center">${esc(t().quiz_loading.replace("{room}", currentRoom))}</p>`;
       try {
         const res = await fetch("/api/quiz/generate", {
           method: "POST",
@@ -658,7 +776,7 @@
         quizState = { idx: 0, score: 0, checked: false, selected: null, details: [] };
         renderQuiz();
       } catch (err) {
-        panel.innerHTML = `<p class="text-xs text-red-500 py-2">⚠️ ${esc(err.message)}</p>`;
+        panel.innerHTML = `<p class="text-xs text-[#D1493B] py-2">⚠️ ${esc(err.message)}</p>`;
       }
     }
 
@@ -670,26 +788,26 @@
       if (quizState.idx < currentQuizzes.length) {
         const q = currentQuizzes[quizState.idx];
         panel.innerHTML = `
-          <div class="flex justify-between text-xs text-amber-700 font-semibold mb-2">
+          <div class="flex justify-between text-xs text-[#9A6315] font-bold mb-2">
             <span>📝 ${esc(currentRoom)} ${esc(L.quiz_title)}</span>
-            <span>Q${quizState.idx + 1} / ${currentQuizzes.length}</span>
+            <span class="bg-[#FDE8B8] px-2 py-0.5 rounded-full">Q${quizState.idx + 1} / ${currentQuizzes.length}</span>
           </div>
-          <p class="font-bold mb-3">${esc(q.q)}</p>
+          <p class="font-bold text-[#2F2A26] mb-3">${esc(q.q)}</p>
           <div class="space-y-1.5 mb-3">
             ${q.options.map((opt) => `
-              <label class="flex items-center gap-2 bg-white border rounded-lg px-3 py-2 cursor-pointer hover:bg-amber-50 ${quizState.selected === opt ? 'border-indigo-500 ring-1 ring-indigo-500' : ''}">
-                <input type="radio" name="quiz-opt" value="${esc(opt)}" ${quizState.selected === opt ? "checked" : ""} ${quizState.checked ? "disabled" : ""} onchange="quizState.selected = this.value" />
-                <span class="break-words">${esc(opt)}</span>
+              <label class="flex items-center gap-2.5 bg-white border rounded-xl px-3.5 py-2.5 cursor-pointer hover:bg-[#FFF6E0] transition ${quizState.selected === opt ? 'border-[#E06D53] ring-1 ring-[#E06D53]' : 'border-[#EAE2D6]'}">
+                <input type="radio" name="quiz-opt" value="${esc(opt)}" class="accent-[#E06D53]" ${quizState.selected === opt ? "checked" : ""} ${quizState.checked ? "disabled" : ""} onchange="quizState.selected = this.value" />
+                <span class="break-words text-[#3D3630]">${esc(opt)}</span>
               </label>
             `).join("")}
           </div>
           ${!quizState.checked
-            ? `<button onclick="checkQuizAnswer()" class="w-full bg-indigo-600 text-white py-2 rounded-lg text-xs font-semibold hover:bg-indigo-700">${esc(L.quiz_check)}</button>`
-            : `<div class="mb-2 p-2.5 rounded-lg text-xs ${quizState.selected === q.answer ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'}">
+            ? `<button onclick="checkQuizAnswer()" class="w-full bg-[#E06D53] text-white py-2.5 rounded-xl text-xs font-bold hover:bg-[#CC5C43] transition">${esc(L.quiz_check)}</button>`
+            : `<div class="mb-2.5 p-3 rounded-xl text-xs ${quizState.selected === q.answer ? 'bg-[#EAF4EE] text-[#3B6B53] border border-[#CDE4D6]' : 'bg-[#FDECE8] text-[#B84131] border border-[#F5CEC5]'}">
                  <p class="font-bold">${quizState.selected === q.answer ? esc(L.quiz_correct) : esc(L.quiz_wrong.replace("{ans}", q.answer))}</p>
-                 ${q.explanation ? `<p class="mt-1 text-gray-600">💡 ${esc(q.explanation)}</p>` : ""}
+                 ${q.explanation ? `<p class="mt-1 text-[#5E554D] leading-relaxed">💡 ${esc(q.explanation)}</p>` : ""}
                </div>
-               <button onclick="nextQuizQuestion()" class="w-full bg-emerald-600 text-white py-2 rounded-lg text-xs font-semibold hover:bg-emerald-700">
+               <button onclick="nextQuizQuestion()" class="w-full bg-[#5B8A72] text-white py-2.5 rounded-xl text-xs font-bold hover:bg-[#4B7760] transition">
                  ${quizState.idx < currentQuizzes.length - 1 ? esc(L.quiz_next) : esc(L.quiz_finish)}
                </button>`
           }
@@ -697,9 +815,9 @@
       } else {
         panel.innerHTML = `
           <div class="text-center py-2">
-            <p class="text-base font-bold text-indigo-700 mb-1">${esc(L.quiz_done)} (${quizState.score} / ${currentQuizzes.length})</p>
-            <p class="text-xs text-gray-500 mb-3">${esc(L.quiz_saved)}</p>
-            <button onclick="restartQuiz()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-indigo-700">${esc(L.quiz_retry)}</button>
+            <p class="text-base font-extrabold text-[#C4553D] mb-1">${esc(L.quiz_done)} (${quizState.score} / ${currentQuizzes.length})</p>
+            <p class="text-xs text-[#7A7067] mb-3">${esc(L.quiz_saved)}</p>
+            <button onclick="restartQuiz()" class="bg-[#E06D53] text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-[#CC5C43] transition">${esc(L.quiz_retry)}</button>
           </div>
         `;
       }
@@ -720,15 +838,18 @@
       quizState.checked = false;
       quizState.selected = null;
 
-      if (quizState.idx >= currentQuizzes.length && userEmail) {
-        await fetch("/api/quiz/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            user_email: userEmail, room: currentRoom,
-            score: quizState.score, total: currentQuizzes.length, details: quizState.details
-          })
-        });
+      if (quizState.idx >= currentQuizzes.length) {
+        markRoomStudied(currentRoom);
+        if (userEmail) {
+          await fetch("/api/quiz/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              user_email: userEmail, room: currentRoom,
+              score: quizState.score, total: currentQuizzes.length, details: quizState.details
+            })
+          });
+        }
       }
       renderQuiz();
     }
@@ -741,21 +862,21 @@
     async function loadQuizNote() {
       const container = document.getElementById("quiznote-container");
       const L = t();
-      container.innerHTML = `<p class="text-sm text-gray-400">${esc(L.loading_list)}</p>`;
+      container.innerHTML = `<p class="text-sm text-[#8A7F75]">${esc(L.loading_list)}</p>`;
       const res = await fetch(`/api/quiz-history/${encodeURIComponent(userEmail)}`);
       const data = await res.json();
       if (!data.records.length) {
-        container.innerHTML = `<p class="text-sm text-gray-500">${esc(L.no_quiz)}</p>`;
+        container.innerHTML = `<div class="bg-[#FFFDF9] border border-[#EAE2D6] rounded-2xl p-6 text-sm text-[#7A7067]">${esc(L.no_quiz)}</div>`;
         return;
       }
       container.innerHTML = data.records.map(rec => `
-        <details class="bg-white border rounded-xl p-4">
-          <summary class="font-bold cursor-pointer text-indigo-700 text-sm break-words">
-            ${rec.score === rec.total ? "🎉" : "💪"} ${esc(rec.room)} (${rec.score}/${rec.total}) - ⏰ ${esc(rec.time)}
+        <details class="bg-[#FFFDF9] border border-[#EAE2D6] rounded-2xl p-4 shadow-2xs">
+          <summary class="font-bold cursor-pointer text-[#C4553D] text-sm break-words">
+            ${rec.score === rec.total ? "🎉" : "💪"} ${esc(rec.room)} (${rec.score}/${rec.total}) · <span class="text-xs font-normal text-[#8A7F75]">⏰ ${esc(rec.time)}</span>
           </summary>
-          <div class="mt-3 space-y-2 border-t pt-3 text-xs">
+          <div class="mt-3 space-y-2 border-t border-[#EFE8DC] pt-3 text-xs">
             ${(rec.details || []).map((d, i) => `
-              <div class="p-2.5 rounded-lg break-words ${d.is_correct ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800'}">
+              <div class="p-3 rounded-xl break-words ${d.is_correct ? 'bg-[#EAF4EE] text-[#3B6B53]' : 'bg-[#FDECE8] text-[#B84131]'}">
                 <p class="font-bold mb-1">Q${i+1}. ${esc(d.question)}</p>
                 <p>${d.is_correct ? '✅' : '❌'} ${esc(L.my_ans)}: ${esc(d.user_ans)} ${d.is_correct ? '' : ` | 🎯 ${esc(L.correct_ans)}: ${esc(d.correct_ans)}`}</p>
               </div>
@@ -768,7 +889,7 @@
     // --- 내 학습 기록 ---
     async function loadHistory() {
       const container = document.getElementById("history-container");
-      container.innerHTML = `<p class="text-sm text-gray-400">${esc(t().loading_list)}</p>`;
+      container.innerHTML = `<p class="text-sm text-[#8A7F75]">${esc(t().loading_list)}</p>`;
       const res = await fetch(`/api/history/${encodeURIComponent(userEmail)}`);
       const data = await res.json();
       allHistoryCache = data.chats || [];
@@ -780,29 +901,29 @@
       const L = t();
       const q = document.getElementById("history-search").value.trim().toLowerCase();
       if (!allHistoryCache.length) {
-        container.innerHTML = `<p class="text-sm text-gray-500">${esc(L.history_no_record)}</p>`;
+        container.innerHTML = `<div class="bg-[#FFFDF9] border border-[#EAE2D6] rounded-2xl p-6 text-sm text-[#7A7067]">${esc(L.history_no_record)}</div>`;
         return;
       }
       const filtered = allHistoryCache.filter(c =>
         !q || c.room.toLowerCase().includes(q) || c.messages.some(m => (m.content || "").toLowerCase().includes(q))
       );
       if (!filtered.length) {
-        container.innerHTML = `<p class="text-sm text-gray-500">${esc(L.no_search_result.replace("{q}", q))}</p>`;
+        container.innerHTML = `<div class="bg-[#FFFDF9] border border-[#EAE2D6] rounded-2xl p-6 text-sm text-[#7A7067]">${esc(L.no_search_result.replace("{q}", q))}</div>`;
         return;
       }
       const highlight = (html) => {
         if (!q) return html;
         const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, "gi");
-        return html.replace(re, "<mark class='bg-yellow-200 px-0.5 rounded'>$1</mark>");
+        return html.replace(re, "<mark class='bg-[#FDE8B8] px-0.5 rounded'>$1</mark>");
       };
       container.innerHTML = filtered.map(c => `
-        <details class="bg-white border rounded-xl p-4" ${q ? "open" : ""}>
-          <summary class="font-bold cursor-pointer text-indigo-700 text-sm">🚪 '${esc(c.room)}' ${esc(L.clinic)} (${c.messages.length})</summary>
-          <div class="mt-4 space-y-3 border-t pt-3 text-sm break-words">
+        <details class="bg-[#FFFDF9] border border-[#EAE2D6] rounded-2xl p-4 shadow-2xs" ${q ? "open" : ""}>
+          <summary class="font-bold cursor-pointer text-[#C4553D] text-sm">📔 '${esc(c.room)}' ${esc(L.clinic)} (${c.messages.length})</summary>
+          <div class="mt-4 space-y-3 border-t border-[#EFE8DC] pt-3 text-sm break-words">
             ${c.messages.map(m => `
-              <div>
-                <span class="font-bold">${m.role === "user" ? "👤" : "🤖"}</span>
-                <div class="mt-1 text-gray-700">${highlight(marked.parse(m.content || ""))}</div>
+              <div class="p-3 rounded-xl ${m.role === 'user' ? 'bg-[#F6F1E9]' : 'bg-white border border-[#EFE8DC]'}">
+                <span class="font-bold text-xs text-[#7A7067]">${m.role === "user" ? "👤" : "🤖"}</span>
+                <div class="mt-1 text-[#3D3630] chat-md">${highlight(marked.parse(m.content || ""))}</div>
               </div>
             `).join("")}
           </div>
@@ -814,30 +935,30 @@
     async function loadPosts() {
       const container = document.getElementById("posts-container");
       const L = t();
-      container.innerHTML = `<p class="text-sm text-gray-400">${esc(L.loading_list)}</p>`;
+      container.innerHTML = `<p class="text-sm text-[#8A7F75]">${esc(L.loading_list)}</p>`;
       const res = await fetch("/api/posts");
       const data = await res.json();
       container.innerHTML = (data.posts || []).map(p => `
-        <div class="bg-white border rounded-2xl p-4 md:p-5 shadow-sm break-words">
-          <div class="flex items-center justify-between text-xs text-gray-400 mb-2 gap-2">
-            <span class="truncate">✍️ ${esc(p.time)} (${esc(p.lang)}) · <b class="text-gray-600">${esc(p.user)}</b></span>
+        <div class="bg-[#FFFDF9] border border-[#EAE2D6] rounded-3xl p-4 md:p-5 shadow-2xs break-words">
+          <div class="flex items-center justify-between text-xs text-[#9A8F84] mb-2 gap-2">
+            <span class="truncate">✍️ ${esc(p.time)} (${esc(p.lang)}) · <b class="text-[#5E554D]">${esc(p.user)}</b></span>
             ${(adminPassword || p.user === userEmail)
-              ? `<button onclick="deletePost('${p.id}')" class="text-red-500 hover:underline shrink-0">${esc(L.delete_btn)}</button>`
+              ? `<button onclick="deletePost('${p.id}')" class="text-[#C95A42] hover:underline shrink-0">${esc(L.delete_btn)}</button>`
               : ""}
           </div>
-          <p class="text-sm text-gray-800 whitespace-pre-wrap mb-3">${esc(p.content)}</p>
+          <p class="text-sm text-[#2F2A26] whitespace-pre-wrap mb-3 leading-relaxed">${esc(p.content)}</p>
           <div class="flex items-center gap-3 mb-3">
-            <button onclick="likePost('${p.id}')" class="text-xs bg-gray-100 hover:bg-indigo-50 hover:text-indigo-700 px-3 py-1.5 rounded-lg font-medium">
+            <button onclick="likePost('${p.id}')" class="text-xs bg-[#F6F1E9] hover:bg-[#FCECE7] hover:text-[#C4553D] text-[#5E554D] px-3 py-1.5 rounded-xl font-medium transition">
               ${esc(L.like)} (${p.likes || 0})
             </button>
           </div>
           <details class="text-xs">
-            <summary class="cursor-pointer text-gray-500 font-semibold">💬 ${esc(L.comment_btn)} (${(p.comments || []).length})</summary>
-            <div class="mt-2 space-y-1.5">
-              ${(p.comments || []).map(c => `<div class="bg-gray-50 px-3 py-2 rounded-lg text-gray-700 break-words">${esc(c)}</div>`).join("")}
+            <summary class="cursor-pointer text-[#7A7067] font-semibold">💬 ${esc(L.comment_btn)} (${(p.comments || []).length})</summary>
+            <div class="mt-2.5 space-y-1.5">
+              ${(p.comments || []).map(c => `<div class="bg-[#F6F1E9] px-3 py-2 rounded-xl text-[#4A423B] break-words">${esc(c)}</div>`).join("")}
               <div class="flex gap-2 mt-2">
-                <input id="cmt-${p.id}" type="text" placeholder="${esc(L.comment_prompt)}" class="flex-1 min-w-0 border rounded-lg px-3 py-1.5 text-base md:text-xs" />
-                <button onclick="submitComment('${p.id}')" class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-semibold shrink-0">${esc(L.comment_btn)}</button>
+                <input id="cmt-${p.id}" type="text" placeholder="${esc(L.comment_prompt)}" class="flex-1 min-w-0 bg-white border border-[#E2D9CC] rounded-xl px-3 py-1.5 text-base md:text-xs focus:outline-none focus:border-[#E06D53]" />
+                <button onclick="submitComment('${p.id}')" class="bg-[#E06D53] text-white px-3.5 py-1.5 rounded-xl font-semibold hover:bg-[#CC5C43] shrink-0">${esc(L.comment_btn)}</button>
               </div>
             </div>
           </details>
@@ -913,9 +1034,9 @@
       const data = await res.json();
       document.getElementById("admin-total-count").textContent = data.logs.length;
       document.getElementById("admin-logs-body").innerHTML = data.logs.map(l => `
-        <tr class="hover:bg-gray-50">
-          <td class="p-3 whitespace-nowrap text-gray-500">${esc(l.time)}</td>
-          <td class="p-3 font-medium">${esc(l.user)}</td>
+        <tr class="hover:bg-[#FAF7F2]">
+          <td class="p-3 whitespace-nowrap text-[#8A7F75]">${esc(l.time)}</td>
+          <td class="p-3 font-medium text-[#2F2A26]">${esc(l.user)}</td>
           <td class="p-3">${esc(l.lang)}</td>
           <td class="p-3">${esc(l.room)}</td>
           <td class="p-3">${esc(l.prompt)}</td>
@@ -940,7 +1061,11 @@
         wrapper.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
 
         const bubble = document.createElement("div");
-        bubble.className = `max-w-[88%] md:max-w-2xl px-4 py-3 rounded-2xl text-sm leading-relaxed break-words overflow-x-auto ${isUser ? "bg-indigo-600 text-white" : "bg-white border border-gray-200 text-gray-800 shadow-sm"}`;
+        bubble.className = `max-w-[88%] md:max-w-2xl px-4 py-3 text-sm leading-relaxed break-words overflow-x-auto ${
+          isUser
+            ? "bg-[#E06D53] text-white rounded-3xl rounded-tr-md shadow-xs"
+            : "bg-[#FFFDF9] border border-[#EAE2D6] text-[#2F2A26] rounded-3xl rounded-tl-md shadow-xs chat-md"
+        }`;
         bubble.innerHTML = isUser ? esc(cleanText) : marked.parse(cleanText);
         wrapper.appendChild(bubble);
 
@@ -948,8 +1073,8 @@
           const targetRoom = moveMatch[1].trim();
           if (rooms.includes(targetRoom)) {
             const btn = document.createElement("button");
-            btn.className = "mt-2 bg-indigo-600 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-indigo-700 shadow-sm";
-            btn.textContent = `🚪 '${targetRoom}' ${t().clinic} →`;
+            btn.className = "mt-2 bg-[#5B8A72] text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-[#4B7760] shadow-xs transition";
+            btn.textContent = `📔 '${targetRoom}' ${t().clinic} →`;
             btn.onclick = () => selectRoom(targetRoom);
             wrapper.appendChild(btn);
           }
@@ -961,13 +1086,14 @@
 
     async function sendMessage(text) {
       if (!userEmail) return checkLoginUI();
+      markRoomStudied(currentRoom);
       const historyBefore = [...(chatHistories[currentRoom] || [])];
       chatHistories[currentRoom].push({ role: "user", text });
       renderMessages();
 
       const box = document.getElementById("chat-box");
       const loadingEl = document.createElement("div");
-      loadingEl.className = "text-xs text-gray-400 italic";
+      loadingEl.className = "text-xs text-[#8A7F75] italic px-2";
       loadingEl.textContent = t().loading;
       box.appendChild(loadingEl);
       box.scrollTop = box.scrollHeight;
