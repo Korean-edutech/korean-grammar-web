@@ -404,6 +404,13 @@
     const t = () => UI_TEXTS[currentLang] || UI_TEXTS["한국어"];
     const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
+    function isWelcomeMsg(text, room) {
+      const trimmed = (text || "").trim();
+      return Object.values(UI_TEXTS).some(
+        L => L.welcome.replace("{room}", `${room} ${L.clinic}`).trim() === trimmed
+      );
+    }
+
     function toggleSidebar(open) {
       document.getElementById("sidebar").classList.toggle("-translate-x-full", !open);
       document.getElementById("sidebar-backdrop").classList.toggle("hidden", !open);
@@ -424,7 +431,10 @@
       applyTranslations();
       checkLoginUI();
       renderRoomList();
-      if (currentRoom) document.getElementById("room-title").textContent = `🚪 ${currentRoom} ${t().clinic}`;
+      if (currentRoom) {
+        document.getElementById("room-title").textContent = `🚪 ${currentRoom} ${t().clinic}`;
+        renderMessages();
+      }
       if (!document.getElementById("quiz-panel").classList.contains("hidden") && currentQuizzes.length) {
         renderQuiz();
       }
@@ -895,10 +905,14 @@
     function renderMessages() {
       const box = document.getElementById("chat-box");
       box.innerHTML = "";
-      (chatHistories[currentRoom] || []).forEach(msg => {
+      (chatHistories[currentRoom] || []).forEach((msg, idx) => {
         const isUser = msg.role === "user";
-        const moveMatch = (msg.text || "").match(/\[MOVE:(.+?)\]/);
-        const cleanText = (msg.text || "").replace(/\[MOVE:(.+?)\]/g, "").trim();
+        let rawText = msg.text || "";
+        if (idx === 0 && !isUser && isWelcomeMsg(rawText, currentRoom)) {
+          rawText = t().welcome.replace("{room}", `${currentRoom} ${t().clinic}`);
+        }
+        const moveMatch = rawText.match(/\[MOVE:(.+?)\]/);
+        const cleanText = rawText.replace(/\[MOVE:(.+?)\]/g, "").trim();
 
         const wrapper = document.createElement("div");
         wrapper.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
