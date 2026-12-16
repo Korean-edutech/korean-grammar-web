@@ -116,7 +116,7 @@
       <button onclick="switchView('admin')" id="nav-admin" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-[#5E554D] hover:bg-[#F5EFE6] transition hidden">📊 관리자 대시보드</button>
     </div>
 
-    <!-- 학습 진도율 (사전 설계 슬롯) -->
+    <!-- 학습 진도율 -->
     <div class="mb-3 px-1">
       <div class="flex items-center justify-between text-[11px] font-semibold text-[#7A7067] mb-1.5">
         <span id="t-progress-label">학습 진도</span>
@@ -131,7 +131,7 @@
     <p id="t-select-room" class="text-[11px] font-bold text-[#9A8F84] uppercase tracking-wide px-1 mb-1.5"></p>
     <div id="room-list" class="flex-1 space-y-1 overflow-y-auto pr-0.5"></div>
 
-    <!-- 베타 안내 / 추후 Pro 업그레이드 슬롯 -->
+    <!-- 베타 안내 카드 -->
     <div class="mt-3 p-3 rounded-2xl bg-gradient-to-br from-[#FFF6E5] to-[#FCECE7] border border-[#F2DFC6]">
       <p id="t-beta-title" class="text-xs font-bold text-[#A35432] mb-0.5"></p>
       <p id="t-beta-desc" class="text-[11px] text-[#7A6356] leading-snug"></p>
@@ -171,7 +171,7 @@
           <h2 id="room-title" class="text-base md:text-lg font-extrabold text-[#2F2A26] break-words">...</h2>
           <button id="quiz-toggle-btn" onclick="toggleQuizBox()" class="hidden text-xs bg-[#FFF3D6] text-[#9A6315] border border-[#F3D999] px-3 py-1.5 rounded-xl font-bold hover:bg-[#FDE8B8] shadow-xs transition shrink-0"></button>
         </div>
-        <!-- 1~3단계 파스텔 포스트잇 버튼 -->
+        <!-- 1~3단계 파스텔 버튼 -->
         <div class="flex flex-wrap gap-1.5">
           <button id="t-btn-l1" onclick="sendStep(1)" class="text-xs bg-[#EAF4EE] text-[#3B6B53] border border-[#CDE4D6] px-3 py-1.5 rounded-xl font-medium hover:bg-[#DCECE2] transition text-left"></button>
           <button id="t-btn-l2" onclick="sendStep(2)" class="text-xs bg-[#EAF1F8] text-[#3A5F85] border border-[#CEDEEF] px-3 py-1.5 rounded-xl font-medium hover:bg-[#DCE7F4] transition text-left"></button>
@@ -290,7 +290,12 @@
         quiz_check: "정답 확인", quiz_select_warn: "보기를 선택해 주세요!",
         quiz_correct: "⭕ 정답입니다! 훌륭해요!", quiz_wrong: "❌ 아쉬워요! 정답은 '{ans}' 입니다.",
         quiz_next: "다음 문제 ➡️", quiz_finish: "최종 결과 확인 ➡️",
-        quiz_done: "🎉 퀴즈 완료!", quiz_saved: "결과가 퀴즈 복습 노트에 자동 저장되었습니다.", quiz_retry: "🔄 새 문제 만들기"
+        quiz_done: "🎉 퀴즈 완료!", quiz_saved: "결과가 퀴즈 복습 노트에 자동 저장되었습니다.", quiz_retry: "🔄 새 문제 만들기",
+        listen_btn: "🔊 선생님 듣기", stop_listen_btn: "⏹️ 듣기 중지",
+        rec_btn: "🎤 내 발음 녹음", stop_rec_btn: "⏹️ 녹음 중지", play_mine_btn: "▶️ 내 발음 듣기",
+        tts_unsupported: "이 브라우저는 음성 읽기를 지원하지 않아요.",
+        rec_unsupported: "이 브라우저에서는 마이크 녹음을 지원하지 않아요.",
+        mic_denied: "마이크 권한을 허용해 주세요."
       },
       "English": {
         main_title: "Welcome to Korean Grammar Clinic! 👋",
@@ -322,7 +327,12 @@
         quiz_check: "Check Answer", quiz_select_warn: "Please select an option!",
         quiz_correct: "⭕ Correct! Great job!", quiz_wrong: "❌ Not quite! The answer is '{ans}'.",
         quiz_next: "Next Question ➡️", quiz_finish: "See Final Result ➡️",
-        quiz_done: "🎉 Quiz Complete!", quiz_saved: "Your results have been saved to the Quiz Review Note.", quiz_retry: "🔄 Generate New Quiz"
+        quiz_done: "🎉 Quiz Complete!", quiz_saved: "Your results have been saved to the Quiz Review Note.", quiz_retry: "🔄 Generate New Quiz",
+        listen_btn: "🔊 Listen to Teacher", stop_listen_btn: "⏹️ Stop Listening",
+        rec_btn: "🎤 Record My Voice", stop_rec_btn: "⏹️ Stop Recording", play_mine_btn: "▶️ Play My Voice",
+        tts_unsupported: "This browser does not support text-to-speech.",
+        rec_unsupported: "This browser does not support microphone recording.",
+        mic_denied: "Please allow microphone permission."
       },
       "日本語": {
         main_title: "韓国語文法クリニックへようこそ！ 👋",
@@ -354,7 +364,12 @@
         quiz_check: "答え合わせ", quiz_select_warn: "選択肢を選んでください！",
         quiz_correct: "⭕ 正解です！素晴らしい！", quiz_wrong: "❌ 残念！正解は '{ans}' です。",
         quiz_next: "次の問題 ➡️", quiz_finish: "結果を見る ➡️",
-        quiz_done: "🎉 クイズ完了！", quiz_saved: "結果はクイズ復習ノートに自動保存されました。", quiz_retry: "🔄 新しい問題を作る"
+        quiz_done: "🎉 クイズ完了！", quiz_saved: "結果はクイズ復習ノートに自動保存されました。", quiz_retry: "🔄 新しい問題を作る",
+        listen_btn: "🔊 先生の発音を聞く", stop_listen_btn: "⏹️ 再生停止",
+        rec_btn: "🎤 自分の声を録音", stop_rec_btn: "⏹️ 録音停止", play_mine_btn: "▶️ 自分の声を聞く",
+        tts_unsupported: "このブラウザは音声読み上げに対応していません。",
+        rec_unsupported: "このブラウザはマイク録音に対応していません。",
+        mic_denied: "マイクの使用を許可してください。"
       },
       "中文": {
         main_title: "欢迎来到韩国语语法诊所！ 👋",
@@ -386,7 +401,12 @@
         quiz_check: "检查答案", quiz_select_warn: "请选择一个选项！",
         quiz_correct: "⭕ 回答正确！太棒了！", quiz_wrong: "❌ 答错了！正确答案是 '{ans}'。",
         quiz_next: "下一题 ➡️", quiz_finish: "查看最终结果 ➡️",
-        quiz_done: "🎉 测验完成！", quiz_saved: "结果已自动保存到测验复习本。", quiz_retry: "🔄 生成新题"
+        quiz_done: "🎉 测验完成！", quiz_saved: "结果已自动保存到测验复习本。", quiz_retry: "🔄 生成新题",
+        listen_btn: "🔊 听老师发音", stop_listen_btn: "⏹️ 停止朗读",
+        rec_btn: "🎤 录制我的发音", stop_rec_btn: "⏹️ 停止录音", play_mine_btn: "▶️ 听我的录音",
+        tts_unsupported: "此浏览器不支持语音朗读。",
+        rec_unsupported: "此浏览器不支持麦克风录音。",
+        mic_denied: "请允许使用麦克风权限。"
       },
       "Tiếng Việt": {
         main_title: "Chào mừng đến với Phòng khám Ngữ pháp Tiếng Hàn! 👋",
@@ -418,7 +438,12 @@
         quiz_check: "Kiểm tra đáp án", quiz_select_warn: "Vui lòng chọn một đáp án!",
         quiz_correct: "⭕ Chính xác! Tuyệt vời!", quiz_wrong: "❌ Chưa đúng! Đáp án là '{ans}'.",
         quiz_next: "Câu tiếp theo ➡️", quiz_finish: "Xem kết quả ➡️",
-        quiz_done: "🎉 Hoàn thành!", quiz_saved: "Kết quả đã được lưu vào Ghi chú ôn tập.", quiz_retry: "🔄 Tạo câu hỏi mới"
+        quiz_done: "🎉 Hoàn thành!", quiz_saved: "Kết quả đã được lưu vào Ghi chú ôn tập.", quiz_retry: "🔄 Tạo câu hỏi mới",
+        listen_btn: "🔊 Nghe giáo viên đọc", stop_listen_btn: "⏹️ Dừng đọc",
+        rec_btn: "🎤 Ghi âm giọng tôi", stop_rec_btn: "⏹️ Dừng ghi âm", play_mine_btn: "▶️ Nghe lại giọng tôi",
+        tts_unsupported: "Trình duyệt này không hỗ trợ đọc văn bản.",
+        rec_unsupported: "Trình duyệt này không hỗ trợ ghi âm micro.",
+        mic_denied: "Vui lòng cấp quyền sử dụng micro."
       },
       "Français": {
         main_title: "Bienvenue à la Clinique de Grammaire Coréenne ! 👋",
@@ -450,7 +475,12 @@
         quiz_check: "Vérifier", quiz_select_warn: "Veuillez choisir une réponse !",
         quiz_correct: "⭕ Correct ! Bravo !", quiz_wrong: "❌ Dommage ! La réponse est '{ans}'.",
         quiz_next: "Question suivante ➡️", quiz_finish: "Voir le résultat ➡️",
-        quiz_done: "🎉 Quiz terminé !", quiz_saved: "Vos résultats ont été enregistrés dans les Notes de révision.", quiz_retry: "🔄 Nouveau quiz"
+        quiz_done: "🎉 Quiz terminé !", quiz_saved: "Vos résultats ont été enregistrés dans les Notes de révision.", quiz_retry: "🔄 Nouveau quiz",
+        listen_btn: "🔊 Écouter le professeur", stop_listen_btn: "⏹️ Arrêter",
+        rec_btn: "🎤 Enregistrer ma voix", stop_rec_btn: "⏹️ Arrêter l'enregistrement", play_mine_btn: "▶️ Écouter ma voix",
+        tts_unsupported: "Ce navigateur ne prend pas en charge la synthèse vocale.",
+        rec_unsupported: "Ce navigateur ne prend pas en charge l'enregistrement audio.",
+        mic_denied: "Veuillez autoriser l'accès au microphone."
       },
       "हिन्दी": {
         main_title: "कोरियाई व्याकरण क्लिनिक में आपका स्वागत है! 👋",
@@ -482,7 +512,12 @@
         quiz_check: "उत्तर जांचें", quiz_select_warn: "कृपया एक विकल्प चुनें!",
         quiz_correct: "⭕ सही उत्तर! बहुत बढ़िया!", quiz_wrong: "❌ गलत! सही उत्तर '{ans}' है।",
         quiz_next: "अगला प्रश्न ➡️", quiz_finish: "परिणाम देखें ➡️",
-        quiz_done: "🎉 क्विज़ पूरा हुआ!", quiz_saved: "परिणाम क्विज़ नोट्स में सहेजे गए हैं।", quiz_retry: "🔄 नया क्विज़ बनाएं"
+        quiz_done: "🎉 क्विज़ पूरा हुआ!", quiz_saved: "परिणाम क्विज़ नोट्स में सहेजे गए हैं।", quiz_retry: "🔄 नया क्विज़ बनाएं",
+        listen_btn: "🔊 शिक्षक की आवाज़ सुनें", stop_listen_btn: "⏹️ रोकें",
+        rec_btn: "🎤 अपनी आवाज़ रिकॉर्ड करें", stop_rec_btn: "⏹️ रिकॉर्डिंग रोकें", play_mine_btn: "▶️ अपनी आवाज़ सुनें",
+        tts_unsupported: "यह ब्राउज़र टेक्स्ट-टू-स्पीच का समर्थन नहीं करता है।",
+        rec_unsupported: "यह ब्राउज़र माइक्रोफ़ोन रिकॉर्डिंग का समर्थन नहीं करता है।",
+        mic_denied: "कृपया माइक्रोफ़ोन की अनुमति दें।"
       }
     };
 
@@ -497,6 +532,13 @@
     let adminPassword = "";
     let currentQuizzes = [];
     let quizState = { idx: 0, score: 0, checked: false, selected: null, details: [] };
+
+    // 음성 재생 & 내 발음 녹음 상태
+    let activeSpeakKey = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let activeRecordingKey = null;
+    let voiceRecordings = {};
 
     const t = () => UI_TEXTS[currentLang] || UI_TEXTS["한국어"];
     const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1044,15 +1086,114 @@
       `).join("");
     }
 
+    // --- 🔊 선생님 듣기(TTS) & 🎤 내 발음 녹음/듣기 ---
+    function cleanTextForSpeech(text) {
+      return (text || "")
+        .replace(/```[\s\S]*?```/g, " ")
+        .replace(/[*#_`~>|-]/g, " ")
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function speakKoreanText(rawText, speakKey) {
+      const L = t();
+      if (!("speechSynthesis" in window)) {
+        return alert(L.tts_unsupported);
+      }
+
+      if (window.speechSynthesis.speaking && activeSpeakKey === speakKey) {
+        window.speechSynthesis.cancel();
+        activeSpeakKey = null;
+        renderMessages();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const spoken = cleanTextForSpeech(rawText);
+      if (!spoken) return;
+
+      const utter = new SpeechSynthesisUtterance(spoken);
+      utter.lang = "ko-KR";
+      utter.rate = 0.9;
+
+      activeSpeakKey = speakKey;
+      renderMessages();
+
+      utter.onend = utter.onerror = () => {
+        if (activeSpeakKey === speakKey) {
+          activeSpeakKey = null;
+          renderMessages();
+        }
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    async function toggleVoiceRecording(recKey) {
+      const L = t();
+      if (activeRecordingKey === recKey && mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        return;
+      }
+
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return alert(L.rec_unsupported);
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        activeRecordingKey = recKey;
+        renderMessages();
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(track => track.stop());
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+
+          if (voiceRecordings[recKey]?.url) {
+            URL.revokeObjectURL(voiceRecordings[recKey].url);
+          }
+          const url = URL.createObjectURL(blob);
+          voiceRecordings[recKey] = { url };
+
+          activeRecordingKey = null;
+          mediaRecorder = null;
+          renderMessages();
+        };
+
+        mediaRecorder.start();
+      } catch (err) {
+        activeRecordingKey = null;
+        renderMessages();
+        alert(L.mic_denied);
+      }
+    }
+
+    function playRecordedVoice(url) {
+      const audio = new Audio(url);
+      audio.play();
+    }
+
     // --- 채팅 렌더링 & 전송 ---
     function renderMessages() {
       const box = document.getElementById("chat-box");
+      const L = t();
       box.innerHTML = "";
       (chatHistories[currentRoom] || []).forEach((msg, idx) => {
         const isUser = msg.role === "user";
         let rawText = msg.text || "";
         if (idx === 0 && !isUser && isWelcomeMsg(rawText, currentRoom)) {
-          rawText = t().welcome.replace("{room}", `${currentRoom} ${t().clinic}`);
+          rawText = L.welcome.replace("{room}", `${currentRoom} ${L.clinic}`);
         }
         const moveMatch = rawText.match(/\[MOVE:(.+?)\]/);
         const cleanText = rawText.replace(/\[MOVE:(.+?)\]/g, "").trim();
@@ -1069,12 +1210,50 @@
         bubble.innerHTML = isUser ? esc(cleanText) : marked.parse(cleanText);
         wrapper.appendChild(bubble);
 
+        if (!isUser) {
+          const audioBar = document.createElement("div");
+          audioBar.className = "mt-1.5 flex flex-wrap items-center gap-1.5";
+
+          const speakKey = `${currentRoom}_${idx}`;
+          const isSpeakingThis = activeSpeakKey === speakKey;
+
+          const listenBtn = document.createElement("button");
+          listenBtn.type = "button";
+          listenBtn.className = "text-xs bg-[#FFFDF9] border border-[#E6DDD0] text-[#4E463F] hover:bg-[#EAF1F8] hover:text-[#3A5F85] hover:border-[#CEDEEF] px-2.5 py-1 rounded-xl font-medium transition";
+          listenBtn.textContent = isSpeakingThis ? L.stop_listen_btn : L.listen_btn;
+          listenBtn.onclick = () => speakKoreanText(cleanText, speakKey);
+          audioBar.appendChild(listenBtn);
+
+          const recKey = `${currentRoom}_${idx}`;
+          const isRecordingThis = activeRecordingKey === recKey;
+
+          const recBtn = document.createElement("button");
+          recBtn.type = "button";
+          recBtn.className = isRecordingThis
+            ? "text-xs bg-[#D1493B] text-white border border-[#D1493B] px-2.5 py-1 rounded-xl font-semibold animate-pulse"
+            : "text-xs bg-[#FFFDF9] border border-[#E6DDD0] text-[#4E463F] hover:bg-[#FCECE7] hover:text-[#C4553D] hover:border-[#F5D3C8] px-2.5 py-1 rounded-xl font-medium transition";
+          recBtn.textContent = isRecordingThis ? L.stop_rec_btn : L.rec_btn;
+          recBtn.onclick = () => toggleVoiceRecording(recKey);
+          audioBar.appendChild(recBtn);
+
+          if (voiceRecordings[recKey]?.url) {
+            const playMineBtn = document.createElement("button");
+            playMineBtn.type = "button";
+            playMineBtn.className = "text-xs bg-[#EAF4EE] border border-[#CDE4D6] text-[#3B6B53] hover:bg-[#DCECE2] px-2.5 py-1 rounded-xl font-semibold transition";
+            playMineBtn.textContent = L.play_mine_btn;
+            playMineBtn.onclick = () => playRecordedVoice(voiceRecordings[recKey].url);
+            audioBar.appendChild(playMineBtn);
+          }
+
+          wrapper.appendChild(audioBar);
+        }
+
         if (!isUser && moveMatch) {
           const targetRoom = moveMatch[1].trim();
           if (rooms.includes(targetRoom)) {
             const btn = document.createElement("button");
             btn.className = "mt-2 bg-[#5B8A72] text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-[#4B7760] shadow-xs transition";
-            btn.textContent = `📔 '${targetRoom}' ${t().clinic} →`;
+            btn.textContent = `📔 '${targetRoom}' ${L.clinic} →`;
             btn.onclick = () => selectRoom(targetRoom);
             wrapper.appendChild(btn);
           }
