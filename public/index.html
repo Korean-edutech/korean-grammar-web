@@ -320,7 +320,7 @@
         quiz_correct: "⭕ 정답입니다! 훌륭해요!", quiz_wrong: "❌ 아쉬워요! 정답은 '{ans}' 입니다.",
         quiz_next: "다음 문제 ➡️", quiz_finish: "최종 결과 확인 ➡️",
         quiz_done: "🎉 퀴즈 완료!", quiz_saved: "결과가 퀴즈 복습 노트에 자동 저장되었습니다.", quiz_retry: "🔄 새 문제 만들기",
-        listen_btn: "🔊 선생님 듣기", rec_btn: "🎤 내 발음 녹음", rec_stop_btn: "⏹️ 녹음 중지", play_mine_btn: "▶️ 내 발음 듣기"
+        listen_btn: "🔊 선생님 듣기", stop_listen_btn: "⏹️ 듣기 중지", rec_btn: "🎤 내 발음 녹음", rec_stop_btn: "⏹️ 녹음 중지", play_mine_btn: "▶️ 내 발음 듣기", stop_mine_btn: "⏹️ 재생 중지"
       },
       "English": {
         main_title: "Welcome to Korean Grammar Clinic! 👋",
@@ -355,7 +355,182 @@
         quiz_correct: "⭕ Correct! Great job!", quiz_wrong: "❌ Not quite! The answer is '{ans}'.",
         quiz_next: "Next Question ➡️", quiz_finish: "See Final Result ➡️",
         quiz_done: "🎉 Quiz Complete!", quiz_saved: "Your results have been saved to the Quiz Review Note.", quiz_retry: "🔄 Generate New Quiz",
-        listen_btn: "🔊 Listen", rec_btn: "🎤 Record", rec_stop_btn: "⏹️ Stop", play_mine_btn: "▶️ My Voice"
+        listen_btn: "🔊 Listen", stop_listen_btn: "⏹️ Stop Listen", rec_btn: "🎤 Record", rec_stop_btn: "⏹️ Stop Rec", play_mine_btn: "▶️ My Voice", stop_mine_btn: "⏹️ Stop Play"
+      },
+      "日本語": {
+        main_title: "韓国語文法クリニックへようこそ！ 👋",
+        menu_clinic: "📚 クリニックホーム", menu_quiz_note: "📝 クイズ復習ノート", menu_history: "🏆 学習履歴", menu_board: "💬 コミュニティ",
+        home_title: "文法クリニックホーム", home_desc: "入る文法チャットルームを選んでください。入室するとサイドバーに文法一覧が表示されます。",
+        enter_room: "ルームに入る →", studied_badge: "学習済み", unstudied_badge: "未学習", back_home: "← ホーム",
+        clinic: "クリニック", select_room: "文法トピック", input_prompt: "質問を入力...", btn_send: "送信", btn_logout: "ログアウト", login_required: "ログイン必要",
+        progress_label: "学習進捗", beta_title: "🌱 Beta Open", beta_desc: "現在すべての文法ルームとAIクイズを無料で体験できます。",
+        welcome: "こんにちは！ **{room}** へようこそ。どんな質問がありますか？",
+        loading: "🤖 先生が回答を書いています...", loading_list: "読み込み中...",
+        login_title: "ログイン / 新規登録", login_prompt: "💬 チャットボットを利用するには、ログイン（またはゲスト開始）が必要です。",
+        email: "メールアドレス", pwd: "パスワード", btn_login: "ログイン", btn_signup: "新規登録", btn_guest: "👤 ゲストとして続ける",
+        signup_agree: "個人情報の収集および利用に同意します（必須）", guest_agree: "サービス向上のための対話記録の無名収集に同意します（必須）",
+        agree_warn_signup: "会員登録には個人情報収集への同意が必要です。", agree_warn_guest: "ゲスト利用にはデータ収集への同意が必要です。",
+        fill_fields: "メールアドレスとパスワードを入力してください。", signup_ok: "登録完了！ログインボタンを押してください。", confirm_delete: "本当に削除しますか？",
+        chat_warn: "⚠️ 対話内容はサービス向上のため無名で収集される場合があります。個人情報は入力しないでください。",
+        history_desc: "これまで様々な文法ルームで交わした会話をひと目で確認できます。",
+        history_search: "🔍 検索 (文法トピックやキーワードを入力してください)",
+        history_no_record: "まだ会話履歴がありません。",
+        no_search_result: "'{q}' の検索結果がありません。",
+        note_desc: "これまでのクイズ記録と誤答を復習しましょう！", no_quiz: "まだクイズの履歴がありません。",
+        my_ans: "自分の答え", correct_ans: "正解",
+        board_title: "📢 コミュニティ掲示板", board_prompt: "質問や意見を共有しましょう！", board_btn: "投稿",
+        like: "👍 いいね", comment_prompt: "コメントを入力...", comment_btn: "返信", delete_btn: "🗑️ 削除",
+        btn_l1: "🌱 第1段階：基本概念と形態規則", btn_l2: "🌿 第2段階：核心的な使い方と特徴", btn_l3: "🌳 第3段階：深化表現と注意点",
+        p_l1: "'{room}' の文法ドキュメントから、[1段階] に該当する基本概念と形態規則を説明してください。",
+        p_l2: "'{room}' の文法ドキュメントから、[2段階] に該当する核心的な使い方や特徴を説明してください。",
+        p_l3: "'{room}' の文法ドキュメントから、[3段階] に該当する深化表現や注意点を説明してください。",
+        quiz_btn: "📝 ミニクイズを解く", quiz_title: "ミニクイズ",
+        quiz_loading: "🤖 '{room}' の教材をもとにクイズを作成中...",
+        quiz_check: "答え合わせ", quiz_select_warn: "選択肢を選んでください！",
+        quiz_correct: "⭕ 正解です！素晴らしい！", quiz_wrong: "❌ 残念！正解は '{ans}' です。",
+        quiz_next: "次の問題 ➡️", quiz_finish: "結果を見る ➡️",
+        quiz_done: "🎉 クイズ完了！", quiz_saved: "結果はクイズ復習ノートに自動保存されました。", quiz_retry: "🔄 新しい問題を作る",
+        listen_btn: "🔊 先生を聞く", stop_listen_btn: "⏹️ 聞くのを停止", rec_btn: "🎤 発音録音", rec_stop_btn: "⏹️ 録音停止", play_mine_btn: "▶️ 自分の発音", stop_mine_btn: "⏹️ 再生停止"
+      },
+      "中文": {
+        main_title: "欢迎来到韩国语语法诊所！ 👋",
+        menu_clinic: "📚 语法诊所主页", menu_quiz_note: "📝 测验复习本", menu_history: "🏆 我的学习记录", menu_board: "💬 社区论坛",
+        home_title: "语法诊所主页", home_desc: "请选择要进入的语法聊天室。进入后侧边栏会显示语法列表。",
+        enter_room: "进入房间 →", studied_badge: "已学习", unstudied_badge: "未开始", back_home: "← 主页",
+        clinic: "诊所", select_room: "语法主题", input_prompt: "请输入问题...", btn_send: "发送", btn_logout: "退出", login_required: "需要登录",
+        progress_label: "学习进度", beta_title: "🌱 Beta Open", beta_desc: "目前所有语法房间和AI测验均可免费体验。",
+        welcome: "你好！欢迎来到 **{room}**。有什么想问的吗？",
+        loading: "🤖 老师正在回复...", loading_list: "加载中...",
+        login_title: "登录 / 注册", login_prompt: "💬 请登录（或以游客身份开始）以进行对话或使用服务。",
+        email: "邮箱", pwd: "密码", btn_login: "登录", btn_signup: "注册", btn_guest: "👤 以游客身份继续",
+        signup_agree: "我同意收集和使用个人信息（必填）", guest_agree: "我同意匿名收集聊天记录以用于改进服务（必填）",
+        agree_warn_signup: "请同意隐私政策以进行注册。", agree_warn_guest: "请同意数据收集以游客身份继续。",
+        fill_fields: "请输入邮箱和密码。", signup_ok: "注册成功！请点击登录按钮。", confirm_delete: "确定要删除吗？",
+        chat_warn: "⚠️ 聊天记录可能会被匿名收集以用于改进服务质量。请勿输入个人信息。",
+        history_desc: "您可以一目了然地查看在各个语法聊天室中的所有对话。",
+        history_search: "🔍 输入关键字 (搜索语法聊天室名称或对话内容)",
+        history_no_record: "暂无对话记录。",
+        no_search_result: "没有找到关于 '{q}' 的搜索结果。",
+        note_desc: "复习您的测验历史和错题！", no_quiz: "暂无测验记录。",
+        my_ans: "我的答案", correct_ans: "正确答案",
+        board_title: "📢 社区论坛", board_prompt: "分享您的问题或意见！", board_btn: "发布",
+        like: "👍 赞", comment_prompt: "写评论...", comment_btn: "回复", delete_btn: "🗑️ 删除",
+        btn_l1: "🌱 第1阶段：基本概念与形态规则", btn_l2: "🌿 第2阶段：核心用法与特征", btn_l3: "🌳 第3阶段：进阶表达与注意事项",
+        p_l1: "请解释 '{room}' 语法文件中 [1阶段] 的基本概念和形态规则。",
+        p_l2: "请解释 '{room}' 语法文件中 [2阶段] 的核心用法或特征。",
+        p_l3: "请解释 '{room}' 语法文件中 [3阶段] 的进阶表达和注意事项。",
+        quiz_btn: "📝 做迷你测验", quiz_title: "迷你测验",
+        quiz_loading: "🤖 正在根据 '{room}' 教材生成测验...",
+        quiz_check: "检查答案", quiz_select_warn: "请选择一个选项！",
+        quiz_correct: "⭕ 回答正确！太棒了！", quiz_wrong: "❌ 答错了！正确答案是 '{ans}'。",
+        quiz_next: "下一题 ➡️", quiz_finish: "查看最终结果 ➡️",
+        quiz_done: "🎉 测验完成！", quiz_saved: "结果已自动保存到测验复习本。", quiz_retry: "🔄 生成新题",
+        listen_btn: "🔊 听老师读", stop_listen_btn: "⏹️ 停止朗读", rec_btn: "🎤 录音跟读", rec_stop_btn: "⏹️ 停止录音", play_mine_btn: "▶️ 听我的发音", stop_mine_btn: "⏹️ 停止播放"
+      },
+      "Tiếng Việt": {
+        main_title: "Chào mừng đến với Phòng khám Ngữ pháp Tiếng Hàn! 👋",
+        menu_clinic: "📚 Trang chủ Phòng khám", menu_quiz_note: "📝 Ghi chú ôn tập", menu_history: "🏆 Lịch sử học tập", menu_board: "💬 Cộng đồng",
+        home_title: "Trang chủ Phòng khám Ngữ pháp", home_desc: "Chọn phòng ngữ pháp để vào. Danh sách ngữ pháp sẽ hiện ở thanh bên khi vào phòng.",
+        enter_room: "Vào phòng →", studied_badge: "Đã học", unstudied_badge: "Mới", back_home: "← Trang chủ",
+        clinic: "Phòng khám", select_room: "Chủ đề ngữ pháp", input_prompt: "Nhập câu hỏi...", btn_send: "Gửi", btn_logout: "Đăng xuất", login_required: "Cần đăng nhập",
+        progress_label: "Tiến độ học tập", beta_title: "🌱 Beta Open", beta_desc: "Hiện tại tất cả phòng ngữ pháp & bài kiểm tra AI đều miễn phí.",
+        welcome: "Xin chào! Chào mừng đến với **{room}**. Bạn có câu hỏi nào?",
+        loading: "🤖 Giáo viên đang trả lời...", loading_list: "Đang tải...",
+        login_title: "Đăng nhập / Đăng ký", login_prompt: "💬 Vui lòng đăng nhập (hoặc tiếp tục với tư cách khách) để sử dụng dịch vụ.",
+        email: "Email", pwd: "Mật khẩu", btn_login: "Đăng nhập", btn_signup: "Đăng ký", btn_guest: "👤 Tiếp tục với tư cách khách",
+        signup_agree: "Tôi đồng ý thu thập và sử dụng thông tin cá nhân (Bắt buộc)", guest_agree: "Tôi đồng ý thu thập ẩn danh lịch sử trò chuyện để cải thiện dịch vụ (Bắt buộc)",
+        agree_warn_signup: "Vui lòng đồng ý với chính sách bảo mật để đăng ký.", agree_warn_guest: "Vui lòng đồng ý thu thập dữ liệu để tiếp tục với tư cách khách.",
+        fill_fields: "Vui lòng nhập đầy đủ email và mật khẩu.", signup_ok: "Đăng ký thành công! Hãy nhấn Đăng nhập.", confirm_delete: "Bạn có chắc chắn muốn xóa?",
+        chat_warn: "⚠️ Lịch sử trò chuyện có thể được thu thập ẩn danh. TUYỆT ĐỐI KHÔNG nhập thông tin cá nhân.",
+        history_desc: "Xem lại tất cả các cuộc trò chuyện từ các phòng ngữ pháp.",
+        history_search: "🔍 Nhập từ khóa tìm kiếm",
+        history_no_record: "Chưa có lịch sử trò chuyện.",
+        no_search_result: "Không tìm thấy kết quả cho '{q}'.",
+        note_desc: "Xem lại lịch sử bài kiểm tra và các lỗi sai của bạn tại đây!", no_quiz: "Chưa có bài kiểm tra nào.",
+        my_ans: "Câu trả lời của tôi", correct_ans: "Đáp án",
+        board_title: "📢 Bảng cộng đồng", board_prompt: "Chia sẻ câu hỏi hoặc ý kiến!", board_btn: "Đăng",
+        like: "👍 Thích", comment_prompt: "Viết bình luận...", comment_btn: "Trả lời", delete_btn: "🗑️ Xóa",
+        btn_l1: "🌱 Bước 1: Khái niệm cơ bản & Quy tắc hình thái", btn_l2: "🌿 Bước 2: Cách sử dụng chính & Đặc điểm", btn_l3: "🌳 Bước 3: Biểu hiện nâng cao & Lưu ý",
+        p_l1: "Vui lòng giải thích khái niệm cơ bản và quy tắc hình thái của [Bước 1] trong tài liệu ngữ pháp '{room}'.",
+        p_l2: "Vui lòng giải thích cách sử dụng chính hoặc đặc điểm của [Bước 2] trong tài liệu ngữ pháp '{room}'.",
+        p_l3: "Vui lòng giải thích các biểu hiện nâng cao hoặc lưu ý của [Bước 3] trong tài liệu ngữ pháp '{room}'.",
+        quiz_btn: "📝 Làm bài kiểm tra", quiz_title: "Bài kiểm tra nhỏ",
+        quiz_loading: "🤖 Đang tạo bài kiểm tra từ tài liệu '{room}'...",
+        quiz_check: "Kiểm tra đáp án", quiz_select_warn: "Vui lòng chọn một đáp án!",
+        quiz_correct: "⭕ Chính xác! Tuyệt vời!", quiz_wrong: "❌ Chưa đúng! Đáp án là '{ans}'.",
+        quiz_next: "Câu tiếp theo ➡️", quiz_finish: "Xem kết quả ➡️",
+        quiz_done: "🎉 Hoàn thành!", quiz_saved: "Kết quả đã được lưu vào Ghi chú ôn tập.", quiz_retry: "🔄 Tạo câu hỏi mới",
+        listen_btn: "🔊 Nghe thầy đọc", stop_listen_btn: "⏹️ Dừng nghe", rec_btn: "🎤 Ghi âm", rec_stop_btn: "⏹️ Dừng ghi", play_mine_btn: "▶️ Giọng của tôi", stop_mine_btn: "⏹️ Dừng phát"
+      },
+      "Français": {
+        main_title: "Bienvenue à la Clinique de Grammaire Coréenne ! 👋",
+        menu_clinic: "📚 Accueil Clinique", menu_quiz_note: "📝 Notes de révision", menu_history: "🏆 Mon Historique", menu_board: "💬 Forum Communautaire",
+        home_title: "Accueil de la Clinique", home_desc: "Choisissez une salle de grammaire. La liste apparaîtra dans la barre latérale une fois entré.",
+        enter_room: "Entrer →", studied_badge: "Étudié", unstudied_badge: "Nouveau", back_home: "← Accueil",
+        clinic: "Clinique", select_room: "Sujets de Grammaire", input_prompt: "Entrez votre question...", btn_send: "Envoyer", btn_logout: "Déconnexion", login_required: "Connexion requise",
+        progress_label: "Progression", beta_title: "🌱 Beta Open", beta_desc: "Toutes les salles et les quiz IA sont actuellement gratuits.",
+        welcome: "Bonjour ! Bienvenue dans la **{room}**. Quelles questions avez-vous ?",
+        loading: "🤖 Le professeur rédige sa réponse...", loading_list: "Chargement...",
+        login_title: "Connexion / Inscription", login_prompt: "💬 Veuillez vous connecter (ou continuer en tant qu'invité) pour utiliser le service.",
+        email: "E-mail", pwd: "Mot de passe", btn_login: "Se connecter", btn_signup: "S'inscrire", btn_guest: "👤 Continuer en tant qu'invité",
+        signup_agree: "J'accepte la collecte et l'utilisation d'informations personnelles (Requis)", guest_agree: "J'accepte la collecte anonyme des journaux de discussion (Requis)",
+        agree_warn_signup: "Veuillez accepter la politique de confidentialité.", agree_warn_guest: "Veuillez accepter la collecte de données.",
+        fill_fields: "Veuillez remplir l'e-mail et le mot de passe.", signup_ok: "Inscription réussie ! Veuillez vous connecter.", confirm_delete: "Voulez-vous vraiment supprimer ?",
+        chat_warn: "⚠️ Les discussions peuvent être collectées anonymement. N'entrez PAS d'informations personnelles.",
+        history_desc: "Consultez toutes vos conversations en un coup d'œil.",
+        history_search: "🔍 Rechercher (Entrez un thème ou un mot-clé)",
+        history_no_record: "Aucun historique de chat.",
+        no_search_result: "Aucun résultat pour '{q}'.",
+        note_desc: "Revoyez votre historique de quiz et vos erreurs ici !", no_quiz: "Aucun quiz pour le moment.",
+        my_ans: "Ma réponse", correct_ans: "Réponse",
+        board_title: "📢 Forum Communautaire", board_prompt: "Partagez vos questions ou commentaires !", board_btn: "Publier",
+        like: "👍 J'aime", comment_prompt: "Écrire un commentaire...", comment_btn: "Répondre", delete_btn: "🗑️ Supprimer",
+        btn_l1: "🌱 Étape 1 : Concepts de base et Règles", btn_l2: "🌿 Étape 2 : Utilisation principale", btn_l3: "🌳 Étape 3 : Expressions Avancées",
+        p_l1: "Veuillez expliquer les concepts de base de l'[Étape 1] du document '{room}'.",
+        p_l2: "Veuillez expliquer l'utilisation principale de l'[Étape 2] du document '{room}'.",
+        p_l3: "Veuillez expliquer les expressions avancées de l'[Étape 3] du document '{room}'.",
+        quiz_btn: "📝 Faire le mini-quiz", quiz_title: "Mini-quiz",
+        quiz_loading: "🤖 Création d'un quiz basé sur '{room}'...",
+        quiz_check: "Vérifier", quiz_select_warn: "Veuillez choisir une réponse !",
+        quiz_correct: "⭕ Correct ! Bravo !", quiz_wrong: "❌ Dommage ! La réponse est '{ans}'.",
+        quiz_next: "Question suivante ➡️", quiz_finish: "Voir le résultat ➡️",
+        quiz_done: "🎉 Quiz terminé !", quiz_saved: "Vos résultats ont été enregistrés dans les Notes de révision.", quiz_retry: "🔄 Nouveau quiz",
+        listen_btn: "🔊 Écouter", stop_listen_btn: "⏹️ Stop écoute", rec_btn: "🎤 Enregistrer", rec_stop_btn: "⏹️ Stop rec", play_mine_btn: "▶️ Ma voix", stop_mine_btn: "⏹️ Stop lecture"
+      },
+      "हिन्दी": {
+        main_title: "कोरियाई व्याकरण क्लिनिक में आपका स्वागत है! 👋",
+        menu_clinic: "📚 क्लिनिक होम", menu_quiz_note: "📝 क्विज़ नोट्स", menu_history: "🏆 मेरा इतिहास", menu_board: "💬 कम्युनिटी बोर्ड",
+        home_title: "व्याकरण क्लिनिक होम", home_desc: "प्रवेश करने के लिए व्याकरण रूम चुनें। अंदर जाने पर साइडबार में सूची दिखेगी।",
+        enter_room: "रूम में जाएं →", studied_badge: "पूरा हुआ", unstudied_badge: "नया", back_home: "← होम",
+        clinic: "क्लिनिक", select_room: "व्याकरण विषय", input_prompt: "अपना प्रश्न दर्ज करें...", btn_send: "भेजें", btn_logout: "लॉग आउट", login_required: "लॉगिन आवश्यक",
+        progress_label: "अध्ययन प्रगति", beta_title: "🌱 Beta Open", beta_desc: "अभी सभी व्याकरण रूम और AI क्विज़ मुफ़्त हैं।",
+        welcome: "नमस्ते! **{room}** में आपका स्वागत है। आज आपके क्या प्रश्न हैं?",
+        loading: "🤖 शिक्षक उत्तर लिख रहे हैं...", loading_list: "लोड हो रहा है...",
+        login_title: "साइन इन / साइन अप", login_prompt: "💬 सेवा का उपयोग करने के लिए कृपया साइन इन करें (या अतिथि के रूप में जारी रखें)।",
+        email: "ईमेल", pwd: "पासवर्ड", btn_login: "साइन इन", btn_signup: "साइन अप", btn_guest: "👤 अतिथि के रूप में जारी रखें",
+        signup_agree: "व्यक्तिगत जानकारी संग्रह के लिए सहमत हूँ (आवश्यक)", guest_agree: "डेटा संग्रह के लिए सहमत हूँ (आवश्यक)",
+        agree_warn_signup: "कृपया गोपनीयता नीति से सहमत हों।", agree_warn_guest: "कृपया डेटा संग्रह से सहमत हों।",
+        fill_fields: "कृपया ईमेल और पासवर्ड दोनों दर्ज करें।", signup_ok: "साइन अप पूरा हुआ! अब साइन इन करें।", confirm_delete: "क्या आप वाकई इसे हटाना चाहते हैं?",
+        chat_warn: "⚠️ व्यक्तिगत जानकारी दर्ज न करें।",
+        history_desc: "आप अपनी सभी बातचीत देख सकते हैं।",
+        history_search: "🔍 खोजें",
+        history_no_record: "कोई चैट इतिहास नहीं मिला।",
+        no_search_result: "'{q}' के लिए कोई परिणाम नहीं मिला।",
+        note_desc: "अपने क्विज़ इतिहास की समीक्षा करें!", no_quiz: "अभी तक कोई क्विज़ रिकॉर्ड नहीं है।",
+        my_ans: "मेरा उत्तर", correct_ans: "सही उत्तर",
+        board_title: "📢 सामुदायिक बोर्ड", board_prompt: "अपने प्रश्न या प्रतिक्रिया साझा करें!", board_btn: "पोस्ट करें",
+        like: "👍 लाइक", comment_prompt: "एक टिप्पणी लिखें...", comment_btn: "उत्तर दें", delete_btn: "🗑️ हटाएं",
+        btn_l1: "🌱 चरण 1: मूल अवधारणाएं", btn_l2: "🌿 चरण 2: मुख्य उपयोग", btn_l3: "🌳 चरण 3: उन्नत अभिव्यक्तियां",
+        p_l1: "'{room}' व्याकरण दस्तावेज़ से [चरण 1] की मूल अवधारणाओं की व्याख्या करें।",
+        p_l2: "'{room}' व्याकरण दस्तावेज़ से [चरण 2] के मुख्य उपयोग की व्याख्या करें।",
+        p_l3: "'{room}' व्याकरण दस्तावेज़ से [चरण 3] की उन्नत अभिव्यक्तियों की व्याख्या करें।",
+        quiz_btn: "📝 मिनी क्विज़ लें", quiz_title: "मिनी क्विज़",
+        quiz_loading: "🤖 '{room}' के आधार पर क्विज़ बनाया जा रहा है...",
+        quiz_check: "उत्तर जांचें", quiz_select_warn: "कृपया एक विकल्प चुनें!",
+        quiz_correct: "⭕ सही उत्तर! बहुत बढ़िया!", quiz_wrong: "❌ गलत! सही उत्तर '{ans}' है।",
+        quiz_next: "अगला प्रश्न ➡️", quiz_finish: "परिणाम देखें ➡️",
+        quiz_done: "🎉 क्विज़ पूरा हुआ!", quiz_saved: "परिणाम क्विज़ नोट्स में सहेजे गए हैं।", quiz_retry: "🔄 नया क्विज़ बनाएं",
+        listen_btn: "🔊 सुनें", stop_listen_btn: "⏹️ रोकें", rec_btn: "🎤 रिकॉर्ड", rec_stop_btn: "⏹️ रिकॉर्ड रोकें", play_mine_btn: "▶️ मेरी आवाज़", stop_mine_btn: "⏹️ प्ले रोकें"
       }
     };
 
@@ -377,6 +552,8 @@
     let activeRecordingKey = null;
     let mediaRecorder = null;
     let recordingChunks = [];
+    let activeVoiceAudio = null;
+    let activeVoiceKey = null;
 
     const t = () => UI_TEXTS[currentLang] || UI_TEXTS["한국어"];
     const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -526,6 +703,16 @@
       document.getElementById("t-btn-l3").textContent = L.btn_l3;
     }
 
+    function stopRecordedPlayback(rerender = true) {
+      if (activeVoiceAudio) {
+        activeVoiceAudio.pause();
+        activeVoiceAudio.currentTime = 0;
+        activeVoiceAudio = null;
+      }
+      activeVoiceKey = null;
+      if (rerender && currentView === "clinic" && currentRoom) renderMessages();
+    }
+
     function syncSidebarRoomSection() {
       const section = document.getElementById("sidebar-room-section");
       const show = currentView === "clinic" && Boolean(currentRoom);
@@ -546,6 +733,8 @@
     }
 
     function openClinicHome() {
+      stopRecordedPlayback(false);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       currentView = "home";
       toggleSidebar(false);
       ["home", "clinic", "quiznote", "history", "board", "admin"].forEach(v => {
@@ -661,6 +850,8 @@
     }
 
     function switchView(view) {
+      stopRecordedPlayback(false);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       currentView = view;
       toggleSidebar(false);
       ["home", "clinic", "quiznote", "history", "board", "admin"].forEach(v => {
@@ -676,6 +867,7 @@
     }
 
     async function selectRoom(room) {
+      stopRecordedPlayback(false);
       currentRoom = room;
       switchView("clinic");
       document.getElementById("room-title").textContent = `📔 ${room} ${t().clinic}`;
@@ -726,21 +918,33 @@
       });
     }
 
-    // --- 쉐도잉 TTS & 녹음 ---
+    // --- 쉐도잉 TTS & 녹음 / 재생 중지 ---
     function speakKoreanText(text, btnEl) {
       if (!("speechSynthesis" in window)) return;
+      const L = t();
+      if (window.speechSynthesis.speaking && btnEl.dataset.speaking === "1") {
+        window.speechSynthesis.cancel();
+        btnEl.dataset.speaking = "0";
+        btnEl.textContent = L.listen_btn;
+        return;
+      }
+      stopRecordedPlayback(true);
+      window.speechSynthesis.cancel();
+      document.querySelectorAll("[data-tts-btn='1']").forEach(b => {
+        b.dataset.speaking = "0";
+        b.textContent = L.listen_btn;
+      });
       const plain = (text || "").replace(/[*_`#>-]/g, " ").replace(/\s+/g, " ").trim();
       if (!plain) return;
-      window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(plain);
       utter.lang = "ko-KR";
-      utter.rate = 0.95;
-      if (btnEl) {
-        const orig = btnEl.textContent;
-        btnEl.textContent = "🔊 ...";
-        utter.onend = () => { btnEl.textContent = orig; };
-        utter.onerror = () => { btnEl.textContent = orig; };
-      }
+      utter.rate = 0.92;
+      btnEl.dataset.speaking = "1";
+      btnEl.textContent = L.stop_listen_btn;
+      utter.onend = utter.onerror = () => {
+        btnEl.dataset.speaking = "0";
+        btnEl.textContent = t().listen_btn;
+      };
       window.speechSynthesis.speak(utter);
     }
 
@@ -749,6 +953,8 @@
         mediaRecorder.stop();
         return;
       }
+      stopRecordedPlayback(false);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       if (mediaRecorder && mediaRecorder.state === "recording") {
         mediaRecorder.stop();
       }
@@ -777,9 +983,31 @@
       }
     }
 
-    function playRecordedVoice(url) {
+    function toggleRecordedVoice(recKey, url) {
+      if (activeVoiceKey === recKey && activeVoiceAudio) {
+        stopRecordedPlayback(true);
+        return;
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      stopRecordedPlayback(false);
+
       const audio = new Audio(url);
-      audio.play();
+      activeVoiceAudio = audio;
+      activeVoiceKey = recKey;
+      renderMessages();
+
+      audio.onended = audio.onerror = () => {
+        if (activeVoiceKey === recKey) {
+          activeVoiceAudio = null;
+          activeVoiceKey = null;
+          renderMessages();
+        }
+      };
+      audio.play().catch(() => {
+        activeVoiceAudio = null;
+        activeVoiceKey = null;
+        renderMessages();
+      });
     }
 
     // --- 교안 기반 AI 미니 퀴즈 ---
@@ -1105,6 +1333,8 @@
 
           const listenBtn = document.createElement("button");
           listenBtn.type = "button";
+          listenBtn.dataset.ttsBtn = "1";
+          listenBtn.dataset.speaking = "0";
           listenBtn.className = "text-xs bg-[#FFFDF9] border border-[#E6DDD0] text-[#5E554D] hover:bg-[#FCECE7] hover:text-[#C4553D] px-2.5 py-1 rounded-xl font-medium transition";
           listenBtn.textContent = L.listen_btn;
           listenBtn.onclick = () => speakKoreanText(cleanText, listenBtn);
@@ -1124,11 +1354,14 @@
           audioBar.appendChild(recBtn);
 
           if (recState.url) {
+            const isPlayingThis = activeVoiceKey === recKey;
             const playMineBtn = document.createElement("button");
             playMineBtn.type = "button";
-            playMineBtn.className = "text-xs bg-[#EAF4EE] border border-[#CDE4D6] text-[#3B6B53] hover:bg-[#DCECE2] px-2.5 py-1 rounded-xl font-medium transition";
-            playMineBtn.textContent = L.play_mine_btn;
-            playMineBtn.onclick = () => playRecordedVoice(recState.url);
+            playMineBtn.className = isPlayingThis
+              ? "text-xs bg-[#C4553D] text-white border border-[#C4553D] px-2.5 py-1 rounded-xl font-semibold transition"
+              : "text-xs bg-[#EAF4EE] border border-[#CDE4D6] text-[#3B6B53] hover:bg-[#DCECE2] px-2.5 py-1 rounded-xl font-medium transition";
+            playMineBtn.textContent = isPlayingThis ? L.stop_mine_btn : L.play_mine_btn;
+            playMineBtn.onclick = () => toggleRecordedVoice(recKey, recState.url);
             audioBar.appendChild(playMineBtn);
           }
 
