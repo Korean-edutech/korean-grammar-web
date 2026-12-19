@@ -86,14 +86,12 @@ class PostDeleteRequest(BaseModel):
     admin_password: str = ""
 
 
-# --- 문법 방 목록 ---
 @app.get("/api/rooms")
 @app.get("/rooms")
 def list_rooms():
     return {"rooms": get_room_list()}
 
 
-# --- 로그인 / 회원가입 ---
 @app.post("/api/login")
 @app.post("/login")
 def login(req: AuthRequest):
@@ -121,7 +119,6 @@ def signup(req: AuthRequest):
     return {"ok": True, "email": req.email}
 
 
-# --- 방별 기존 대화 불러오기 & 전체 학습 기록 ---
 @app.get("/api/chat-room/{user_email}/{room}")
 @app.get("/chat-room/{user_email}/{room}")
 def get_room_chat(user_email: str, room: str):
@@ -148,7 +145,6 @@ def get_history(user_email: str):
     return {"chats": my_chats}
 
 
-# --- 교안 기반 AI 미니 퀴즈 & 복습 노트 ---
 @app.post("/api/quiz/generate")
 @app.post("/quiz/generate")
 def generate_quiz(req: QuizGenerateRequest):
@@ -163,9 +159,9 @@ def generate_quiz(req: QuizGenerateRequest):
         target_rules = f.read()
 
     lang_rule = (
-        "문제와 해설은 모두 자연스러운 한국어로만 작성하세요."
+        "문제(q), 보기(options), 해설(explanation)은 모두 자연스러운 한국어로만 작성하세요."
         if req.lang == "한국어"
-        else f"문제 지문(q)과 해설(explanation)은 반드시 {req.lang}로 작성하세요. 단, 보기(options)와 한국어 예문은 한국어로 작성하세요."
+        else f"문제(q)와 보기(options)는 반드시 자연스러운 한국어(한글)로만 작성하세요. 단, 해설(explanation)은 반드시 {req.lang}로 작성하세요."
     )
 
     prompt = f"""
@@ -240,7 +236,6 @@ def get_quiz_history(user_email: str):
     return {"records": records}
 
 
-# --- 커뮤니티 게시판 ---
 @app.get("/api/posts")
 @app.get("/posts")
 def list_posts():
@@ -314,7 +309,6 @@ def delete_post(post_id: str, req: PostDeleteRequest):
     raise HTTPException(status_code=403, detail="삭제 권한이 없습니다.")
 
 
-# --- 관리자 로그 ---
 @app.post("/api/admin/logs")
 @app.post("/admin/logs")
 def get_admin_logs(req: AdminRequest):
@@ -326,7 +320,6 @@ def get_admin_logs(req: AdminRequest):
     return {"logs": [doc.to_dict() for doc in logs_ref]}
 
 
-# --- AI 문법 클리닉 채팅 ---
 @app.post("/api/chat")
 @app.post("/chat")
 def chat(req: ChatRequest):
@@ -342,12 +335,11 @@ def chat(req: ChatRequest):
 
     available_rooms = ", ".join(get_room_list())
 
-    lang_rule = (
-        "문제(q), 보기(options), 해설(explanation)은 모두 자연스러운 한국어로만 작성하세요."
-        if req.lang == "한국어"
-        else f"문제(q)와 보기(options)는 반드시 자연스러운 한국어(한글)로만 작성하세요. 단, 해설(explanation)은 반드시 {req.lang}로 작성하세요."
-    )
-    
+    if req.lang == "한국어":
+        lang_rule = "모든 답변은 한자(漢字)나 영어를 절대 섞지 말고 오직 자연스러운 한글(한국어)로만 작성하세요. 문법 용어도 무조건 한글로만 적으세요."
+    else:
+        lang_rule = f"CRITICAL: You MUST answer entirely in {req.lang}. (단, 한국어 예문 자체는 반드시 한국어로 작성하고 괄호 안에 {req.lang} 번역을 덧붙이세요)"
+
     system_instruction = f"""
 당신은 외국인에게 한국어를 가르치는 친절하고 정밀한 전문 강사입니다.
 현재 채팅방 주제: '{req.room}'
@@ -355,20 +347,33 @@ def chat(req: ChatRequest):
 
 [최우선 규칙 - 타 문법 언급 시 처리 기준]
 1. 비교 질문인 경우 (예: '{req.room}'와 다른 문법의 차이점을 물을 때):
-   - 아래 [대화 행동 지침]을 그대로 따라 친절하고 자세하게 비교 설명(예문 포함)해 주세요.
+   - 아래 [대화 행동 지침]과 [말풍선 분리 출력 형식]을 그대로 따라 친절하게 비교 설명(예문 포함)해 주세요.
    - 설명이 끝난 뒤 해당 다른 문법 방이 목록에 있다면, 답변 맨 마지막에 `[MOVE:목록에_있는_정확한_방이름]` 태그를 붙이세요.
 2. 단독 타 문법 질문인 경우 (예: '{req.room}' 언급 없이 오직 다른 문법만 물을 때):
-   - 아래 [대화 행동 지침]의 3~6번을 절대 적용하지 마세요.
+   - 아래 [대화 행동 지침]의 3~6번을 적용하지 마세요.
    - 질문한 문법의 핵심 개념을 1문장으로만 짧게 요약하고({req.lang}로 작성), 목록에 해당 방이 있다면 이동을 안내하며 맨 끝에 반드시 `[MOVE:목록에_있는_정확한_방이름]` 태그를 붙이세요.
 
 [대화 행동 지침 - '{req.room}' 관련 질문일 때만 적용]
 0. {lang_rule}
-1. 간결성: 답변은 3~4문장 이내로 핵심만 짧게 전달하세요.
-2. 출력 언어: 반드시 {req.lang}로 대답하세요.
-3. 모든 문법 답변엔 한국어 예문을 정확히 3개씩 덧붙이세요. (질문자가 개수를 지정하면 그만큼 출력)
-4. 예문 난이도: 초급 학습자 눈높이에 맞는 쉬운 단문으로 작성하고 글머리 기호(-)를 사용하세요.
-5. 변화 과정(예: 가다 + 아요 -> 가요)을 명확히 보여주세요.
-6. 마지막에는 현재 문법과 직결된 심화 꼬리 질문 1개를 제안하세요.
+1. 간결성: 핵심 설명은 3~4문장 이내로 알기 쉽게 전달하세요.
+2. 출력 언어: 설명과 마무리 멘트는 반드시 {req.lang}로 작성하세요.
+3. 한국어 예문: 모든 문법 답변엔 초급 학습자 눈높이에 맞는 쉬운 한국어 예문을 정확히 3개씩 덧붙이세요. (질문자가 개수를 지정하면 그만큼 출력)
+4. 변화 과정(예: 가다 + 아요 -> 가요)을 명확히 보여주세요.
+5. 마지막에는 현재 문법과 직결된 심화 꼬리 질문 1개를 제안하세요.
+6. 문법 강조 규칙: 핵심 문법·어미·활용형(예: **아요**, **어요**, **해요**, **았어요**, **었어요**, **했어요**)은 빠짐없이 `**...**`로 감싸세요. `**'어요'**`처럼 따옴표와 별표를 섞지 마세요.
+
+[말풍선 분리 출력 형식 - 매우 중요!]
+프론트엔드에서 각 부분을 별도의 말풍선과 개별 듣기/녹음 버튼으로 나누어 보여줍니다.
+아래 블록들 사이에 반드시 정확히 `---SPLIT---` 줄을 넣어 구분하세요:
+- 블록 1: 문법 핵심 설명 및 형태 변화 규칙
+---SPLIT---
+- 블록 2: 예문 1 (한 문장만 깔끔하게, 앞에 글머리 기호나 번호 없이 예문 위주로 작성)
+---SPLIT---
+- 블록 3: 예문 2 (한 문장만 깔끔하게)
+---SPLIT---
+- 블록 4: 예문 3 (한 문장만 깔끔하게)
+---SPLIT---
+- 블록 5: 마무리 격려 한마디 및 심화 꼬리 질문 1개 (이동 태그가 있다면 이 블록 맨 끝에 작성)
 
 [관리자 등록 문법 규칙]
 {target_rules}
@@ -377,7 +382,7 @@ def chat(req: ChatRequest):
     try:
         model = genai.GenerativeModel("models/gemini-2.5-flash", system_instruction=system_instruction)
         gemini_history = [
-            {"role": "model" if m["role"] in ("model", "assistant") else "user", "parts": [m["text"]]}
+            {"role": "model" if m["role"] in ("model", "assistant") else "user", "parts": [m["text"].replace("---SPLIT---", "\n")]}
             for m in req.history if m.get("text")
         ]
         chat_session = model.start_chat(history=gemini_history)
