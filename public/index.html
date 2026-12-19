@@ -28,7 +28,8 @@
     .chat-md ul { list-style-type: disc; padding-left: 1.25rem; margin: 0.35rem 0; }
     .chat-md ol { list-style-type: decimal; padding-left: 1.25rem; margin: 0.35rem 0; }
     .chat-md li { margin-bottom: 0.2rem; }
-    .chat-md strong {
+    .chat-md strong,
+    .chat-md .grammar-hl {
       font-weight: 700;
       color: #2F2A26;
       background: linear-gradient(transparent 62%, #FDE8C8 62%);
@@ -87,13 +88,10 @@
 
   <!-- 왼쪽 사이드바 -->
   <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-68 max-w-[82vw] md:w-64 bg-[#FFFDF9] border-r border-[#EAE2D6] flex flex-col p-4 transform -translate-x-full md:translate-x-0 transition-transform shadow-xl md:shadow-none">
-    <!-- 브랜드 로고 영역 -->
     <div class="flex items-start gap-2.5 mb-4 px-1">
       <div class="w-9 h-9 rounded-2xl bg-[#FCECE7] border border-[#F5D3C8] flex items-center justify-center text-lg shrink-0 shadow-xs">📔</div>
       <div class="min-w-0">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <h1 class="text-[15px] font-extrabold text-[#2F2A26] leading-tight tracking-tight">Korean Grammar Clinic</h1>
-        </div>
+        <h1 class="text-[15px] font-extrabold text-[#2F2A26] leading-tight tracking-tight">Korean Grammar Clinic</h1>
         <div class="flex items-center gap-1.5 mt-0.5">
           <span class="text-[11px] text-[#8A7F75] font-medium">한국어 문법 클리닉</span>
           <span class="text-[9px] font-bold uppercase tracking-wider bg-[#FDE8C8] text-[#B06A1A] px-1.5 py-0.5 rounded-full">BETA</span>
@@ -101,13 +99,11 @@
       </div>
     </div>
 
-    <!-- 사용자 정보 -->
     <div class="bg-[#F6F1E9] border border-[#ECE4D8] rounded-2xl px-3 py-2.5 mb-3 flex items-center justify-between text-xs">
       <span id="user-display" class="font-semibold truncate text-[#4A423B]"></span>
       <button id="t-btn-logout" onclick="logout()" class="text-[#C95A42] hover:underline ml-2 shrink-0 font-medium"></button>
     </div>
 
-    <!-- 메인 메뉴 -->
     <div class="space-y-1 mb-3 pb-3 border-b border-[#EFE8DC]">
       <button onclick="switchView('clinic')" id="nav-clinic" class="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold bg-[#FCECE7] text-[#C4553D] transition"></button>
       <button onclick="switchView('quiznote')" id="nav-quiznote" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-[#5E554D] hover:bg-[#F5EFE6] transition"></button>
@@ -116,7 +112,6 @@
       <button onclick="switchView('admin')" id="nav-admin" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-[#5E554D] hover:bg-[#F5EFE6] transition hidden">📊 관리자 대시보드</button>
     </div>
 
-    <!-- 학습 진도율 -->
     <div class="mb-3 px-1">
       <div class="flex items-center justify-between text-[11px] font-semibold text-[#7A7067] mb-1.5">
         <span id="t-progress-label">학습 진도</span>
@@ -127,17 +122,14 @@
       </div>
     </div>
 
-    <!-- 문법 방 목록 -->
     <p id="t-select-room" class="text-[11px] font-bold text-[#9A8F84] uppercase tracking-wide px-1 mb-1.5"></p>
     <div id="room-list" class="flex-1 space-y-1 overflow-y-auto pr-0.5"></div>
 
-    <!-- 베타 안내 카드 -->
     <div class="mt-3 p-3 rounded-2xl bg-gradient-to-br from-[#FFF6E5] to-[#FCECE7] border border-[#F2DFC6]">
       <p id="t-beta-title" class="text-xs font-bold text-[#A35432] mb-0.5"></p>
       <p id="t-beta-desc" class="text-[11px] text-[#7A6356] leading-snug"></p>
     </div>
 
-    <!-- 은밀한 관리자 로그인 -->
     <div class="pt-2.5 mt-2 border-t border-[#EFE8DC]">
       <input id="admin-pwd-input" type="password" placeholder="🔒" class="w-full text-base md:text-xs bg-[#FAF7F2] border border-[#E6DDD0] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#E06D53]" />
     </div>
@@ -146,12 +138,10 @@
   <!-- 오른쪽 메인 영역 -->
   <main class="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
 
-    <!-- 상단 공통 바 -->
     <div class="bg-[#FFFDF9]/95 backdrop-blur-sm border-b border-[#EAE2D6] px-3 md:px-5 py-2.5 flex items-center justify-between gap-2 shrink-0">
       <button onclick="toggleSidebar(true)" class="md:hidden text-[#4A423B] font-bold text-lg px-2 py-0.5 rounded-lg hover:bg-[#F3EDE3]">☰</button>
       <div class="hidden md:block text-xs font-medium text-[#8A7F75] truncate" id="t-main-title"></div>
       <div class="flex items-center gap-2 ml-auto">
-        <!-- 화면 비율 조절 -->
         <div class="flex items-center border border-[#E6DDD0] rounded-xl overflow-hidden bg-[#FAF7F2]">
           <button onclick="changeScale(-15)" title="축소" class="px-2 py-1 text-xs font-bold text-[#6B6259] hover:bg-[#EDE5D9]">A-</button>
           <span id="scale-label" class="px-1.5 text-[11px] text-[#7A7067] select-none font-medium">100%</span>
@@ -164,28 +154,23 @@
       </div>
     </div>
 
-    <!-- 1. 문법 클리닉 화면 -->
     <section id="view-clinic" class="flex-1 flex flex-col min-h-0 overflow-hidden">
       <header class="bg-[#FFFDF9] border-b border-[#EAE2D6] px-3.5 md:px-5 py-3 space-y-2.5 overflow-y-auto max-h-[44dvh] shrink-0">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <h2 id="room-title" class="text-base md:text-lg font-extrabold text-[#2F2A26] break-words">...</h2>
           <button id="quiz-toggle-btn" onclick="toggleQuizBox()" class="hidden text-xs bg-[#FFF3D6] text-[#9A6315] border border-[#F3D999] px-3 py-1.5 rounded-xl font-bold hover:bg-[#FDE8B8] shadow-xs transition shrink-0"></button>
         </div>
-        <!-- 1~3단계 파스텔 버튼 -->
         <div class="flex flex-wrap gap-1.5">
           <button id="t-btn-l1" onclick="sendStep(1)" class="text-xs bg-[#EAF4EE] text-[#3B6B53] border border-[#CDE4D6] px-3 py-1.5 rounded-xl font-medium hover:bg-[#DCECE2] transition text-left"></button>
           <button id="t-btn-l2" onclick="sendStep(2)" class="text-xs bg-[#EAF1F8] text-[#3A5F85] border border-[#CEDEEF] px-3 py-1.5 rounded-xl font-medium hover:bg-[#DCE7F4] transition text-left"></button>
           <button id="t-btn-l3" onclick="sendStep(3)" class="text-xs bg-[#F4ECF8] text-[#6B4882] border border-[#E1D0EB] px-3 py-1.5 rounded-xl font-medium hover:bg-[#EBDDF3] transition text-left"></button>
         </div>
 
-        <!-- 교안 기반 AI 미니 퀴즈 패널 -->
         <div id="quiz-panel" class="hidden bg-[#FFF9EB] border border-[#F1DFB6] rounded-2xl p-4 text-sm break-words shadow-xs"></div>
       </header>
 
-      <!-- 모눈종이 노트 채팅 영역 -->
       <div id="chat-box" class="flex-1 overflow-y-auto p-3.5 md:p-6 space-y-3 min-h-0 notebook-bg"></div>
 
-      <!-- 하단 입력창 -->
       <div class="bg-[#FFFDF9] border-t border-[#EAE2D6] px-3 md:px-5 pt-2 pb-3 shrink-0">
         <p id="t-chat-warn" class="text-[11px] text-[#9A8F84] mb-1.5 leading-snug"></p>
         <form id="chat-form" class="flex gap-2">
@@ -195,7 +180,6 @@
       </div>
     </section>
 
-    <!-- 2. 퀴즈 복습 노트 화면 -->
     <section id="view-quiznote" class="flex-1 overflow-y-auto p-4 md:p-8 notebook-bg hidden">
       <div class="max-w-3xl mx-auto">
         <h2 id="t-quiznote-title" class="text-xl md:text-2xl font-extrabold text-[#2F2A26] mb-1"></h2>
@@ -204,7 +188,6 @@
       </div>
     </section>
 
-    <!-- 3. 내 학습 기록 화면 -->
     <section id="view-history" class="flex-1 overflow-y-auto p-4 md:p-8 notebook-bg hidden">
       <div class="max-w-3xl mx-auto">
         <h2 id="t-history-title" class="text-xl md:text-2xl font-extrabold text-[#2F2A26] mb-1"></h2>
@@ -214,7 +197,6 @@
       </div>
     </section>
 
-    <!-- 4. 커뮤니티 게시판 화면 -->
     <section id="view-board" class="flex-1 overflow-y-auto p-4 md:p-8 notebook-bg hidden">
       <div class="max-w-3xl mx-auto">
         <h2 id="t-board-title" class="text-xl md:text-2xl font-extrabold text-[#2F2A26] mb-4"></h2>
@@ -228,7 +210,6 @@
       </div>
     </section>
 
-    <!-- 5. 관리자 대시보드 화면 -->
     <section id="view-admin" class="flex-1 overflow-y-auto p-4 md:p-8 notebook-bg hidden">
       <div class="max-w-5xl mx-auto">
         <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
@@ -266,7 +247,7 @@
         clinic: "클리닉", select_room: "학습할 문법 목록", input_prompt: "궁금한 문법을 물어보세요...", btn_send: "전송", btn_logout: "로그아웃", login_required: "로그인 필요",
         progress_label: "나의 학습 진도", beta_title: "🌱 Beta Open", beta_desc: "지금은 모든 문법 방과 AI 맞춤 퀴즈를 무료로 체험할 수 있어요.",
         welcome: "안녕하세요! **{room}**에 오신 것을 환영합니다. 오늘 어떤 점이 궁금하신가요?",
-        loading: "🤖 선생님이 노트에 답변을 적고 있어요...", loading_list: "불러오는 중...",
+        loading: "🤖 선생님이 노트에 답변을 적고 있어요...", typing: "✍️ 선생님이 이어서 적고 있어요...", loading_list: "불러오는 중...",
         login_title: "로그인 / 회원가입", login_prompt: "💬 챗봇과 대화하고 학습 기록을 노트에 저장하려면 로그인(또는 비회원 시작)이 필요합니다.",
         email: "이메일 주소", pwd: "비밀번호", btn_login: "로그인", btn_signup: "회원가입", btn_guest: "👤 비회원으로 시작하기",
         signup_agree: "개인정보 수집 및 이용 동의 (필수)", guest_agree: "서비스 품질 향상을 위한 대화 기록 무기명 수집에 동의합니다. (필수)",
@@ -303,7 +284,7 @@
         clinic: "Clinic", select_room: "Grammar Topics", input_prompt: "Ask any grammar question...", btn_send: "Send", btn_logout: "Logout", login_required: "Sign in required",
         progress_label: "Study Progress", beta_title: "🌱 Beta Open", beta_desc: "All grammar rooms & AI quizzes are currently free to try.",
         welcome: "Hello! Welcome to the **{room}**. What questions do you have today?",
-        loading: "🤖 Teacher is writing an answer...", loading_list: "Loading...",
+        loading: "🤖 Teacher is writing an answer...", typing: "✍️ Teacher is typing next...", loading_list: "Loading...",
         login_title: "Sign In / Sign Up", login_prompt: "💬 Please sign in (or start as a guest) to chat with the bot and save your notes.",
         email: "Email", pwd: "Password", btn_login: "Sign In", btn_signup: "Sign Up", btn_guest: "👤 Continue as Guest",
         signup_agree: "I agree to the collection and use of personal information (Required)", guest_agree: "I agree to the anonymous collection of chat logs for service improvement (Required)",
@@ -340,7 +321,7 @@
         clinic: "クリニック", select_room: "文法トピック", input_prompt: "質問を入力...", btn_send: "送信", btn_logout: "ログアウト", login_required: "ログイン必要",
         progress_label: "学習進捗", beta_title: "🌱 Beta Open", beta_desc: "現在すべての文法ルームとAIクイズを無料で体験できます。",
         welcome: "こんにちは！ **{room}** へようこそ。どんな質問がありますか？",
-        loading: "🤖 先生が回答を書いています...", loading_list: "読み込み中...",
+        loading: "🤖 先生が回答を書いています...", typing: "✍️ 続けて入力中...", loading_list: "読み込み中...",
         login_title: "ログイン / 新規登録", login_prompt: "💬 チャットボットを利用するには、ログイン（またはゲスト開始）が必要です。",
         email: "メールアドレス", pwd: "パスワード", btn_login: "ログイン", btn_signup: "新規登録", btn_guest: "👤 ゲストとして続ける",
         signup_agree: "個人情報の収集および利用に同意します（必須）", guest_agree: "サービス向上のための対話記録の無名収集に同意します（必須）",
@@ -377,7 +358,7 @@
         clinic: "诊所", select_room: "语法主题", input_prompt: "请输入问题...", btn_send: "发送", btn_logout: "退出", login_required: "需要登录",
         progress_label: "学习进度", beta_title: "🌱 Beta Open", beta_desc: "目前所有语法房间和AI测验均可免费体验。",
         welcome: "你好！欢迎来到 **{room}**。有什么想问的吗？",
-        loading: "🤖 老师正在回复...", loading_list: "加载中...",
+        loading: "🤖 老师正在回复...", typing: "✍️ 正在继续输入...", loading_list: "加载中...",
         login_title: "登录 / 注册", login_prompt: "💬 请登录（或以游客身份开始）以进行对话或使用服务。",
         email: "邮箱", pwd: "密码", btn_login: "登录", btn_signup: "注册", btn_guest: "👤 以游客身份继续",
         signup_agree: "我同意收集和使用个人信息（必填）", guest_agree: "我同意匿名收集聊天记录以用于改进服务（必填）",
@@ -414,7 +395,7 @@
         clinic: "Phòng khám", select_room: "Chủ đề ngữ pháp", input_prompt: "Nhập câu hỏi...", btn_send: "Gửi", btn_logout: "Đăng xuất", login_required: "Cần đăng nhập",
         progress_label: "Tiến độ học tập", beta_title: "🌱 Beta Open", beta_desc: "Hiện tại tất cả phòng ngữ pháp & bài kiểm tra AI đều miễn phí.",
         welcome: "Xin chào! Chào mừng đến với **{room}**. Bạn có câu hỏi nào?",
-        loading: "🤖 Giáo viên đang trả lời...", loading_list: "Đang tải...",
+        loading: "🤖 Giáo viên đang trả lời...", typing: "✍️ Đang viết tiếp...", loading_list: "Đang tải...",
         login_title: "Đăng nhập / Đăng ký", login_prompt: "💬 Vui lòng đăng nhập (hoặc tiếp tục với tư cách khách) để sử dụng dịch vụ.",
         email: "Email", pwd: "Mật khẩu", btn_login: "Đăng nhập", btn_signup: "Đăng ký", btn_guest: "👤 Tiếp tục với tư cách khách",
         signup_agree: "Tôi đồng ý thu thập và sử dụng thông tin cá nhân (Bắt buộc)", guest_agree: "Tôi đồng ý thu thập ẩn danh lịch sử trò chuyện để cải thiện dịch vụ (Bắt buộc)",
@@ -451,7 +432,7 @@
         clinic: "Clinique", select_room: "Sujets de Grammaire", input_prompt: "Entrez votre question...", btn_send: "Envoyer", btn_logout: "Déconnexion", login_required: "Connexion requise",
         progress_label: "Progression", beta_title: "🌱 Beta Open", beta_desc: "Toutes les salles et les quiz IA sont actuellement gratuits.",
         welcome: "Bonjour ! Bienvenue dans la **{room}**. Quelles questions avez-vous ?",
-        loading: "🤖 Le professeur rédige sa réponse...", loading_list: "Chargement...",
+        loading: "🤖 Le professeur rédige sa réponse...", typing: "✍️ Suite du message...", loading_list: "Chargement...",
         login_title: "Connexion / Inscription", login_prompt: "💬 Veuillez vous connecter (ou continuer en tant qu'invité) pour utiliser le service.",
         email: "E-mail", pwd: "Mot de passe", btn_login: "Se connecter", btn_signup: "S'inscrire", btn_guest: "👤 Continuer en tant qu'invité",
         signup_agree: "J'accepte la collecte et l'utilisation d'informations personnelles (Requis)", guest_agree: "J'accepte la collecte anonyme des journaux de discussion (Requis)",
@@ -488,7 +469,7 @@
         clinic: "क्लिनिक", select_room: "व्याकरण विषय", input_prompt: "अपना प्रश्न दर्ज करें...", btn_send: "भेजें", btn_logout: "लॉग आउट", login_required: "लॉगिन आवश्यक",
         progress_label: "अध्ययन प्रगति", beta_title: "🌱 Beta Open", beta_desc: "अभी सभी व्याकरण रूम और AI क्विज़ मुफ़्त हैं।",
         welcome: "नमस्ते! **{room}** में आपका स्वागत है। आज आपके क्या प्रश्न हैं?",
-        loading: "🤖 शिक्षक उत्तर लिख रहे हैं...", loading_list: "लोड हो रहा है...",
+        loading: "🤖 शिक्षक उत्तर लिख रहे हैं...", typing: "✍️ आगे लिख रहे हैं...", loading_list: "लोड हो रहा है...",
         login_title: "साइन इन / साइन अप", login_prompt: "💬 सेवा का उपयोग करने के लिए कृपया साइन इन करें (या अतिथि के रूप में जारी रखें)।",
         email: "ईमेल", pwd: "पासवर्ड", btn_login: "साइन इन", btn_signup: "साइन अप", btn_guest: "👤 अतिथि के रूप में जारी रखें",
         signup_agree: "व्यक्तिगत जानकारी संग्रह के लिए सहमत हूँ (आवश्यक)", guest_agree: "डेटा संग्रह के लिए सहमत हूँ (आवश्यक)",
@@ -533,17 +514,25 @@
     let currentQuizzes = [];
     let quizState = { idx: 0, score: 0, checked: false, selected: null, details: [] };
 
-    // 말풍선별 음성 재생 & 녹음 상태
+    // 음성 재생 & 내 발음 녹음 상태
     let activeSpeakKey = null;
     let mediaRecorder = null;
     let audioChunks = [];
     let activeRecordingKey = null;
     let voiceRecordings = {};
 
+    // 말풍선 시간차 등장 제어
+    let revealTimers = [];
+    let animatedMsgKeys = new Set();
+
     const t = () => UI_TEXTS[currentLang] || UI_TEXTS["한국어"];
     const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-    // 한국어 음성 중 가장 자연스러운 목소리 우선 선택
+    function clearRevealTimers() {
+      revealTimers.forEach(id => clearTimeout(id));
+      revealTimers = [];
+    }
+
     function pickBestKoreanVoice() {
       const voices = window.speechSynthesis.getVoices() || [];
       const koVoices = voices.filter(v => (v.lang || "").toLowerCase().includes("ko"));
@@ -556,6 +545,50 @@
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.onvoiceschanged = () => pickBestKoreanVoice();
+    }
+
+    function normalizeGrammarMarkdown(text) {
+      return (text || "").replace(/\*\*(['"]?)([가-힣/]+)\1\*\*/g, "**$2**");
+    }
+
+    // 방 목록(rooms) 기반 2글자 이상 보조 하이라이트 (코드/강조 태그 제외)
+    function highlightRelatedGrammarHtml(html) {
+      const temp = document.createElement("div");
+      temp.innerHTML = html;
+
+      const dynamicTerms = Array.from(new Set([
+        currentRoom,
+        ...rooms
+      ]))
+        .map(s => (s || "").trim())
+        .filter(s => s.length >= 2);
+
+      if (!dynamicTerms.length) return html;
+
+      const pattern = new RegExp(
+        `(${dynamicTerms.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+        "g"
+      );
+
+      const walk = (node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const val = node.nodeValue;
+          if (!val || !pattern.test(val)) return;
+          pattern.lastIndex = 0;
+          const span = document.createElement("span");
+          span.innerHTML = val.replace(pattern, "<strong class='grammar-hl'>$1</strong>");
+          node.parentNode.replaceChild(span, node);
+          return;
+        }
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          const tag = node.tagName;
+          if (tag === "CODE" || tag === "PRE" || tag === "STRONG" || tag === "MARK") return;
+          Array.from(node.childNodes).forEach(walk);
+        }
+      };
+
+      Array.from(temp.childNodes).forEach(walk);
+      return temp.innerHTML;
     }
 
     function markRoomStudied(room) {
@@ -728,6 +761,7 @@
     }
 
     function logout() {
+      clearRevealTimers();
       localStorage.removeItem("user_email");
       userEmail = null;
       chatHistories = {};
@@ -754,6 +788,7 @@
     }
 
     async function selectRoom(room) {
+      clearRevealTimers();
       currentRoom = room;
       switchView("clinic");
       document.getElementById("room-title").textContent = `📔 ${room} ${t().clinic}`;
@@ -803,7 +838,6 @@
       });
     }
 
-    // --- 교안 기반 AI 미니 퀴즈 ---
     async function toggleQuizBox() {
       const panel = document.getElementById("quiz-panel");
       const willOpen = panel.classList.contains("hidden");
@@ -915,7 +949,6 @@
       generateQuiz();
     }
 
-    // --- 퀴즈 복습 노트 ---
     async function loadQuizNote() {
       const container = document.getElementById("quiznote-container");
       const L = t();
@@ -943,7 +976,6 @@
       `).join("");
     }
 
-    // --- 내 학습 기록 ---
     async function loadHistory() {
       const container = document.getElementById("history-container");
       container.innerHTML = `<p class="text-sm text-[#8A7F75]">${esc(t().loading_list)}</p>`;
@@ -980,7 +1012,7 @@
             ${c.messages.map(m => `
               <div class="p-3 rounded-xl ${m.role === 'user' ? 'bg-[#F6F1E9]' : 'bg-white border border-[#EFE8DC]'}">
                 <span class="font-bold text-xs text-[#7A7067]">${m.role === "user" ? "👤" : "🤖"}</span>
-                <div class="mt-1 text-[#3D3630] chat-md">${highlight(marked.parse((m.content || "").replace(/---SPLIT---/g, "\n\n")))}</div>
+                <div class="mt-1 text-[#3D3630] chat-md">${highlight(marked.parse(normalizeGrammarMarkdown(m.content || "").replace(/---SPLIT---/g, "\n\n")))}</div>
               </div>
             `).join("")}
           </div>
@@ -988,7 +1020,6 @@
       `).join("");
     }
 
-    // --- 커뮤니티 게시판 ---
     async function loadPosts() {
       const container = document.getElementById("posts-container");
       const L = t();
@@ -1063,7 +1094,6 @@
       loadPosts();
     }
 
-    // --- 관리자 ---
     document.getElementById("admin-pwd-input").addEventListener("keydown", async (e) => {
       if (e.key !== "Enter") return;
       const pwd = e.target.value.trim();
@@ -1101,7 +1131,6 @@
       `).join("");
     }
 
-    // --- 🔊 말풍선별 듣기(TTS) & 🎤 내 발음 녹음/듣기 ---
     function cleanTextForSpeech(text) {
       return (text || "")
         .replace(/```[\s\S]*?```/g, " ")
@@ -1113,9 +1142,7 @@
 
     function speakBubbleText(rawText, bubbleKey) {
       const L = t();
-      if (!("speechSynthesis" in window)) {
-        return alert(L.tts_unsupported);
-      }
+      if (!("speechSynthesis" in window)) return alert(L.tts_unsupported);
 
       if (window.speechSynthesis.speaking && activeSpeakKey === bubbleKey) {
         window.speechSynthesis.cancel();
@@ -1153,11 +1180,9 @@
         mediaRecorder.stop();
         return;
       }
-
       if (mediaRecorder && mediaRecorder.state === "recording") {
         mediaRecorder.stop();
       }
-
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         return alert(L.rec_unsupported);
       }
@@ -1176,20 +1201,17 @@
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach(track => track.stop());
           const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-
           if (voiceRecordings[bubbleKey]?.url) {
             URL.revokeObjectURL(voiceRecordings[bubbleKey].url);
           }
-          const url = URL.createObjectURL(blob);
-          voiceRecordings[bubbleKey] = { url };
-
+          voiceRecordings[bubbleKey] = { url: URL.createObjectURL(blob) };
           activeRecordingKey = null;
           mediaRecorder = null;
           renderMessages();
         };
 
         mediaRecorder.start();
-      } catch (err) {
+      } catch {
         activeRecordingKey = null;
         renderMessages();
         alert(L.mic_denied);
@@ -1197,32 +1219,87 @@
     }
 
     function playRecordedVoice(url) {
-      const audio = new Audio(url);
-      audio.play();
+      new Audio(url).play();
     }
 
-    // AI 답변을 설명 / 예문 1개씩 / 마무리 말풍선 조각으로 분리
     function splitAssistantMessage(cleanText) {
       if (!cleanText) return [];
       if (cleanText.includes("---SPLIT---")) {
-        return cleanText
-          .split("---SPLIT---")
-          .map(s => s.trim())
-          .filter(Boolean);
+        return cleanText.split("---SPLIT---").map(s => s.trim()).filter(Boolean);
       }
-      // 안전장치: AI가 ---SPLIT---를 생략한 경우 빈 줄 기준으로 분리
-      return cleanText
-        .split(/\n{2,}/)
-        .map(s => s.trim())
-        .filter(Boolean);
+      return cleanText.split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
     }
 
-    // --- 채팅 렌더링 & 전송 ---
-    function renderMessages() {
+    function buildAssistantPartElement(L, msgIdx, partText, partIdx, isLastPart, moveMatch, animateEntry) {
+      const bubbleKey = `${currentRoom}_${msgIdx}_${partIdx}`;
+      const wrapper = document.createElement("div");
+      wrapper.className = `flex flex-col items-start transition duration-300 ${animateEntry ? "opacity-0 translate-y-1" : ""}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "max-w-[88%] md:max-w-2xl px-4 py-3 text-sm leading-relaxed break-words overflow-x-auto bg-[#FFFDF9] border border-[#EAE2D6] text-[#2F2A26] rounded-3xl rounded-tl-md shadow-xs chat-md";
+      const parsed = marked.parse(normalizeGrammarMarkdown(partText));
+      bubble.innerHTML = highlightRelatedGrammarHtml(parsed);
+      wrapper.appendChild(bubble);
+
+      const audioBar = document.createElement("div");
+      audioBar.className = "mt-1.5 flex flex-wrap items-center gap-1.5";
+
+      const isSpeakingThis = activeSpeakKey === bubbleKey;
+      const listenBtn = document.createElement("button");
+      listenBtn.type = "button";
+      listenBtn.className = "text-xs bg-[#FFFDF9] border border-[#E6DDD0] text-[#4E463F] hover:bg-[#EAF1F8] hover:text-[#3A5F85] hover:border-[#CEDEEF] px-2.5 py-1 rounded-xl font-medium transition";
+      listenBtn.textContent = isSpeakingThis ? L.stop_listen_btn : L.listen_btn;
+      listenBtn.onclick = () => speakBubbleText(partText, bubbleKey);
+      audioBar.appendChild(listenBtn);
+
+      const isRecordingThis = activeRecordingKey === bubbleKey;
+      const recBtn = document.createElement("button");
+      recBtn.type = "button";
+      recBtn.className = isRecordingThis
+        ? "text-xs bg-[#D1493B] text-white border border-[#D1493B] px-2.5 py-1 rounded-xl font-semibold animate-pulse"
+        : "text-xs bg-[#FFFDF9] border border-[#E6DDD0] text-[#4E463F] hover:bg-[#FCECE7] hover:text-[#C4553D] hover:border-[#F5D3C8] px-2.5 py-1 rounded-xl font-medium transition";
+      recBtn.textContent = isRecordingThis ? L.stop_rec_btn : L.rec_btn;
+      recBtn.onclick = () => toggleVoiceRecording(bubbleKey);
+      audioBar.appendChild(recBtn);
+
+      if (voiceRecordings[bubbleKey]?.url) {
+        const playMineBtn = document.createElement("button");
+        playMineBtn.type = "button";
+        playMineBtn.className = "text-xs bg-[#EAF4EE] border border-[#CDE4D6] text-[#3B6B53] hover:bg-[#DCECE2] px-2.5 py-1 rounded-xl font-semibold transition";
+        playMineBtn.textContent = L.play_mine_btn;
+        playMineBtn.onclick = () => playRecordedVoice(voiceRecordings[bubbleKey].url);
+        audioBar.appendChild(playMineBtn);
+      }
+
+      wrapper.appendChild(audioBar);
+
+      if (isLastPart && moveMatch) {
+        const targetRoom = moveMatch[1].trim();
+        if (rooms.includes(targetRoom)) {
+          const btn = document.createElement("button");
+          btn.className = "mt-2 bg-[#5B8A72] text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-[#4B7760] shadow-xs transition";
+          btn.textContent = `📔 '${targetRoom}' ${L.clinic} →`;
+          btn.onclick = () => selectRoom(targetRoom);
+          wrapper.appendChild(btn);
+        }
+      }
+
+      if (animateEntry) {
+        requestAnimationFrame(() => wrapper.classList.remove("opacity-0", "translate-y-1"));
+      }
+      return wrapper;
+    }
+
+    function renderMessages(options = {}) {
+      const { animateLastAssistant = false } = options;
+      clearRevealTimers();
+
       const box = document.getElementById("chat-box");
       const L = t();
       box.innerHTML = "";
-      (chatHistories[currentRoom] || []).forEach((msg, idx) => {
+      const list = chatHistories[currentRoom] || [];
+
+      list.forEach((msg, idx) => {
         const isUser = msg.role === "user";
         let rawText = msg.text || "";
         if (idx === 0 && !isUser && isWelcomeMsg(rawText, currentRoom)) {
@@ -1234,7 +1311,6 @@
         if (isUser) {
           const wrapper = document.createElement("div");
           wrapper.className = "flex flex-col items-end";
-
           const bubble = document.createElement("div");
           bubble.className = "max-w-[88%] md:max-w-2xl px-4 py-3 text-sm leading-relaxed break-words overflow-x-auto bg-[#E06D53] text-white rounded-3xl rounded-tr-md shadow-xs";
           bubble.innerHTML = esc(cleanText);
@@ -1243,73 +1319,48 @@
           return;
         }
 
-        // AI 답변은 조각별로 별도 말풍선 + 개별 듣기/녹음 버튼 생성
+        const msgKey = `${currentRoom}_${idx}`;
         const parts = splitAssistantMessage(cleanText);
+        const shouldAnimate = animateLastAssistant && idx === list.length - 1 && !animatedMsgKeys.has(msgKey) && parts.length > 1;
+
+        if (!shouldAnimate) {
+          parts.forEach((partText, partIdx) => {
+            box.appendChild(
+              buildAssistantPartElement(L, idx, partText, partIdx, partIdx === parts.length - 1, moveMatch, false)
+            );
+          });
+          return;
+        }
+
+        animatedMsgKeys.add(msgKey);
+        const typingEl = document.createElement("div");
+        typingEl.className = "text-xs text-[#8A7F75] italic px-2";
+        typingEl.textContent = L.typing;
+
+        let elapsed = 0;
         parts.forEach((partText, partIdx) => {
-          const bubbleKey = `${currentRoom}_${idx}_${partIdx}`;
-          const isLastPart = partIdx === parts.length - 1;
-
-          const wrapper = document.createElement("div");
-          wrapper.className = "flex flex-col items-start";
-
-          const bubble = document.createElement("div");
-          bubble.className = "max-w-[88%] md:max-w-2xl px-4 py-3 text-sm leading-relaxed break-words overflow-x-auto bg-[#FFFDF9] border border-[#EAE2D6] text-[#2F2A26] rounded-3xl rounded-tl-md shadow-xs chat-md";
-          bubble.innerHTML = marked.parse(partText);
-          wrapper.appendChild(bubble);
-
-          // 각 말풍선 전용 듣기 + 내 발음 녹음/듣기 바
-          const audioBar = document.createElement("div");
-          audioBar.className = "mt-1.5 flex flex-wrap items-center gap-1.5";
-
-          const isSpeakingThis = activeSpeakKey === bubbleKey;
-          const listenBtn = document.createElement("button");
-          listenBtn.type = "button";
-          listenBtn.className = "text-xs bg-[#FFFDF9] border border-[#E6DDD0] text-[#4E463F] hover:bg-[#EAF1F8] hover:text-[#3A5F85] hover:border-[#CEDEEF] px-2.5 py-1 rounded-xl font-medium transition";
-          listenBtn.textContent = isSpeakingThis ? L.stop_listen_btn : L.listen_btn;
-          listenBtn.onclick = () => speakBubbleText(partText, bubbleKey);
-          audioBar.appendChild(listenBtn);
-
-          const isRecordingThis = activeRecordingKey === bubbleKey;
-          const recBtn = document.createElement("button");
-          recBtn.type = "button";
-          recBtn.className = isRecordingThis
-            ? "text-xs bg-[#D1493B] text-white border border-[#D1493B] px-2.5 py-1 rounded-xl font-semibold animate-pulse"
-            : "text-xs bg-[#FFFDF9] border border-[#E6DDD0] text-[#4E463F] hover:bg-[#FCECE7] hover:text-[#C4553D] hover:border-[#F5D3C8] px-2.5 py-1 rounded-xl font-medium transition";
-          recBtn.textContent = isRecordingThis ? L.stop_rec_btn : L.rec_btn;
-          recBtn.onclick = () => toggleVoiceRecording(bubbleKey);
-          audioBar.appendChild(recBtn);
-
-          if (voiceRecordings[bubbleKey]?.url) {
-            const playMineBtn = document.createElement("button");
-            playMineBtn.type = "button";
-            playMineBtn.className = "text-xs bg-[#EAF4EE] border border-[#CDE4D6] text-[#3B6B53] hover:bg-[#DCECE2] px-2.5 py-1 rounded-xl font-semibold transition";
-            playMineBtn.textContent = L.play_mine_btn;
-            playMineBtn.onclick = () => playRecordedVoice(voiceRecordings[bubbleKey].url);
-            audioBar.appendChild(playMineBtn);
-          }
-
-          wrapper.appendChild(audioBar);
-
-          // 다른 방 이동 버튼은 마지막 말풍선 아래에 표시
-          if (isLastPart && moveMatch) {
-            const targetRoom = moveMatch[1].trim();
-            if (rooms.includes(targetRoom)) {
-              const btn = document.createElement("button");
-              btn.className = "mt-2 bg-[#5B8A72] text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-[#4B7760] shadow-xs transition";
-              btn.textContent = `📔 '${targetRoom}' ${L.clinic} →`;
-              btn.onclick = () => selectRoom(targetRoom);
-              wrapper.appendChild(btn);
+          const timerId = setTimeout(() => {
+            if (typingEl.parentNode) typingEl.remove();
+            box.appendChild(
+              buildAssistantPartElement(L, idx, partText, partIdx, partIdx === parts.length - 1, moveMatch, true)
+            );
+            if (partIdx < parts.length - 1) {
+              typingEl.textContent = L.typing;
+              box.appendChild(typingEl);
             }
-          }
-
-          box.appendChild(wrapper);
+            box.scrollTop = box.scrollHeight;
+          }, elapsed);
+          revealTimers.push(timerId);
+          elapsed += Math.min(950, Math.max(450, partText.length * 14));
         });
       });
+
       box.scrollTop = box.scrollHeight;
     }
 
     async function sendMessage(text) {
       if (!userEmail) return checkLoginUI();
+      clearRevealTimers();
       markRoomStudied(currentRoom);
       const historyBefore = [...(chatHistories[currentRoom] || [])];
       chatHistories[currentRoom].push({ role: "user", text });
@@ -1334,10 +1385,11 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Error");
         chatHistories[currentRoom].push({ role: "model", text: data.reply });
+        renderMessages({ animateLastAssistant: true });
       } catch (err) {
         chatHistories[currentRoom].push({ role: "model", text: `⚠️ Error: ${err.message}` });
+        renderMessages();
       }
-      renderMessages();
     }
 
     function sendStep(step) {
